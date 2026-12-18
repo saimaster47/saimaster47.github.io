@@ -1,0 +1,60 @@
+name: Sync GitHub Repos & Deploy Pages
+
+on:
+  push:
+    branches: 
+      [main]
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Fetch latest public GitHub repository
+        run: |
+          curl -sS -f -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            "https://api.github.com/users/saimaster47/repos?per_page=100&sort=updated&type=owner" \
+            | jq '[.[] | select(.fork == false and .archived == false) | {
+                name,
+                description,
+                html_url,
+                homepage,
+                language,
+                stargazers_count,
+                topics,
+                pushed_at
+              }]' > repos.json
+      
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+
+  deploy:
+      needs: build
+      runs-on: ubuntu-latest
+      environment:
+        name: github-pages
+        url: ${{ steps.deploy-pages.outputs.page_url }}
+      steps:
+        - name: Deploy to GitHub Pages
+          id: deploy-pages
+          uses: actions/deploy-pages@v4

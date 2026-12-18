@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+  />
+  <title>Sylvester Junior Reyes — 3D Software Engineering &amp; Cryptography Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: rgba(14, 19, 31, 0.82);
+      --surface-solid: #0e131f;
+      --border: rgba(94, 234, 212, 0.14);
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --accent-3: #818cf8;
+      --danger: #fb7185;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --radius: 14px;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 2rem;
+      background: rgba(7, 9, 15, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 0.8rem 1rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Hero + 3D Stage */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: 2rem;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 6rem 2rem 3rem;
+    }
+
+    @media (max-width: 980px) {
+      #hero {
+        grid-template-columns: 1fr;
+        padding-top: 5.5rem;
+      }
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041016;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-ghost {
+      background: rgba(148, 163, 184, 0.08);
+      border-color: var(--border-subtle);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .terminal-card {
+      background: rgba(10, 14, 24, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      max-width: 540px;
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 0.7rem;
+    }
+
+    .term-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #334155;
+    }
+
+    .term-key {
+      color: var(--accent);
+    }
+
+    .term-str {
+      color: #fde68a;
+    }
+
+    /* 3D Stage */
+    .stage-wrap {
+      position: relative;
+      height: 500px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(45, 212, 191, 0.09), rgba(7, 9, 15, 0.95) 70%);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    #scene3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #scene3d:active {
+      cursor: grabbing;
+    }
+
+    .hud-overlay {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .hud-badge {
+      background: rgba(7, 9, 15, 0.72);
+      border: 1px solid var(--border-subtle);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hud-pills {
+      position: absolute;
+      bottom: 0.85rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: center;
+    }
+
+    .node-pill {
+      pointer-events: auto;
+      background: rgba(7, 9, 15, 0.82);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .node-pill:hover,
+    .node-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(45, 212, 191, 0.12);
+    }
+
+    #nodeTooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(7, 9, 15, 0.92);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.74rem;
+      color: var(--text);
+      transform: translate(-50%, -125%);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4.5rem 2rem;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 0.95rem;
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--muted);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(45, 212, 191, 0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Project Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: border-color 0.25s, transform 0.15s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover {
+      border-color: var(--border);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .card-cat {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-top: 0.2rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Sandboxes */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--muted);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .tab-btn.active {
+      background: rgba(45, 212, 191, 0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sandbox-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .sandbox-panel.active {
+      display: block;
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      background: #070a12;
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .mono-out {
+      background: #05070c;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #a7f3d0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.65rem;
+      margin: 1rem 0;
+    }
+
+    .share-item {
+      background: #070a12;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+
+    .share-item.selected {
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.08);
+    }
+
+    /* Sudoku */
+    .sudoku-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 34px);
+      gap: 2px;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .sudoku-cell {
+      width: 34px;
+      height: 34px;
+      background: #070a12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .sudoku-cell.given {
+      color: #f8fafc;
+      background: #0f172a;
+    }
+
+    .sudoku-cell.b-right {
+      border-right: 2px solid #475569;
+    }
+
+    .sudoku-cell.b-bottom {
+      border-bottom: 2px solid #475569;
+    }
+
+    /* GitHub Repo Sync Bar */
+    .gh-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      margin-right: 0.4rem;
+    }
+
+    .status-dot.warn {
+      background: var(--warn);
+    }
+
+    /* Resume Sections */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .timeline-item {
+      border-left: 2px solid var(--border);
+      padding-left: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      padding: 1.75rem;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-close {
+      float: right;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 0.25rem 0.6rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#hero" class="brand"><span class="brand-dot"></span>saimaster47.github.io</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#sandboxes">Live Sandboxes</a>
+      <a href="#github-repos">GitHub Sync</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+    </div>
+  </nav>
+
+  <!-- Hero + 3D Stage -->
+  <header id="hero">
+    <div class="hero-copy">
+      <div class="pill">● Texas Tech University · B.S. Computer Science (Minor: Math)</div>
+      <h1>Sylvester Junior <span class="gradient-text">Reyes</span></h1>
+      <p class="hero-sub">
+        Software engineer &amp; builder focused on passwordless cryptography, systems engineering, compiler design, and AI constraint satisfaction.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">Explore Architectures</a>
+        <a href="#sandboxes" class="btn btn-ghost">Launch Sandboxes</a>
+        <a href="https://github.com/saimaster47" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+        <button id="copyEmailBtn" class="btn btn-ghost">Copy Email</button>
+      </div>
+      <div class="terminal-card">
+        <div class="term-dots"><span></span><span></span><span></span></div>
+        <div><span class="term-key">location</span>: <span class="term-str">"Lubbock, TX"</span></div>
+        <div><span class="term-key">email</span>: <span class="term-str">"sjreyes47@yahoo.com"</span></div>
+        <div><span class="term-key">focus</span>: [<span class="term-str">"Cryptography"</span>, <span class="term-str">"Systems"</span>, <span class="term-str">"Compilers"</span>, <span class="term-str">"AI"</span>]</div>
+        <div><span class="term-key">honors</span>: [<span class="term-str">"NSCS"</span>, <span class="term-str">"NSLS"</span>]</div>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="hud-overlay">
+        <span class="hud-badge">◈ Drag to orbit · Click any node</span>
+        <span class="hud-badge" id="activeNodeHud">Enclave Core: Active</span>
+      </div>
+      <canvas id="scene3d"></canvas>
+      <div id="nodeTooltip"></div>
+      <div class="hud-pills" id="hudPills"></div>
+    </div>
+  </header>
+
+  <!-- Flagship Projects -->
+  <section id="projects">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Flagship Architectures</div>
+        <h2>Featured Engineering Projects</h2>
+      </div>
+      <p class="section-desc">
+        Curated systems from my resume with interactive 3D enclave nodes and architecture deep-dives. NDA-restricted KeyChain implementation details are intentionally omitted.
+      </p>
+    </div>
+
+    <div class="filter-bar" id="projectFilters">
+      <button class="filter-btn active" data-filter="all">All (6)</button>
+      <button class="filter-btn" data-filter="crypto">Cryptography &amp; Security</button>
+      <button class="filter-btn" data-filter="systems">Systems &amp; Compilers</button>
+      <button class="filter-btn" data-filter="ai">AI &amp; Numerical Analysis</button>
+    </div>
+
+    <div class="grid-3" id="projectsGrid"></div>
+  </section>
+
+  <!-- Interactive Engineering Sandboxes -->
+  <section id="sandboxes">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Interactive Execution</div>
+        <h2>Live Client-Side Engineering Sandboxes</h2>
+      </div>
+      <p class="section-desc">Run simplified browser implementations of core algorithms directly—no backend required.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="shamir">1. KeyChain · Shamir's Secret Sharing</button>
+      <button class="tab-btn" data-tab="parser">2. Compiler · AST Visualizer</button>
+      <button class="tab-btn" data-tab="sudoku">3. AI · MRV Sudoku Solver</button>
+      <button class="tab-btn" data-tab="aegis">4. Project Aegis · Packet Stream</button>
+    </div>
+
+    <!-- Shamir -->
+    <div class="sandbox-panel active" id="tab-shamir">
+      <p style="color:var(--warn);font-family:var(--font-mono);font-size:0.78rem;margin-bottom:0.75rem;">
+        Notice: Educational demo only — uses <code>Math.random()</code> (not CSPRNG). KeyChain hardware-enclave &amp; relay specifics are omitted under NDA.
+      </p>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.9rem;">
+        Splits any secret over the finite field <strong>GF(257)</strong> into <strong>5 shares</strong> with threshold <strong>k = 3</strong>. Select at least 3 shares to reconstruct using Lagrange interpolation.
+      </p>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+        <input id="shamirSecret" class="input" style="max-width:320px;" value="KeyChain-2026" placeholder="Enter secret text..." />
+        <button id="shamirSplitBtn" class="btn btn-primary">Split Secret (3-of-5)</button>
+        <button id="shamirRecoverBtn" class="btn btn-ghost">Reconstruct Selected</button>
+      </div>
+      <div class="share-grid" id="shareGrid"></div>
+      <div class="mono-out" id="shamirOut">Click "Split Secret" to generate polynomial shares over GF(257).</div>
+    </div>
+
+    <!-- Parser -->
+    <div class="sandbox-panel" id="tab-parser">
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.9rem;">
+        Recursive descent parser for arithmetic expressions (<code>+ - * / ( )</code>) generating a live Abstract Syntax Tree (AST) with deterministic error reporting.
+      </p>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.9rem;">
+        <input id="parserInput" class="input" style="max-width:420px;" value="(42 + 8) * (7 - 3) / 2" />
+        <button id="parseBtn" class="btn btn-primary">Tokenize &amp; Parse</button>
+      </div>
+      <div class="mono-out" id="parserOut"></div>
+    </div>
+
+    <!-- Sudoku -->
+    <div class="sandbox-panel" id="tab-sudoku">
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.9rem;">
+        Backtracking solver using <strong>Minimum Remaining Values (MRV)</strong> heuristic variable ordering.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:1.75rem;align-items:flex-start;">
+        <div class="sudoku-grid" id="sudokuGrid"></div>
+        <div style="flex:1;min-width:240px;">
+          <div style="display:flex;gap:0.6rem;margin-bottom:1rem;flex-wrap:wrap;">
+            <button id="solveSudokuBtn" class="btn btn-primary">Solve with MRV</button>
+            <button id="resetSudokuBtn" class="btn btn-ghost">Reset Puzzle</button>
+          </div>
+          <div class="mono-out" id="sudokuStats">Ready. Click "Solve with MRV" to benchmark heuristic search.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aegis -->
+    <div class="sandbox-panel" id="tab-aegis">
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.9rem;">
+        Simulated Linux <code>AF_PACKET</code> raw-socket capture stream with anomaly detection and SQLite event logging preview.
+      </p>
+      <div style="display:flex;gap:0.6rem;margin-bottom:0.9rem;flex-wrap:wrap;">
+        <button id="toggleAegisBtn" class="btn btn-primary">Start Capture</button>
+        <button id="injectAnomalyBtn" class="btn btn-ghost">Simulate Port Scan</button>
+        <button id="clearAegisBtn" class="btn btn-ghost">Clear Buffer</button>
+      </div>
+      <div class="mono-out" id="aegisLog" style="height:240px;">[AEGIS] Ready. Press "Start Capture" to inspect simulated packet events.</div>
+    </div>
+  </section>
+
+  <!-- Live GitHub Sync -->
+  <section id="github-repos">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Automated CI/CD Feed</div>
+        <h2>Live GitHub Repositories</h2>
+      </div>
+      <div id="syncStatus" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--muted);">
+        <span class="status-dot"></span>Loading ./repos.json…
+      </div>
+    </div>
+    <p class="section-desc" style="margin-bottom:1.25rem;">
+      Synced automatically from <a href="https://github.com/saimaster47" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">github.com/saimaster47</a> via GitHub Actions. New public repositories, edits, and deletions update automatically.
+    </p>
+    <div class="gh-controls">
+      <input id="repoSearch" class="input" style="max-width:300px;" placeholder="Search repositories..." />
+      <select id="repoLangFilter" class="select" style="max-width:190px;">
+        <option value="all">All Languages</option>
+      </select>
+    </div>
+    <div class="grid-3" id="ghReposGrid"></div>
+  </section>
+
+  <!-- Experience & Activities -->
+  <section id="experience">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Background</div>
+        <h2>Experience &amp; Leadership</h2>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-cat">Work Experience</div>
+        <div class="timeline-item">
+          <div class="timeline-date">Mar 2026 – Present</div>
+          <h3>Night Auditor — DoubleTree by Hilton</h3>
+          <p>Lubbock, TX · Monitored automated night audit logs and data processing pipelines to ensure transactional integrity, system stability, and strict data-security compliance.</p>
+        </div>
+        <div class="card-cat" style="margin-top:0.5rem;">Education</div>
+        <div class="timeline-item" style="margin-bottom:0;">
+          <div class="timeline-date">Texas Tech University · Lubbock, TX</div>
+          <h3>B.S. in Computer Science, Minor in Mathematics</h3>
+          <p>Coursework: Numerical Analysis, Automata Theory, Concepts of Programming Languages, Computer Architecture, AI, Computer Networking, Algorithm Design, Multivariable Calculus.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-cat">Competitions &amp; Leadership</div>
+        <div class="timeline-item">
+          <div class="timeline-date">Startup Pitch &amp; Venture Competitor</div>
+          <h3>iLaunch Competition</h3>
+          <p>Pitched and defended an early-stage software venture before judges, detailing product architecture, market viability, and commercialization strategy.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Innovation &amp; Entrepreneurship Competitor</div>
+          <h3>Idea Competition</h3>
+          <p>Developed and presented an original technology concept, translating technical software design into a structured value proposition and go-to-market plan.</p>
+        </div>
+        <div class="timeline-item" style="margin-bottom:0;">
+          <div class="timeline-date">Hackathon Participant</div>
+          <h3>HackWest2026</h3>
+          <p>Collaborated in a competitive hackathon environment to rapidly prototype software solutions under tight time constraints.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Certifications -->
+  <section id="skills">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Stack &amp; Credentials</div>
+        <h2>Skills &amp; Certifications</h2>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-cat">Technical Stack</div>
+        <div class="tags" id="skillsTags"></div>
+      </div>
+      <div class="card">
+        <div class="card-cat">Certifications</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.55rem;font-size:0.9rem;color:var(--muted);">
+          <li><strong style="color:var(--text);">Introduction to Software Engineering</strong> · 2026</li>
+          <li><strong style="color:var(--text);">Introduction to Agile Development and Scrum</strong> · 2025</li>
+          <li><strong style="color:var(--text);">Introduction to Cloud Computing</strong> · 2025</li>
+          <li><strong style="color:var(--text);">Introduction to DevOps</strong> · 2024</li>
+          <li><strong style="color:var(--text);">NodeJS</strong> · 2024</li>
+          <li><strong style="color:var(--text);">JavaScript</strong> · 2024</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Modal -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModalBtn">✕</button>
+      <div class="card-cat" id="modalCat"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalRole" style="color:var(--accent);font-family:var(--font-mono);font-size:0.78rem;margin-bottom:1rem;"></p>
+      <p id="modalDesc" style="color:var(--muted);margin-bottom:1rem;"></p>
+      <ul id="modalHighlights" style="padding-left:1.2rem;color:#cbd5e1;font-size:0.9rem;margin-bottom:1.1rem;display:flex;flex-direction:column;gap:0.45rem;"></ul>
+      <div class="tags" id="modalTags"></div>
+    </div>
+  </div>
+
+  <footer>
+    Built by <strong>Sylvester Junior Reyes</strong> · <a href="mailto:sjreyes47@yahoo.com" style="color:var(--accent);">sjreyes47@yahoo.com</a> · <a href="https://github.com/saimaster47" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">github.com/saimaster47</a>
+  </footer>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // ----- Data -----
+    const PROJECTS = [
+      {
+        id: 'keychain',
+        short: 'KeyChain',
+        title: 'KeyChain',
+        role: 'Founder & Lead Developer · Software Development',
+        category: 'crypto',
+        categoryLabel: 'Cryptography & Security',
+        color: 0x2dd4bf,
+        summary: 'Cross-platform passwordless authentication and hardware-backed cryptographic key-management system.',
+        highlights: [
+          'Integrated hardware-backed key storage across macOS Secure Enclave, Android Keystore/TEE, and Windows TPM.',
+          "Engineered threshold secret recovery using Shamir's Secret Sharing.",
+          'Implemented end-to-end encrypted relay workflows via Node.js and Cloudflare Workers under strict NDA guidelines.'
+        ],
+        tags: ['Node.js', 'Cloudflare Workers', 'Shamir Secret Sharing', 'TEE / TPM']
+      },
+      {
+        id: 'ppop',
+        short: 'PPOP',
+        title: 'Probabilistic Proof of Provenance (PPOP)',
+        role: 'Numerical Analysis & Blockchain',
+        category: 'ai',
+        categoryLabel: 'AI & Numerical Analysis',
+        color: 0x38bdf8,
+        summary: 'Supply chain verification engine combining Kalman filtering, weighted least squares, and blockchain blocks.',
+        highlights: [
+          'Implemented supply chain verification utilizing Kalman filtering, weighted least squares, and blockchain genesis/supply blocks.',
+          'Designed Jupyter ipywidgets dashboards to visualize numerical data analysis and verification metrics.'
+        ],
+        tags: ['Python', 'Kalman Filter', 'Blockchain', 'Jupyter']
+      },
+      {
+        id: 'filemgr',
+        short: 'File Mgr',
+        title: 'File Manager Program',
+        role: 'Systems & Web Development',
+        category: 'systems',
+        categoryLabel: 'Systems & Compilers',
+        color: 0xfb923c,
+        summary: 'Custom cross-platform file manager built with a Rust backend and responsive TypeScript/CSS UI.',
+        highlights: [
+          'Architected fast backend filesystem operations in Rust.',
+          'Built a responsive interactive frontend with TypeScript and CSS.'
+        ],
+        tags: ['Rust', 'TypeScript', 'CSS']
+      },
+      {
+        id: 'aegis',
+        short: 'Aegis',
+        title: 'Project Aegis (Netrunner)',
+        role: 'Network Security & Systems Engineering',
+        category: 'crypto',
+        categoryLabel: 'Cryptography & Security',
+        color: 0xfb7185,
+        summary: 'Continuous host-based network traffic monitor and raw-socket packet sniffer for Linux.',
+        highlights: [
+          'Engineered continuous host-based packet sniffing in Python using raw sockets on Linux.',
+          'Implemented real-time packet parsing and persistent SQLite event logging to detect anomalous network activity.'
+        ],
+        tags: ['Python', 'Raw Sockets', 'Linux', 'SQLite']
+      },
+      {
+        id: 'parser',
+        short: 'Parser',
+        title: 'Recursive Descent Parser & Lexical Analyzer',
+        role: 'Compiler Design & Programming Languages',
+        category: 'systems',
+        categoryLabel: 'Systems & Compilers',
+        color: 0x818cf8,
+        summary: 'C lexical analyzer and recursive descent parser validating context-free grammars and parse trees.',
+        highlights: [
+          'Tokenizes source input, validates context-free grammar rules, and constructs parse trees.',
+          'Implemented deterministic syntax error detection and token lookahead handling.'
+        ],
+        tags: ['C', 'Compilers', 'CFG', 'Lookahead']
+      },
+      {
+        id: 'sudoku',
+        short: 'Sudoku AI',
+        title: 'Constraint Satisfaction & Fractal Sudoku Solver',
+        role: 'Artificial Intelligence & Algorithms',
+        category: 'ai',
+        categoryLabel: 'AI & Numerical Analysis',
+        color: 0x34d399,
+        summary: 'AI constraint-satisfaction solver using backtracking search, propagation, and MRV heuristics.',
+        highlights: [
+          'Developed an AI Sudoku solver with backtracking search, constraint propagation, and heuristic variable ordering.',
+          'Benchmarked space-filling traversal strategies to evaluate algorithmic time and space complexity.'
+        ],
+        tags: ['AI', 'CSP', 'Backtracking', 'Heuristics']
+      }
+    ];
+
+    const SKILLS = [
+      'Python', 'C', 'C++', 'Rust', 'Java', 'Kotlin', 'JavaScript', 'TypeScript',
+      'Node.js', 'SQL', 'SQLite', 'MIPS Assembly', 'HTML/CSS', 'SASS', 'Linux',
+      'Git', 'GitHub', 'Cloudflare Workers', 'VS Code', 'IntelliJ IDEA', 'Netlify',
+      'Stripe CLI', 'Postman'
+    ];
+
+    function escapeHtml(value = '') {
+      return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function safeHttpsUrl(raw) {
+      if (!raw) return null;
+      try {
+        const parsed = new URL(String(raw));
+        return parsed.protocol === 'https:' ? parsed.href : null;
+      } catch {
+        return null;
+      }
+    }
+
+    // ----- Render Skills -----
+    const skillsTags = document.getElementById('skillsTags');
+    skillsTags.innerHTML = SKILLS.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join('');
+
+    // ----- Render Flagship Projects -----
+    const projectsGrid = document.getElementById('projectsGrid');
+    function renderProjects(filter = 'all') {
+      const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+      projectsGrid.innerHTML = list.map((p) => `
+        <article class="card tilt-card" data-id="${escapeHtml(p.id)}">
+          <div class="card-top">
+            <div>
+              <div class="card-cat">${escapeHtml(p.categoryLabel)}</div>
+              <h3>${escapeHtml(p.title)}</h3>
+            </div>
+          </div>
+          <p>${escapeHtml(p.summary)}</p>
+          <div class="tags">${p.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+          <div class="card-actions">
+            <button class="btn btn-ghost" data-open-modal="${escapeHtml(p.id)}">Architecture</button>
+            <button class="btn btn-ghost" data-focus-node="${escapeHtml(p.id)}">◈ 3D Node</button>
+          </div>
+        </article>
+      `).join('');
+
+      projectsGrid.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+
+      projectsGrid.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.openModal));
+      });
+      projectsGrid.querySelectorAll('[data-focus-node]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
+          focusNodeById(btn.dataset.focusNode);
+        });
+      });
+    }
+    renderProjects();
+
+    document.querySelectorAll('#projectFilters .filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#projectFilters .filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // ----- Modal -----
+    const modal = document.getElementById('projectModal');
+    function openProjectModal(id) {
+      const p = PROJECTS.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('modalCat').textContent = p.categoryLabel;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalRole').textContent = p.role;
+      document.getElementById('modalDesc').textContent = p.summary;
+      document.getElementById('modalHighlights').innerHTML = p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
+      document.getElementById('modalTags').innerHTML = p.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+      modal.classList.add('open');
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    // ----- Copy Email -----
+    document.getElementById('copyEmailBtn').addEventListener('click', async (e) => {
+      try {
+        await navigator.clipboard.writeText('sjreyes47@yahoo.com');
+        e.target.textContent = 'Copied!';
+        setTimeout(() => {
+          e.target.textContent = 'Copy Email';
+        }, 1800);
+      } catch {
+        e.target.textContent = 'sjreyes47@yahoo.com';
+      }
+    });
+
+    // ----- Three.js 3D Enclave -----
+    const canvas = document.getElementById('scene3d');
+    const stageWrap = canvas.parentElement;
+    const tooltip = document.getElementById('nodeTooltip');
+    const activeNodeHud = document.getElementById('activeNodeHud');
+    const hudPills = document.getElementById('hudPills');
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, stageWrap.clientWidth / stageWrap.clientHeight, 0.1, 100);
+    camera.position.set(0, 1.2, 8.2);
+
+    const resize = () => {
+      const w = stageWrap.clientWidth;
+      const h = stageWrap.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+    const pLight = new THREE.PointLight(0x2dd4bf, 1.8, 25);
+    pLight.position.set(4, 4, 6);
+    scene.add(pLight);
+
+    const coreGroup = new THREE.Group();
+    const coreGeo = new THREE.IcosahedronGeometry(1.15, 1);
+    const coreWire = new THREE.Mesh(
+      coreGeo,
+      new THREE.MeshBasicMaterial({ color: 0x2dd4bf, wireframe: true, transparent: true, opacity: 0.45 })
+    );
+    const coreSolid = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.75, 0),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x0d9488, emissiveIntensity: 0.55, flatShading: true })
+    );
+    coreGroup.add(coreWire, coreSolid);
+    scene.add(coreGroup);
+
+    const starCount = 260;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount * 3; i++) starPos[i] = (Math.random() - 0.5) * 18;
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.04, transparent: true, opacity: 0.5 }));
+    scene.add(stars);
+
+    const nodeMeshes = [];
+    const filaments = [];
+    PROJECTS.forEach((p, idx) => {
+      const geo = new THREE.OctahedronGeometry(0.32, 0);
+      const mat = new THREE.MeshStandardMaterial({ color: p.color, emissive: p.color, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.5 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.userData = { project: p, angle: (idx / PROJECTS.length) * Math.PI * 2, radius: 2.95, yOff: idx % 2 === 0 ? 0.55 : -0.55 };
+      scene.add(mesh);
+      nodeMeshes.push(mesh);
+
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+      const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: p.color, transparent: true, opacity: 0.28 }));
+      scene.add(line);
+      filaments.push(line);
+
+      const pill = document.createElement('button');
+      pill.className = 'node-pill';
+      pill.textContent = p.short;
+      pill.addEventListener('click', () => {
+        focusNodeById(p.id);
+        openProjectModal(p.id);
+      });
+      hudPills.appendChild(pill);
+    });
+
+    let rotY = 0;
+    let rotX = 0.15;
+    let isDragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    const mouse = new THREE.Vector2(-9, -9);
+    const raycaster = new THREE.Raycaster();
+    let hoveredMesh = null;
+    let selectedId = null;
+
+    function focusNodeById(id) {
+      selectedId = id;
+      const p = PROJECTS.find((x) => x.id === id);
+      if (p) activeNodeHud.textContent = `Node: ${p.title}`;
+      hudPills.querySelectorAll('.node-pill').forEach((el, i) => {
+        el.classList.toggle('active', PROJECTS[i].id === id);
+      });
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      if (isDragging) {
+        rotY += (e.clientX - lastX) * 0.008;
+        rotX = Math.max(-0.9, Math.min(0.9, rotX + (e.clientY - lastY) * 0.006));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      }
+    });
+    canvas.addEventListener('click', () => {
+      if (hoveredMesh) {
+        const p = hoveredMesh.userData.project;
+        focusNodeById(p.id);
+        openProjectModal(p.id);
+      }
+    });
+
+    let t = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      t += 0.006;
+      coreGroup.rotation.y += 0.005;
+      coreGroup.rotation.x += 0.0025;
+      stars.rotation.y -= 0.0007;
+
+      const camGroupRotY = rotY + t * 0.25;
+      nodeMeshes.forEach((m, i) => {
+        const { angle, radius, yOff, project } = m.userData;
+        const a = angle + camGroupRotY;
+        const x = Math.cos(a) * radius;
+        const z = Math.sin(a) * radius;
+        const y = yOff + Math.sin(t * 2.2 + i) * 0.22 + rotX * 1.4;
+        m.position.set(x, y, z);
+        m.rotation.x += 0.015;
+        m.rotation.y += 0.02;
+        const targetScale = hoveredMesh === m || selectedId === project.id ? 1.45 : 1.0;
+        m.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
+        const pos = filaments[i].geometry.attributes.position.array;
+        pos[3] = x;
+        pos[4] = y;
+        pos[5] = z;
+        filaments[i].geometry.attributes.position.needsUpdate = true;
+      });
+
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(nodeMeshes);
+      if (hits.length > 0) {
+        hoveredMesh = hits[0].object;
+        canvas.style.cursor = 'pointer';
+        const p = hoveredMesh.position.clone().project(camera);
+        const tx = (p.x * 0.5 + 0.5) * stageWrap.clientWidth;
+        const ty = (-p.y * 0.5 + 0.5) * stageWrap.clientHeight;
+        tooltip.style.left = `${tx}px`;
+        tooltip.style.top = `${ty}px`;
+        tooltip.textContent = `${hoveredMesh.userData.project.title} (click to inspect)`;
+        tooltip.style.opacity = '1';
+      } else {
+        hoveredMesh = null;
+        canvas.style.cursor = isDragging ? 'grabbing' : 'grab';
+        tooltip.style.opacity = '0';
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // ----- Tabs -----
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.sandbox-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    // ----- Sandbox 1: Shamir's Secret Sharing over GF(257) -----
+    const PRIME = 257;
+    const mod = (n) => ((n % PRIME) + PRIME) % PRIME;
+    function modInv(a) {
+      let t = 0;
+      let newT = 1;
+      let r = PRIME;
+      let newR = mod(a);
+      while (newR !== 0) {
+        const q = Math.floor(r / newR);
+        [t, newT] = [newT, t - q * newT];
+        [r, newR] = [newR, r - q * newR];
+      }
+      return mod(t);
+    }
+
+    let currentShares = [];
+    let selectedShareIndices = new Set([0, 1, 2]);
+
+    function splitSecret(text, n = 5, k = 3) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      const shares = Array.from({ length: n }, (_, i) => ({ x: i + 1, ys: [] }));
+      for (const b of bytes) {
+        const coeffs = [b];
+        for (let d = 1; d < k; d++) coeffs.push(Math.floor(Math.random() * PRIME));
+        for (let i = 0; i < n; i++) {
+          const x = i + 1;
+          let y = 0;
+          for (let d = 0; d < k; d++) y = mod(y + coeffs[d] * Math.pow(x, d));
+          shares[i].ys.push(y);
+        }
+      }
+      return shares;
+    }
+
+    function recoverSecret(shares) {
+      if (!shares.length) return '';
+      const len = shares[0].ys.length;
+      const out = [];
+      for (let pos = 0; pos < len; pos++) {
+        let sum = 0;
+        for (let i = 0; i < shares.length; i++) {
+          let num = 1;
+          let den = 1;
+          for (let j = 0; j < shares.length; j++) {
+            if (i === j) continue;
+            num = mod(num * -shares[j].x);
+            den = mod(den * (shares[i].x - shares[j].x));
+          }
+          sum = mod(sum + shares[i].ys[pos] * mod(num * modInv(den)));
+        }
+        out.push(sum & 0xff);
+      }
+      return new TextDecoder().decode(new Uint8Array(out));
+    }
+
+    function renderShares() {
+      const grid = document.getElementById('shareGrid');
+      grid.innerHTML = currentShares.map((s, idx) => `
+        <label class="share-item ${selectedShareIndices.has(idx) ? 'selected' : ''}">
+          <input type="checkbox" data-share-idx="${idx}" ${selectedShareIndices.has(idx) ? 'checked' : ''} />
+          <div><strong>Share #${s.x}</strong><br><span style="color:var(--muted);">[${s.ys.slice(0, 4).join(', ')}…]</span></div>
+        </label>
+      `).join('');
+      grid.querySelectorAll('input').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const idx = Number(cb.dataset.shareIdx);
+          if (cb.checked) selectedShareIndices.add(idx);
+          else selectedShareIndices.delete(idx);
+          renderShares();
+        });
+      });
+    }
+
+    document.getElementById('shamirSplitBtn').addEventListener('click', () => {
+      const secret = document.getElementById('shamirSecret').value.trim();
+      if (!secret) return;
+      currentShares = splitSecret(secret, 5, 3);
+      selectedShareIndices = new Set([0, 1, 2]);
+      renderShares();
+      document.getElementById('shamirOut').textContent = 'Generated 5 shares over GF(257) with threshold k = 3.\nSelected shares: #1, #2, #3. Click "Reconstruct Selected" to recover.';
+    });
+
+    document.getElementById('shamirRecoverBtn').addEventListener('click', () => {
+      if (!currentShares.length) return;
+      const chosen = Array.from(selectedShareIndices).map((i) => currentShares[i]);
+      const recovered = recoverSecret(chosen);
+      const ok = chosen.length >= 3;
+      document.getElementById('shamirOut').textContent = ok
+        ? `Lagrange interpolation (${chosen.length} shares) => "${recovered}" ✓`
+        : `Insufficient shares (${chosen.length}/3). Output is noise: "${recovered}"`;
+    });
+
+    // ----- Sandbox 2: Recursive Descent Parser -----
+    function parseExpr(src) {
+      const tokens = [];
+      let i = 0;
+      while (i < src.length) {
+        if (/\s/.test(src[i])) {
+          i++;
+          continue;
+        }
+        if (/\d/.test(src[i])) {
+          let num = '';
+          while (i < src.length && /[\d.]/.test(src[i])) num += src[i++];
+          tokens.push({ type: 'NUM', value: Number(num) });
+        } else if ('+-*/()'.includes(src[i])) {
+          tokens.push({ type: src[i], value: src[i] });
+          i++;
+        } else {
+          throw new Error(`Unexpected character '${src[i]}' at index ${i}`);
+        }
+      }
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const consume = () => tokens[pos++];
+      function expr() {
+        let node = term();
+        while (peek() && (peek().type === '+' || peek().type === '-')) {
+          const op = consume().type;
+          node = { type: 'BinaryExpr', op, left: node, right: term() };
+        }
+        return node;
+      }
+      function term() {
+        let node = factor();
+        while (peek() && (peek().type === '*' || peek().type === '/')) {
+          const op = consume().type;
+          node = { type: 'BinaryExpr', op, left: node, right: factor() };
+        }
+        return node;
+      }
+      function factor() {
+        const tok = peek();
+        if (!tok) throw new Error('Unexpected end of input');
+        if (tok.type === 'NUM') {
+          consume();
+          return { type: 'Literal', value: tok.value };
+        }
+        if (tok.type === '(') {
+          consume();
+          const node = expr();
+          if (!peek() || peek().type !== ')') throw new Error("Expected closing ')'");
+          consume();
+          return node;
+        }
+        throw new Error(`Unexpected token '${tok.value}'`);
+      }
+      const ast = expr();
+      if (pos < tokens.length) throw new Error(`Trailing token '${tokens[pos].value}'`);
+      return { tokens, ast };
+    }
+
+    function runParser() {
+      const out = document.getElementById('parserOut');
+      try {
+        const res = parseExpr(document.getElementById('parserInput').value);
+        out.textContent = JSON.stringify(res.ast, null, 2);
+      } catch (err) {
+        out.textContent = `SyntaxError: ${err.message}`;
+      }
+    }
+    document.getElementById('parseBtn').addEventListener('click', runParser);
+    runParser();
+
+    // ----- Sandbox 3: AI MRV Sudoku Solver -----
+    const SAMPLE_SUDOKU = [
+      [8, 0, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 3, 6, 0, 0, 0, 0, 0],
+      [0, 7, 0, 0, 9, 0, 2, 0, 0],
+      [0, 5, 0, 0, 0, 7, 0, 0, 0],
+      [0, 0, 0, 0, 4, 5, 7, 0, 0],
+      [0, 0, 0, 1, 0, 0, 0, 3, 0],
+      [0, 0, 1, 0, 0, 0, 0, 6, 8],
+      [0, 0, 8, 5, 0, 0, 0, 1, 0],
+      [0, 9, 0, 0, 0, 0, 4, 0, 0]
+    ];
+    let sudokuBoard = SAMPLE_SUDOKU.map((r) => [...r]);
+
+    function renderSudoku() {
+      const g = document.getElementById('sudokuGrid');
+      g.innerHTML = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const d = document.createElement('div');
+          const given = SAMPLE_SUDOKU[r][c] !== 0;
+          d.className = 'sudoku-cell'
+            + (given ? ' given' : '')
+            + (c === 2 || c === 5 ? ' b-right' : '')
+            + (r === 2 || r === 5 ? ' b-bottom' : '');
+          d.textContent = sudokuBoard[r][c] || '';
+          g.appendChild(d);
+        }
+      }
+    }
+    renderSudoku();
+
+    document.getElementById('resetSudokuBtn').addEventListener('click', () => {
+      sudokuBoard = SAMPLE_SUDOKU.map((r) => [...r]);
+      renderSudoku();
+      document.getElementById('sudokuStats').textContent = 'Puzzle reset.';
+    });
+
+    document.getElementById('solveSudokuBtn').addEventListener('click', () => {
+      const b = SAMPLE_SUDOKU.map((r) => [...r]);
+      let backtracks = 0;
+      const t0 = performance.now();
+      function candidates(r, c) {
+        const used = new Set();
+        for (let i = 0; i < 9; i++) {
+          used.add(b[r][i]);
+          used.add(b[i][c]);
+        }
+        const br = Math.floor(r / 3) * 3;
+        const bc = Math.floor(c / 3) * 3;
+        for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) used.add(b[br + dr][bc + dc]);
+        return [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((v) => !used.has(v));
+      }
+      function solve() {
+        let best = null;
+        for (let r = 0; r < 9; r++) {
+          for (let c = 0; c < 9; c++) {
+            if (b[r][c] === 0) {
+              const cands = candidates(r, c);
+              if (cands.length === 0) return false;
+              if (!best || cands.length < best.cands.length) best = { r, c, cands };
+            }
+          }
+        }
+        if (!best) return true;
+        for (const v of best.cands) {
+          b[best.r][best.c] = v;
+          if (solve()) return true;
+          b[best.r][best.c] = 0;
+          backtracks++;
+        }
+        return false;
+      }
+      solve();
+      const ms = (performance.now() - t0).toFixed(2);
+      sudokuBoard = b;
+      renderSudoku();
+      document.getElementById('sudokuStats').textContent = `Solved in ${ms} ms\nBacktracks: ${backtracks}\nHeuristic: Minimum Remaining Values (MRV)`;
+    });
+
+    // ----- Sandbox 4: Project Aegis Stream -----
+    let aegisTimer = null;
+    const aegisLog = document.getElementById('aegisLog');
+    const appendAegis = (line) => {
+      aegisLog.textContent += `\n${line}`;
+      aegisLog.scrollTop = aegisLog.scrollHeight;
+    };
+
+    document.getElementById('toggleAegisBtn').addEventListener('click', (e) => {
+      if (aegisTimer) {
+        clearInterval(aegisTimer);
+        aegisTimer = null;
+        e.target.textContent = 'Start Capture';
+      } else {
+        e.target.textContent = 'Stop Capture';
+        aegisTimer = setInterval(() => {
+          const ts = new Date().toISOString().split('T')[1].slice(0, 8);
+          const protos = ['TCP', 'UDP', 'TLSv1.3', 'DNS'];
+          const proto = protos[Math.floor(Math.random() * protos.length)];
+          const port = [443, 53, 22, 8080, 5432][Math.floor(Math.random() * 5)];
+          appendAegis(`[${ts}] AF_PACKET ${proto} 192.168.1.${10 + Math.floor(Math.random() * 40)} -> 10.0.0.1:${port} | SQLITE_LOG=OK`);
+        }, 700);
+      }
+    });
+
+    document.getElementById('injectAnomalyBtn').addEventListener('click', () => {
+      const ts = new Date().toISOString().split('T')[1].slice(0, 8);
+      appendAegis(`[${ts}] [ALERT] SYN burst detected from 185.220.101.${Math.floor(Math.random() * 200)} (ports 22,80,443,3306) -> flagged in sqlite::events`);
+    });
+
+    document.getElementById('clearAegisBtn').addEventListener('click', () => {
+      aegisLog.textContent = '[AEGIS] Buffer cleared.';
+    });
+
+    // ----- Live GitHub Repos Sync (./repos.json) -----
+    let allRepos = [];
+    const ghGrid = document.getElementById('ghReposGrid');
+    const syncStatus = document.getElementById('syncStatus');
+    const repoSearch = document.getElementById('repoSearch');
+    const repoLangFilter = document.getElementById('repoLangFilter');
+
+    function renderRepos() {
+      const q = repoSearch.value.trim().toLowerCase();
+      const lang = repoLangFilter.value;
+      const filtered = allRepos.filter((r) => {
+        const name = String(r.name || '');
+        const desc = String(r.description || '');
+        const rLang = String(r.language || 'Other');
+        const matchQ = !q || name.toLowerCase().includes(q) || desc.toLowerCase().includes(q);
+        const matchL = lang === 'all' || rLang === lang;
+        return matchQ && matchL;
+      });
+
+      if (!filtered.length) {
+        ghGrid.innerHTML = '<div class="card"><p>No matching repositories found.</p></div>';
+        return;
+      }
+
+      ghGrid.innerHTML = filtered.map((r) => {
+        const updated = r.pushed_at && !Number.isNaN(Date.parse(r.pushed_at))
+          ? new Date(r.pushed_at).toLocaleDateString()
+          : 'N/A';
+        const safeUrl = safeHttpsUrl(r.html_url);
+        const safeHomepage = safeHttpsUrl(r.homepage);
+        const stars = Number.isFinite(Number(r.stargazers_count)) ? Number(r.stargazers_count) : 0;
+        const topics = Array.isArray(r.topics) ? r.topics.slice(0, 4) : [];
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <div class="card-cat">${escapeHtml(r.language || 'Repository')}</div>
+                <h3>${escapeHtml(r.name || 'Untitled')}</h3>
+              </div>
+              <span class="tag">★ ${stars}</span>
+            </div>
+            <p>${escapeHtml(r.description || 'No description provided on GitHub yet.')}</p>
+            <div class="tags">
+              ${topics.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+              <span class="tag">Updated ${escapeHtml(updated)}</span>
+            </div>
+            <div class="card-actions">
+              ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Source ↗</a>` : ''}
+              ${safeHomepage ? `<a href="${escapeHtml(safeHomepage)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Live ↗</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadRepos() {
+      try {
+        const res = await fetch('./repos.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        allRepos = await res.json();
+        const langs = [...new Set(allRepos.map((r) => r.language || 'Other'))].sort();
+        repoLangFilter.innerHTML = '<option value="all">All Languages</option>'
+          + langs.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+        syncStatus.innerHTML = `<span class="status-dot"></span>Synced ${allRepos.length} repos`;
+        renderRepos();
+      } catch {
+        syncStatus.innerHTML = '<span class="status-dot warn"></span>Preview mode (serve via Live Server or GitHub Pages)';
+        ghGrid.innerHTML = '<div class="card"><p>Open this site via <strong>VS Code Live Server</strong> or deploy to <strong>GitHub Pages</strong> so the browser can fetch <code>./repos.json</code>.</p></div>';
+      }
+    }
+
+    repoSearch.addEventListener('input', renderRepos);
+    repoLangFilter.addEventListener('change', renderRepos);
+    loadRepos();
+  </script>
+</body>
+</html>
