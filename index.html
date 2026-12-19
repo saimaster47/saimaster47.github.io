@@ -261,10 +261,8 @@
       overflow: hidden;
       border-radius: 11px;
       background:
-        /* Subtle phosphor cipher grid */
         linear-gradient(to right, rgba(45, 212, 191, 0.045) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(45, 212, 191, 0.045) 1px, transparent 1px),
-        /* Ambient radial glow */
         radial-gradient(circle at 76% 24%, rgba(56, 189, 248, 0.14), transparent 44%),
         radial-gradient(circle at 18% 82%, rgba(45, 212, 191, 0.13), transparent 48%),
         radial-gradient(circle at 90% 86%, rgba(251, 191, 36, 0.07), transparent 40%),
@@ -273,7 +271,6 @@
       border: 1px solid rgba(45, 212, 191, 0.24);
     }
 
-    /* Subtle CRT scanline texture */
     .os-desktop::after {
       content: '';
       position: absolute;
@@ -289,7 +286,6 @@
       );
     }
 
-    /* Ambient right-side phosphor telemetry watermark filling empty desktop space */
     .desktop-wallpaper-art {
       position: absolute;
       inset: 0;
@@ -746,6 +742,58 @@
       background: rgba(45, 212, 191, 0.1);
     }
 
+    /* Bookshelf Catalog Cards */
+    .book-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .book-card {
+      background: #050d12;
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      border-left-width: 4px;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.77rem;
+    }
+
+    .book-card.highlighted {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+
+    .book-meta {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--os-muted);
+      margin-top: 4px;
+    }
+
+    /* TLDR Digest Cards */
+    .tldr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tldr-card {
+      background: #050d12;
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+
+    .tldr-card a {
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-decoration: none;
+    }
+
     /* GitHub Repo Cards */
     .repo-list {
       display: grid;
@@ -878,7 +926,6 @@
       color: #99f6e4;
     }
 
-    /* Mobile Adaptations */
     @media (max-width: 768px) {
       #osStage {
         padding: 52px 8px 8px;
@@ -979,7 +1026,6 @@
   <section id="osStage" aria-label="Portfolio Desktop Environment">
     <div class="crt-bezel">
       <div class="os-desktop" id="osDesktop">
-        <!-- Theme-matched decorative phosphor wallpaper filling empty right-hand space -->
         <div class="desktop-wallpaper-art" aria-hidden="true">
           <div class="wallpaper-ring"></div>
           <div class="wallpaper-hud">
@@ -1044,7 +1090,7 @@
           </div>
         </div>
 
-        <!-- 2. Aegis.sh (Project Aegis / Netrunner) -->
+        <!-- 2. Aegis.sh -->
         <div class="os-window closed" id="win-aegis" data-app="aegis">
           <div class="win-titlebar">
             <span>Aegis.sh — Project Aegis (Netrunner)</span>
@@ -1238,68 +1284,74 @@
           </div>
         </div>
 
-        <!-- 7. Bookshelf (Future Scanned Library Placeholder) -->
+        <!-- 7. Bookshelf (Data-driven from ./books.json) -->
         <div class="os-window closed" id="win-bookshelf" data-app="bookshelf">
           <div class="win-titlebar">
-            <span>Bookshelf — Scanned Library (Planned)</span>
+            <span>Bookshelf — Cataloged Library</span>
             <button type="button" class="win-btn" data-close="bookshelf">✕</button>
           </div>
           <div class="win-body">
             <div class="showcase-header">
               <div class="showcase-badges">
                 <span class="pill-cat">Left-Wall 3D Prop</span>
-                <span class="pill-mode roadmap">Future Integration</span>
+                <span class="pill-mode">./books.json Sync</span>
               </div>
-              <div class="showcase-title">Personal Bookshelf — Scanned Spine Catalog</div>
-              <div class="showcase-role">Planned: ISBN / Cover Scan → 3D Shelf Spines</div>
+              <div class="showcase-title">Personal Bookshelf — Spine Catalog</div>
+              <div class="showcase-role">Metadata Only · Pearson &amp; Publisher Licenses Respected</div>
               <p class="showcase-desc">
-                Reserved slot for scanning physical books and mapping each spine/cover onto the left-wall 3D bookshelf in the room.
+                Spines on the left-wall 3D bookshelf are generated from <code>./books.json</code>. Click a book spine in the room or filter by shelf below.
               </p>
               <div class="stack-tags">
-                <span class="stack-tag">books.json</span>
                 <span class="stack-tag">CanvasTexture Spines</span>
-                <span class="stack-tag">Future TODO</span>
+                <span class="stack-tag">ISBN / VBID Metadata</span>
+                <span class="stack-tag">No Full-Text Hosting</span>
               </div>
             </div>
-            <div class="os-out">PLANNED SHELF CATALOG (books.json)
-  [Shelf 1] Cryptography &amp; Security     — awaiting ISBN scan
-  [Shelf 2] Algorithms, Compilers &amp; AI   — awaiting ISBN scan
-  [Shelf 3] Systems, Math &amp; Philosophy   — awaiting ISBN scan
-
-NEXT STEP: Export scanned titles/colors into ./books.json and click spines to open notes.</div>
+            <div class="row">
+              <input id="bookSearch" class="os-input" placeholder="Search title, author, ISBN..." style="flex:1;min-width:150px;" />
+              <select id="bookShelfFilter" class="os-select" aria-label="Filter by shelf">
+                <option value="all">All Shelves</option>
+                <option value="1">Shelf 1 (Digital/Online)</option>
+                <option value="2">Shelf 2 (CS Core &amp; Systems)</option>
+                <option value="3">Shelf 3 (Networking &amp; Linear)</option>
+                <option value="4">Shelf 4 (Math &amp; Philosophy)</option>
+              </select>
+              <span id="bookStatus" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--amber);">Loading…</span>
+            </div>
+            <div class="book-list" id="bookList"></div>
           </div>
         </div>
 
-        <!-- 8. TLDR_News (Future Beanbag Coffee Table Newsletter Placeholder) -->
+        <!-- 8. TLDR_News (Data-driven from ./tldr.json) -->
         <div class="os-window closed" id="win-tldr" data-app="tldr">
           <div class="win-titlebar">
-            <span>TLDR_News — Coffee Table Reader (Planned)</span>
+            <span>TLDR_News — Coffee Table Reader</span>
             <button type="button" class="win-btn" data-close="tldr">✕</button>
           </div>
           <div class="win-body">
             <div class="showcase-header">
               <div class="showcase-badges">
                 <span class="pill-cat">Right-Corner 3D Prop</span>
-                <span class="pill-mode roadmap">Future Integration</span>
+                <span class="pill-mode">./tldr.json Sync</span>
               </div>
-              <div class="showcase-title">TLDR Tech Newsletter — Beanbag Newspaper Reader</div>
-              <div class="showcase-role">Planned: RSS / GitHub Action Digest → Coffee Table Papers</div>
+              <div class="showcase-title">TLDR Tech Newsletter — Digest Reader</div>
+              <div class="showcase-role">
+                Headlines via <a href="https://tldr.tech" target = "_blank" rel="noopener noreferrer" style="color:var(--cyan);"> TLDR (tldr.tech)</a> - informational purposes only; not investment, tax, or legal advice.
+              </a></div>
               <p class="showcase-desc">
-                Reserved slot for the newspapers sitting on the coffee table beside the right-side beanbag—future home for TLDR tech industry briefings.
+                Metadata + outbound <code>https://</code> links only (no full newsleter bodies), synced weekly via GitHub Actions.
               </p>
               <div class="stack-tags">
-                <span class="stack-tag">TLDR Digest</span>
-                <span class="stack-tag">tldr.json</span>
-                <span class="stack-tag">Future TODO</span>
+                <span class="stack-tag">GitHub Actions</span>
+                <span class="stack-tag">Metadata Only</span>
+                <span class="stack-tag">XSS-Safe</span>
               </div>
             </div>
-            <div class="os-out">PLANNED FEED PIPELINE (./tldr.json)
-  • Big Tech &amp; AI
-  • Programming &amp; Systems
-  • InfoSec &amp; Cryptography
-  • Startups &amp; Engineering Culture
-
-NEXT STEP: Add a scheduled feed/JSON sync so clicking the newspapers opens today's issue.</div>
+            <div class="row">
+              <input id="tldrSearch" class="os-input" placeholder="Filter headlines or topics..." style="flex:1;min-width:150px;" />
+              <span id="tldrStatus" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--amber);">Loading…</span>
+            </div>
+            <div class="tldr-list" id="tldrList"></div>
           </div>
         </div>
 
@@ -1408,7 +1460,7 @@ CERTIFICATIONS (2024–2026)
     import * as THREE from 'three';
 
     // =====================================================================
-    // SECURITY HELPERS — XSS Escaping & Strict HTTPS URL Validation
+    // SECURITY HELPERS — XSS Escaping, Strict HTTPS URLs & Hex Color Guard
     // =====================================================================
     function escapeHtml(value = '') {
       return String(value)
@@ -1427,6 +1479,11 @@ CERTIFICATIONS (2024–2026)
       } catch {
         return null;
       }
+    }
+
+    function safeHexColor(raw, fallback = '#2dd4bf') {
+      const str = String(raw || '').trim();
+      return /^#[0-9a-fA-F]{6}$/.test(str) ? str : fallback;
     }
 
     // =====================================================================
@@ -1470,7 +1527,6 @@ CERTIFICATIONS (2024–2026)
 
     const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 80);
 
-    // Camera Presets
     const CAM_PRESETS = {
       stepback: { pos: new THREE.Vector3(1.65, 2.55, 9.6), target: new THREE.Vector3(0, 1.25, -0.55) },
       desk:     { pos: new THREE.Vector3(0.5, 2.05, 5.15), target: new THREE.Vector3(0, 1.38, -0.35) },
@@ -1544,7 +1600,7 @@ CERTIFICATIONS (2024–2026)
       scene.add(leg);
     });
 
-    // Recessed Back Wall + Large Framed Window (fog:false on exterior plane for zero haze)
+    // Recessed Back Wall + Large Framed Window
     const wallMat = new THREE.MeshStandardMaterial({ color: 0x0c111b, roughness: 0.95 });
     const frameMat = new THREE.MeshStandardMaterial({ color: 0x222936, roughness: 0.5, metalness: 0.35 });
     const winW = 5.4, winH = 2.95, winY = 2.95, wallZ = -2.45;
@@ -1568,7 +1624,7 @@ CERTIFICATIONS (2024–2026)
     scene.add(sill, mullionV, mullionH);
 
     // =====================================================================
-    // LEFT WALL: BOOKSHELF (Placeholder for future scanned book spines)
+    // LEFT WALL: BOOKSHELF (Frame + Dynamic ./books.json Spine Renderer)
     // =====================================================================
     const bookshelfGroup = new THREE.Group();
     const shelfWoodMat = new THREE.MeshStandardMaterial({ color: 0x261a14, roughness: 0.72, metalness: 0.08 });
@@ -1582,56 +1638,76 @@ CERTIFICATIONS (2024–2026)
     backPanel.position.set(0, shelfH / 2, -shelfD / 2 + 0.03);
     bookshelfGroup.add(sideL, sideR, backPanel);
 
-    const spinePalette = [0x2dd4bf, 0x38bdf8, 0xfbbf24, 0xf97316, 0x64748b, 0x34d399, 0x94a3b8, 0xe11d48];
     const shelfHeights = [0.12, 0.96, 1.82, 2.68, 3.48];
-    shelfHeights.forEach((sy, sIdx) => {
+    shelfHeights.forEach((sy) => {
       const plank = new THREE.Mesh(new THREE.BoxGeometry(shelfW, 0.1, shelfD), shelfWoodMat);
       plank.position.set(0, sy, 0);
       bookshelfGroup.add(plank);
-
-      if (sIdx < shelfHeights.length - 1) {
-        let cursorX = -shelfW / 2 + 0.22;
-        let bIdx = 0;
-        while (cursorX < shelfW / 2 - 0.25) {
-          const bw = 0.11 + ((sIdx * 7 + bIdx * 5) % 4) * 0.035;
-          const bh = 0.56 + ((sIdx * 3 + bIdx * 11) % 3) * 0.07;
-          const colorHex = spinePalette[(sIdx * 5 + bIdx * 3) % spinePalette.length];
-          const book = new THREE.Mesh(
-            new THREE.BoxGeometry(bw, bh, 0.36),
-            new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.55, metalness: 0.1 })
-          );
-          book.position.set(cursorX + bw / 2, sy + 0.05 + bh / 2, 0.04);
-          book.userData = { label: 'Bookshelf — Scanned Books Catalog (Planned)', action: 'bookshelf' };
-          bookshelfGroup.add(book);
-          cursorX += bw + 0.025;
-          bIdx++;
-        }
-      }
     });
+
+    const dynamicSpinesGroup = new THREE.Group();
+    bookshelfGroup.add(dynamicSpinesGroup);
 
     bookshelfGroup.position.set(-6.35, -1.15, -0.45);
     bookshelfGroup.rotation.y = Math.PI / 2.6;
     scene.add(bookshelfGroup);
+
+    function createSpineTexture(book) {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      const baseColor = safeHexColor(book.color, '#2dd4bf');
+
+      ctx.fillStyle = baseColor;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Subtle vertical bevel/highlight
+      const grad = ctx.createLinearGradient(0, 0, c.width, 0);
+      grad.addColorStop(0, 'rgba(0,0,0,0.38)');
+      grad.addColorStop(0.22, 'rgba(255,255,255,0.16)');
+      grad.addColorStop(0.85, 'rgba(0,0,0,0.12)');
+      grad.addColorStop(1, 'rgba(0,0,0,0.45)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Top/bottom gold/phosphor bands
+      ctx.fillStyle = 'rgba(5, 8, 13, 0.55)';
+      ctx.fillRect(0, 18, c.width, 10);
+      ctx.fillRect(0, c.height - 28, c.width, 10);
+
+      // Rotated spine title
+      ctx.save();
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = '#061014';
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const label = String(book.title || 'Untitled').slice(0, 34);
+      ctx.fillText(label, 0, 0, c.height - 96);
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
 
     // =====================================================================
     // RIGHT CORNER: BEANBAG + COFFEE TABLE WITH TLDR NEWSPAPERS
     // =====================================================================
     const loungeGroup = new THREE.Group();
 
-    const beanbagMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
-      roughness: 0.88,
-      metalness: 0.05
-    });
+    const beanbagMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.88, metalness: 0.05 });
     const beanbagBase = new THREE.Mesh(new THREE.SphereGeometry(1.05, 24, 18), beanbagMat);
     beanbagBase.scale.set(1.18, 0.68, 1.12);
     beanbagBase.position.set(0, 0.42, 0);
-    beanbagBase.userData = { label: 'Beanbag Lounge — TLDR News Corner (Planned)', action: 'tldr' };
+    beanbagBase.userData = { label: 'Beanbag Lounge — TLDR News Reader', action: 'tldr' };
 
     const beanbagBack = new THREE.Mesh(new THREE.SphereGeometry(0.86, 20, 16), beanbagMat);
     beanbagBack.scale.set(1.05, 1.05, 0.85);
     beanbagBack.position.set(0.18, 0.92, -0.32);
-    beanbagBack.userData = { label: 'Beanbag Lounge — TLDR News Corner (Planned)', action: 'tldr' };
+    beanbagBack.userData = { label: 'Beanbag Lounge — TLDR News Reader', action: 'tldr' };
 
     const beanbagAccent = new THREE.Mesh(
       new THREE.TorusGeometry(0.62, 0.04, 10, 28),
@@ -1641,7 +1717,6 @@ CERTIFICATIONS (2024–2026)
     beanbagAccent.position.set(0, 0.82, 0);
     loungeGroup.add(beanbagBase, beanbagBack, beanbagAccent);
 
-    // Small coffee table beside the beanbag
     const tableMat = new THREE.MeshStandardMaterial({ color: 0x2b2019, roughness: 0.65 });
     const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.08, 24), tableMat);
     tableTop.position.set(-1.35, 0.56, 0.45);
@@ -1653,17 +1728,16 @@ CERTIFICATIONS (2024–2026)
       loungeGroup.add(tLeg);
     });
 
-    // Stacked TLDR newspapers on the coffee table
     const paperMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85 });
     const paper1 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.035, 0.42), paperMat);
     paper1.position.set(-1.35, 0.618, 0.45);
     paper1.rotation.y = 0.18;
-    paper1.userData = { label: 'TLDR Newspapers — Read Tech Digest (Planned)', action: 'tldr' };
+    paper1.userData = { label: 'TLDR Newspapers — Read Tech Digest', action: 'tldr' };
 
     const paper2 = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.028, 0.36), paperMat);
     paper2.position.set(-1.32, 0.648, 0.42);
     paper2.rotation.y = -0.24;
-    paper2.userData = { label: 'TLDR Newspapers — Read Tech Digest (Planned)', action: 'tldr' };
+    paper2.userData = { label: 'TLDR Newspapers — Read Tech Digest', action: 'tldr' };
 
     const tldrBanner = new THREE.Mesh(
       new THREE.BoxGeometry(0.32, 0.012, 0.09),
@@ -1671,14 +1745,14 @@ CERTIFICATIONS (2024–2026)
     );
     tldrBanner.position.set(-1.32, 0.668, 0.42);
     tldrBanner.rotation.y = -0.24;
-    tldrBanner.userData = { label: 'TLDR Newspapers — Read Tech Digest (Planned)', action: 'tldr' };
+    tldrBanner.userData = { label: 'TLDR Newspapers — Read Tech Digest', action: 'tldr' };
 
     loungeGroup.add(paper1, paper2, tldrBanner);
     loungeGroup.position.set(6.25, -1.15, 0.15);
     loungeGroup.rotation.y = -Math.PI / 4.2;
     scene.add(loungeGroup);
 
-    // Live Animated Exterior Window Canvas (5 Backdrops including Fall Leaves)
+    // Live Animated Exterior Window Canvas
     const extCanvas = document.createElement('canvas');
     extCanvas.width = 512;
     extCanvas.height = 280;
@@ -1695,72 +1769,44 @@ CERTIFICATIONS (2024–2026)
 
     let weatherMode = 'city';
     const buildings = Array.from({ length: 18 }, (_, i) => ({
-      x: i * 29 - 8,
-      w: 22 + ((i * 17) % 28),
-      h: 55 + ((i * 37) % 115),
-      seed: i * 13
+      x: i * 29 - 8, w: 22 + ((i * 17) % 28), h: 55 + ((i * 37) % 115), seed: i * 13
     }));
     const stars = Array.from({ length: 70 }, () => ({
-      x: Math.random() * 512,
-      y: Math.random() * 170,
-      r: 0.7 + Math.random() * 1.4,
-      phase: Math.random() * Math.PI * 2
+      x: Math.random() * 512, y: Math.random() * 170, r: 0.7 + Math.random() * 1.4, phase: Math.random() * Math.PI * 2
     }));
     const rainDrops = Array.from({ length: 95 }, () => ({
-      x: Math.random() * 512,
-      y: Math.random() * 280,
-      len: 10 + Math.random() * 18,
-      spd: 5.5 + Math.random() * 5
+      x: Math.random() * 512, y: Math.random() * 280, len: 10 + Math.random() * 18, spd: 5.5 + Math.random() * 5
     }));
     const snowFlakes = Array.from({ length: 85 }, () => ({
-      x: Math.random() * 512,
-      y: Math.random() * 280,
-      r: 1.2 + Math.random() * 2.2,
-      spd: 0.6 + Math.random() * 1.2,
-      drift: Math.random() * Math.PI * 2
+      x: Math.random() * 512, y: Math.random() * 280, r: 1.2 + Math.random() * 2.2, spd: 0.6 + Math.random() * 1.2, drift: Math.random() * Math.PI * 2
     }));
     const LEAF_COLORS = ['#dc2626', '#ea580c', '#d97706', '#f59e0b', '#b45309'];
     const fallLeaves = Array.from({ length: 58 }, () => ({
-      x: Math.random() * 512,
-      y: Math.random() * 280,
-      w: 5 + Math.random() * 6,
-      h: 3 + Math.random() * 3.5,
-      spd: 0.8 + Math.random() * 1.4,
-      sway: Math.random() * Math.PI * 2,
-      rot: Math.random() * Math.PI * 2,
-      rotSpd: (Math.random() - 0.5) * 0.08,
-      color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+      x: Math.random() * 512, y: Math.random() * 280, w: 5 + Math.random() * 6, h: 3 + Math.random() * 3.5,
+      spd: 0.8 + Math.random() * 1.4, sway: Math.random() * Math.PI * 2, rot: Math.random() * Math.PI * 2,
+      rotSpd: (Math.random() - 0.5) * 0.08, color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
     }));
 
     function drawWeather(nowMs) {
       const t = nowMs * 0.001;
-      const w = extCanvas.width;
-      const h = extCanvas.height;
+      const w = extCanvas.width, h = extCanvas.height;
 
       if (weatherMode === 'city') {
         const g = extCtx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#070918');
-        g.addColorStop(0.55, '#191438');
-        g.addColorStop(1, '#311a4f');
-        extCtx.fillStyle = g;
-        extCtx.fillRect(0, 0, w, h);
-
+        g.addColorStop(0, '#070918'); g.addColorStop(0.55, '#191438'); g.addColorStop(1, '#311a4f');
+        extCtx.fillStyle = g; extCtx.fillRect(0, 0, w, h);
         stars.forEach((s) => {
           extCtx.fillStyle = `rgba(226,232,240,${(0.25 + 0.55 * Math.abs(Math.sin(t * 1.2 + s.phase))).toFixed(2)})`;
           extCtx.fillRect(s.x, s.y, s.r, s.r);
         });
-
         buildings.forEach((b) => {
-          extCtx.fillStyle = '#090b16';
-          extCtx.fillRect(b.x, h - b.h, b.w, b.h);
+          extCtx.fillStyle = '#090b16'; extCtx.fillRect(b.x, h - b.h, b.w, b.h);
           for (let wy = h - b.h + 8; wy < h - 10; wy += 12) {
             for (let wx = b.x + 4; wx < b.x + b.w - 5; wx += 8) {
               const flicker = Math.sin(t * 1.4 + wx * 0.37 + wy * 0.23 + b.seed);
               if (flicker > 0.22) {
                 const alpha = (0.45 + 0.55 * Math.sin(t * 3.2 + wx * 0.9 + b.seed)).toFixed(2);
-                extCtx.fillStyle = (wx + wy) % 3 === 0
-                  ? `rgba(92,225,255,${alpha})`
-                  : `rgba(255,196,92,${alpha})`;
+                extCtx.fillStyle = (wx + wy) % 3 === 0 ? `rgba(92,225,255,${alpha})` : `rgba(255,196,92,${alpha})`;
                 extCtx.fillRect(wx, wy, 4, 6);
               }
             }
@@ -1768,97 +1814,52 @@ CERTIFICATIONS (2024–2026)
         });
       } else if (weatherMode === 'rain') {
         const g = extCtx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#0a1220');
-        g.addColorStop(0.6, '#152438');
-        g.addColorStop(1, '#1f344d');
-        extCtx.fillStyle = g;
-        extCtx.fillRect(0, 0, w, h);
-        extCtx.strokeStyle = 'rgba(148,210,255,0.58)';
-        extCtx.lineWidth = 1.2;
+        g.addColorStop(0, '#0a1220'); g.addColorStop(0.6, '#152438'); g.addColorStop(1, '#1f344d');
+        extCtx.fillStyle = g; extCtx.fillRect(0, 0, w, h);
+        extCtx.strokeStyle = 'rgba(148,210,255,0.58)'; extCtx.lineWidth = 1.2;
         rainDrops.forEach((r) => {
-          r.y += r.spd;
-          r.x -= r.spd * 0.18;
+          r.y += r.spd; r.x -= r.spd * 0.18;
           if (r.y > h) { r.y = -r.len; r.x = Math.random() * (w + 60); }
-          extCtx.beginPath();
-          extCtx.moveTo(r.x, r.y);
-          extCtx.lineTo(r.x - 3, r.y + r.len);
-          extCtx.stroke();
+          extCtx.beginPath(); extCtx.moveTo(r.x, r.y); extCtx.lineTo(r.x - 3, r.y + r.len); extCtx.stroke();
         });
       } else if (weatherMode === 'snow') {
         const g = extCtx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#0e1d36');
-        g.addColorStop(0.6, '#233f68');
-        g.addColorStop(1, '#4b6d94');
-        extCtx.fillStyle = g;
-        extCtx.fillRect(0, 0, w, h);
+        g.addColorStop(0, '#0e1d36'); g.addColorStop(0.6, '#233f68'); g.addColorStop(1, '#4b6d94');
+        extCtx.fillStyle = g; extCtx.fillRect(0, 0, w, h);
         extCtx.fillStyle = '#dbeafe';
-        extCtx.beginPath();
-        extCtx.moveTo(0, h);
-        extCtx.quadraticCurveTo(140, h - 52, 290, h - 22);
-        extCtx.quadraticCurveTo(420, h - 5, w, h - 42);
-        extCtx.lineTo(w, h);
-        extCtx.closePath();
-        extCtx.fill();
+        extCtx.beginPath(); extCtx.moveTo(0, h); extCtx.quadraticCurveTo(140, h - 52, 290, h - 22);
+        extCtx.quadraticCurveTo(420, h - 5, w, h - 42); extCtx.lineTo(w, h); extCtx.closePath(); extCtx.fill();
         extCtx.fillStyle = 'rgba(241,245,249,0.92)';
         snowFlakes.forEach((f) => {
-          f.y += f.spd;
-          f.x += Math.sin(t + f.drift) * 0.55;
+          f.y += f.spd; f.x += Math.sin(t + f.drift) * 0.55;
           if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
-          extCtx.beginPath();
-          extCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          extCtx.fill();
+          extCtx.beginPath(); extCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); extCtx.fill();
         });
       } else if (weatherMode === 'fall') {
         const g = extCtx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#1e1118');
-        g.addColorStop(0.5, '#592318');
-        g.addColorStop(0.85, '#b45309');
-        g.addColorStop(1, '#f59e0b');
-        extCtx.fillStyle = g;
-        extCtx.fillRect(0, 0, w, h);
-        extCtx.fillStyle = '#231014';
-        extCtx.fillRect(0, h - 28, w, 28);
+        g.addColorStop(0, '#1e1118'); g.addColorStop(0.5, '#592318'); g.addColorStop(0.85, '#b45309'); g.addColorStop(1, '#f59e0b');
+        extCtx.fillStyle = g; extCtx.fillRect(0, 0, w, h);
+        extCtx.fillStyle = '#231014'; extCtx.fillRect(0, h - 28, w, 28);
         [60, 145, 365, 445].forEach((tx, idx) => {
-          extCtx.beginPath();
-          extCtx.arc(tx, h - 34 - (idx % 2) * 14, 38 + (idx % 2) * 10, 0, Math.PI * 2);
-          extCtx.fill();
+          extCtx.beginPath(); extCtx.arc(tx, h - 34 - (idx % 2) * 14, 38 + (idx % 2) * 10, 0, Math.PI * 2); extCtx.fill();
         });
         fallLeaves.forEach((lf) => {
-          lf.y += lf.spd;
-          lf.x += Math.sin(t * 1.4 + lf.sway) * 1.05 + 0.35;
-          lf.rot += lf.rotSpd;
+          lf.y += lf.spd; lf.x += Math.sin(t * 1.4 + lf.sway) * 1.05 + 0.35; lf.rot += lf.rotSpd;
           if (lf.y > h + 8) { lf.y = -10; lf.x = Math.random() * w; }
           if (lf.x > w + 12) lf.x = -12;
-          extCtx.save();
-          extCtx.translate(lf.x, lf.y);
-          extCtx.rotate(lf.rot);
-          extCtx.fillStyle = lf.color;
-          extCtx.beginPath();
-          extCtx.ellipse(0, 0, lf.w, lf.h, 0, 0, Math.PI * 2);
-          extCtx.fill();
-          extCtx.restore();
+          extCtx.save(); extCtx.translate(lf.x, lf.y); extCtx.rotate(lf.rot); extCtx.fillStyle = lf.color;
+          extCtx.beginPath(); extCtx.ellipse(0, 0, lf.w, lf.h, 0, 0, Math.PI * 2); extCtx.fill(); extCtx.restore();
         });
       } else {
         const g = extCtx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#0b1e42');
-        g.addColorStop(0.6, '#1d4d88');
-        g.addColorStop(1, '#60a5fa');
-        extCtx.fillStyle = g;
-        extCtx.fillRect(0, 0, w, h);
+        g.addColorStop(0, '#0b1e42'); g.addColorStop(0.6, '#1d4d88'); g.addColorStop(1, '#60a5fa');
+        extCtx.fillStyle = g; extCtx.fillRect(0, 0, w, h);
         stars.forEach((s) => {
           extCtx.fillStyle = `rgba(255,255,255,${(0.3 + 0.45 * Math.abs(Math.sin(t * 0.9 + s.phase))).toFixed(2)})`;
-          extCtx.beginPath();
-          extCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          extCtx.fill();
+          extCtx.beginPath(); extCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); extCtx.fill();
         });
-        extCtx.fillStyle = '#fef9c3';
-        extCtx.beginPath();
-        extCtx.arc(410, 62, 22, 0, Math.PI * 2);
-        extCtx.fill();
-        extCtx.fillStyle = '#123163';
-        extCtx.beginPath();
-        extCtx.arc(420, 56, 19, 0, Math.PI * 2);
-        extCtx.fill();
+        extCtx.fillStyle = '#fef9c3'; extCtx.beginPath(); extCtx.arc(410, 62, 22, 0, Math.PI * 2); extCtx.fill();
+        extCtx.fillStyle = '#123163'; extCtx.beginPath(); extCtx.arc(420, 56, 19, 0, Math.PI * 2); extCtx.fill();
       }
       extTex.needsUpdate = true;
     }
@@ -1879,16 +1880,14 @@ CERTIFICATIONS (2024–2026)
       weatherSelect.value = mode;
       osWeatherSelect.value = mode;
       const cfg = WEATHER_LIGHTS[mode];
-      windowDirLight.color.setHex(cfg.dir);
-      windowDirLight.intensity = cfg.dirI;
-      windowBounceLight.color.setHex(cfg.bounce);
-      windowBounceLight.intensity = cfg.bounceI;
+      windowDirLight.color.setHex(cfg.dir); windowDirLight.intensity = cfg.dirI;
+      windowBounceLight.color.setHex(cfg.bounce); windowBounceLight.intensity = cfg.bounceI;
     }
     weatherSelect.addEventListener('change', (e) => setWeather(e.target.value));
     osWeatherSelect.addEventListener('change', (e) => setWeather(e.target.value));
     setWeather('city');
 
-    // Desk Props: CRT Monitor, Keyboard, KeyChain Fob, Sticky Note, Mug, Amber Desk Lamp
+    // Desk Props
     const bezel = new THREE.Mesh(
       new THREE.BoxGeometry(2.35, 1.72, 1.25),
       new THREE.MeshStandardMaterial({ color: 0x262b35, roughness: 0.55, metalness: 0.2 })
@@ -1954,7 +1953,7 @@ CERTIFICATIONS (2024–2026)
     lampShade.rotation.z = -0.35;
     scene.add(lampBase, lampStem, lampShade);
 
-    // 3D Ergonomic Gaming Chair (rotatable via Spin buttons)
+    // 3D Ergonomic Gaming Chair
     const chairGroup = new THREE.Group();
     const chairBlack = new THREE.MeshStandardMaterial({ color: 0x151922, roughness: 0.65, metalness: 0.15 });
     const chairTrim = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x0f766e, emissiveIntensity: 0.25, roughness: 0.4 });
@@ -1966,7 +1965,6 @@ CERTIFICATIONS (2024–2026)
       spoke.position.set(Math.sin(ang) * 0.36, -0.98, Math.cos(ang) * 0.36);
       spoke.rotation.y = ang;
       chairGroup.add(spoke);
-
       const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.07, 12), chairBlack);
       wheel.rotation.z = Math.PI / 2;
       wheel.position.set(Math.sin(ang) * 0.72, -1.07, Math.cos(ang) * 0.72);
@@ -2008,45 +2006,33 @@ CERTIFICATIONS (2024–2026)
     document.getElementById('chairLeftBtn').addEventListener('click', () => { targetChairYaw -= Math.PI / 4; });
     document.getElementById('chairRightBtn').addEventListener('click', () => { targetChairYaw += Math.PI / 4; });
 
-    // Full 3D Orbit Around the Desk + Prop Raycasting
+    // Orbit & Raycasting
     let draggingCam = false, dragMoved = false, lastX = 0, lastY = 0;
     let orbitYaw = 0, orbitPitch = 0;
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(-9, -9);
     const pickables = [
       screenMesh, keyboard, fob, note, backrest,
-      ...bookshelfGroup.children.filter((m) => m.userData?.action),
       ...loungeGroup.children.filter((m) => m.userData?.action)
     ];
 
     canvas.addEventListener('pointerdown', (e) => {
       if (osStage.classList.contains('active')) return;
-      draggingCam = true;
-      dragMoved = false;
-      lastX = e.clientX;
-      lastY = e.clientY;
+      draggingCam = true; dragMoved = false; lastX = e.clientX; lastY = e.clientY;
     });
-
-    window.addEventListener('pointerup', () => {
-      draggingCam = false;
-    });
+    window.addEventListener('pointerup', () => { draggingCam = false; });
 
     canvas.addEventListener('pointermove', (e) => {
-      if (osStage.classList.contains('active')) {
-        tooltip.style.opacity = '0';
-        return;
-      }
+      if (osStage.classList.contains('active')) { tooltip.style.opacity = '0'; return; }
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
 
       if (draggingCam) {
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
         if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
         orbitYaw = Math.max(-1.45, Math.min(1.45, orbitYaw - dx * 0.006));
         orbitPitch = Math.max(-0.35, Math.min(0.65, orbitPitch + dy * 0.004));
-        lastX = e.clientX;
-        lastY = e.clientY;
+        lastX = e.clientX; lastY = e.clientY;
       }
 
       raycaster.setFromCamera(pointer, camera);
@@ -2068,24 +2054,27 @@ CERTIFICATIONS (2024–2026)
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(pickables);
       if (hits.length > 0) {
-        const action = hits[0].object.userData.action;
-        if (action === 'monitor') setCameraPreset('monitor');
-        else { openWindow(action); setCameraPreset('monitor'); }
+        const { action, bookIndex } = hits[0].object.userData;
+        if (action === 'monitor') {
+          setCameraPreset('monitor');
+        } else {
+          openWindow(action);
+          if (action === 'bookshelf' && typeof bookIndex === 'number') {
+            highlightedBookIndex = bookIndex;
+            renderBooks();
+          }
+          setCameraPreset('monitor');
+        }
       }
     });
 
     document.querySelectorAll('[data-cam]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        orbitYaw = 0;
-        orbitPitch = 0;
-        setCameraPreset(btn.dataset.cam);
-      });
+      btn.addEventListener('click', () => { orbitYaw = 0; orbitPitch = 0; setCameraPreset(btn.dataset.cam); });
     });
 
     function animate(timeMs) {
       requestAnimationFrame(animate);
       drawWeather(timeMs);
-
       chairGroup.rotation.y += (targetChairYaw - chairGroup.rotation.y) * 0.14;
 
       const desiredPos = targetCamPos.clone();
@@ -2112,15 +2101,14 @@ CERTIFICATIONS (2024–2026)
     });
 
     // =====================================================================
-    // PORTFOLIO OS WINDOW MANAGER (Free Placement + Viewport Clamped)
+    // PORTFOLIO OS WINDOW MANAGER
     // =====================================================================
     const osDesktop = document.getElementById('osDesktop');
     const taskbarPills = document.getElementById('taskbarPills');
     let zTop = 15, cascadeIdx = 0;
 
     function clampWindow(win) {
-      const w = osDesktop.clientWidth;
-      const h = osDesktop.clientHeight;
+      const w = osDesktop.clientWidth, h = osDesktop.clientHeight;
       const maxL = Math.max(8, w - win.offsetWidth - 8);
       const maxT = Math.max(8, h - win.offsetHeight - 8);
       const curL = Number.parseFloat(win.style.left);
@@ -2131,8 +2119,7 @@ CERTIFICATIONS (2024–2026)
 
     function placeWindow(win) {
       if (window.innerWidth <= 768) {
-        win.style.left = '8px';
-        win.style.top = '8px';
+        win.style.left = '8px'; win.style.top = '8px';
       } else {
         const preferredLeft = Math.min(410, osDesktop.clientWidth - win.offsetWidth - 16);
         const offset = (cascadeIdx % 4) * 14;
@@ -2184,12 +2171,8 @@ CERTIFICATIONS (2024–2026)
       let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
       bar.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button')) return;
-        dragging = true;
-        openWindow(win.dataset.app);
-        startX = e.clientX;
-        startY = e.clientY;
-        origL = win.offsetLeft;
-        origT = win.offsetTop;
+        dragging = true; openWindow(win.dataset.app);
+        startX = e.clientX; startY = e.clientY; origL = win.offsetLeft; origT = win.offsetTop;
         bar.setPointerCapture(e.pointerId);
       });
       bar.addEventListener('pointermove', (e) => {
@@ -2205,7 +2188,7 @@ CERTIFICATIONS (2024–2026)
     document.getElementById('startMenuBtn').addEventListener('click', () => openWindow('resume'));
     syncTaskbar();
 
-    // Live Taskbar Clock (defaults to 12-hour with AM/PM; toggleable 12h / 24h)
+    // Live Taskbar Clock
     const clockEl = document.getElementById('osClock');
     const menuClockToggleBtn = document.getElementById('menuClockToggleBtn');
     const menuClockLabel = document.getElementById('menuClockLabel');
@@ -2213,24 +2196,13 @@ CERTIFICATIONS (2024–2026)
 
     function formatClockTime(date) {
       if (use24HourClock) return date.toTimeString().slice(0, 8);
-      return date.toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
-      });
+      return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
     }
-
     function tickClock() {
       clockEl.textContent = formatClockTime(new Date());
       menuClockLabel.textContent = use24HourClock ? '24h' : '12h (AM/PM)';
     }
-
-    function toggleClockFormat() {
-      use24HourClock = !use24HourClock;
-      tickClock();
-    }
-
+    function toggleClockFormat() { use24HourClock = !use24HourClock; tickClock(); }
     clockEl.addEventListener('click', toggleClockFormat);
     menuClockToggleBtn.addEventListener('click', toggleClockFormat);
     tickClock();
@@ -2243,10 +2215,9 @@ CERTIFICATIONS (2024–2026)
       'BIOS POST OK — saimaster47 // portfolio',
       'Loading 3D night-audit desk, bookshelf & TLDR beanbag lounge...',
       'Mounting KeyChain GF(257), Aegis, Parser, SudokuAI, FileMgr, PPOP sandboxes...',
-      'Securing ./repos.json loader with escapeHtml() & HTTPS checks...',
+      'Syncing ./books.json spines, ./tldr.json digest & ./repos.json...',
       'Portfolio ready.'
     ];
-
     function runBoot() {
       setMenuOpen(false);
       bootOverlay.classList.remove('hidden');
@@ -2257,30 +2228,21 @@ CERTIFICATIONS (2024–2026)
         else clearInterval(timer);
       }, 210);
     }
-    document.getElementById('enterDeskBtn').addEventListener('click', () => {
-      bootOverlay.classList.add('hidden');
-    });
+    document.getElementById('enterDeskBtn').addEventListener('click', () => bootOverlay.classList.add('hidden'));
     document.getElementById('replayBootBtn').addEventListener('click', runBoot);
     runBoot();
 
     // =====================================================================
-    // SANDBOX 1: KEYCHAIN — SHAMIR SECRET SHARING GF(257)
+    // SANDBOX 1–6 (KeyChain, Aegis, Parser, SudokuAI, FileMgr, PPOP)
     // =====================================================================
     const PRIME = 257;
     const modP = (n) => ((n % PRIME) + PRIME) % PRIME;
     function modInv(a) {
       let t = 0, newT = 1, r = PRIME, newR = modP(a);
-      while (newR !== 0) {
-        const q = Math.floor(r / newR);
-        [t, newT] = [newT, t - q * newT];
-        [r, newR] = [newR, r - q * newR];
-      }
+      while (newR !== 0) { const q = Math.floor(r / newR); [t, newT] = [newT, t - q * newT]; [r, newR] = [newR, r - q * newR]; }
       return modP(t);
     }
-
-    let shares = [];
-    let selectedShares = new Set([0, 1, 2]);
-
+    let shares = [], selectedShares = new Set([0, 1, 2]);
     function splitSecret(text, n = 5, k = 3) {
       const bytes = Array.from(new TextEncoder().encode(text));
       const out = Array.from({ length: n }, (_, i) => ({ x: i + 1, ys: [] }));
@@ -2288,15 +2250,13 @@ CERTIFICATIONS (2024–2026)
         const coeffs = [b];
         for (let d = 1; d < k; d++) coeffs.push(Math.floor(Math.random() * PRIME));
         for (let i = 0; i < n; i++) {
-          const x = i + 1;
-          let y = 0;
+          const x = i + 1; let y = 0;
           for (let d = 0; d < k; d++) y = modP(y + coeffs[d] * (x ** d));
           out[i].ys.push(y);
         }
       }
       return out;
     }
-
     function recoverSecret(chosen) {
       if (!chosen.length) return '';
       const bytes = [];
@@ -2306,8 +2266,7 @@ CERTIFICATIONS (2024–2026)
           let num = 1, den = 1;
           for (let j = 0; j < chosen.length; j++) {
             if (i === j) continue;
-            num = modP(num * -chosen[j].x);
-            den = modP(den * (chosen[i].x - chosen[j].x));
+            num = modP(num * -chosen[j].x); den = modP(den * (chosen[i].x - chosen[j].x));
           }
           sum = modP(sum + chosen[i].ys[pos] * modP(num * modInv(den)));
         }
@@ -2315,7 +2274,6 @@ CERTIFICATIONS (2024–2026)
       }
       return new TextDecoder().decode(new Uint8Array(bytes));
     }
-
     function renderShares() {
       const grid = document.getElementById('shareGrid');
       grid.innerHTML = shares.map((s, idx) => `
@@ -2327,22 +2285,17 @@ CERTIFICATIONS (2024–2026)
       grid.querySelectorAll('input').forEach((cb) => {
         cb.addEventListener('change', () => {
           const idx = Number(cb.dataset.sidx);
-          if (cb.checked) selectedShares.add(idx);
-          else selectedShares.delete(idx);
+          if (cb.checked) selectedShares.add(idx); else selectedShares.delete(idx);
           renderShares();
         });
       });
     }
-
     document.getElementById('shamirSplitBtn').addEventListener('click', () => {
       const secret = document.getElementById('shamirSecret').value.trim();
       if (!secret) return;
-      shares = splitSecret(secret, 5, 3);
-      selectedShares = new Set([0, 1, 2]);
-      renderShares();
+      shares = splitSecret(secret, 5, 3); selectedShares = new Set([0, 1, 2]); renderShares();
       document.getElementById('shamirOut').textContent = 'Split into 5 shares over GF(257) with threshold k=3.\nSelect any 3+ shares and click "Reconstruct".';
     });
-
     document.getElementById('shamirRecoverBtn').addEventListener('click', () => {
       if (!shares.length) return;
       const chosen = Array.from(selectedShares).map((i) => shares[i]);
@@ -2352,19 +2305,14 @@ CERTIFICATIONS (2024–2026)
         : `Insufficient shares (${chosen.length}/3) => "${text}" (corrupted noise)`;
     });
 
-    // =====================================================================
-    // SANDBOX 2: PROJECT AEGIS (NETRUNNER) PACKET STREAM
-    // =====================================================================
     let aegisTimer = null, pktCount = 0, alertCount = 0;
     const aegisLog = document.getElementById('aegisLog');
     const aegisPktCount = document.getElementById('aegisPktCount');
     const aegisAlertCount = document.getElementById('aegisAlertCount');
     const logAegis = (msg) => { aegisLog.textContent += `\n${msg}`; aegisLog.scrollTop = aegisLog.scrollHeight; };
-
     document.getElementById('aegisToggleBtn').addEventListener('click', (e) => {
-      if (aegisTimer) {
-        clearInterval(aegisTimer); aegisTimer = null; e.target.textContent = 'Start Capture';
-      } else {
+      if (aegisTimer) { clearInterval(aegisTimer); aegisTimer = null; e.target.textContent = 'Start Capture'; }
+      else {
         e.target.textContent = 'Stop Capture';
         aegisTimer = setInterval(() => {
           pktCount += 1; aegisPktCount.textContent = String(pktCount);
@@ -2380,163 +2328,86 @@ CERTIFICATIONS (2024–2026)
       logAegis(`[ALERT] SYN scan burst from 185.220.101.${Math.floor(Math.random() * 200)} (ports 22,80,443,3306) -> flagged in sqlite::events`);
     });
     document.getElementById('aegisClearBtn').addEventListener('click', () => {
-      pktCount = 0; alertCount = 0;
-      aegisPktCount.textContent = '0'; aegisAlertCount.textContent = '0';
+      pktCount = 0; alertCount = 0; aegisPktCount.textContent = '0'; aegisAlertCount.textContent = '0';
       aegisLog.textContent = '[AEGIS] Buffer cleared.';
     });
 
-    // =====================================================================
-    // SANDBOX 3: RECURSIVE DESCENT PARSER
-    // =====================================================================
     function parseExpr(src) {
-      const tokens = [];
-      let i = 0;
+      const tokens = []; let i = 0;
       while (i < src.length) {
         if (/\s/.test(src[i])) { i++; continue; }
         if (/\d/.test(src[i])) {
-          let num = '';
-          while (i < src.length && /[\d.]/.test(src[i])) num += src[i++];
+          let num = ''; while (i < src.length && /[\d.]/.test(src[i])) num += src[i++];
           tokens.push({ type: 'NUM', value: Number(num) });
-        } else if ('+-*/()'.includes(src[i])) {
-          tokens.push({ type: src[i], value: src[i] }); i++;
-        } else {
-          throw new Error(`Unexpected character '${src[i]}'`);
-        }
+        } else if ('+-*/()'.includes(src[i])) { tokens.push({ type: src[i], value: src[i] }); i++; }
+        else throw new Error(`Unexpected character '${src[i]}'`);
       }
       let pos = 0;
-      const peek = () => tokens[pos];
-      const consume = () => tokens[pos++];
-      function expr() {
-        let node = term();
-        while (peek() && (peek().type === '+' || peek().type === '-')) node = { type: 'BinaryExpr', op: consume().type, left: node, right: term() };
-        return node;
-      }
-      function term() {
-        let node = factor();
-        while (peek() && (peek().type === '*' || peek().type === '/')) node = { type: 'BinaryExpr', op: consume().type, left: node, right: factor() };
-        return node;
-      }
+      const peek = () => tokens[pos], consume = () => tokens[pos++];
+      function expr() { let node = term(); while (peek() && (peek().type === '+' || peek().type === '-')) node = { type: 'BinaryExpr', op: consume().type, left: node, right: term() }; return node; }
+      function term() { let node = factor(); while (peek() && (peek().type === '*' || peek().type === '/')) node = { type: 'BinaryExpr', op: consume().type, left: node, right: factor() }; return node; }
       function factor() {
-        const tok = peek();
-        if (!tok) throw new Error('Unexpected end of input');
+        const tok = peek(); if (!tok) throw new Error('Unexpected end of input');
         if (tok.type === 'NUM') { consume(); return { type: 'Literal', value: tok.value }; }
-        if (tok.type === '(') {
-          consume();
-          const node = expr();
-          if (!peek() || peek().type !== ')') throw new Error("Expected closing ')'");
-          consume();
-          return node;
-        }
+        if (tok.type === '(') { consume(); const node = expr(); if (!peek() || peek().type !== ')') throw new Error("Expected closing ')'"); consume(); return node; }
         throw new Error(`Unexpected token '${tok.value}'`);
       }
       const ast = expr();
       if (pos < tokens.length) throw new Error(`Trailing token '${tokens[pos].value}'`);
       return { tokens, ast };
     }
-
     function runParser() {
-      const strip = document.getElementById('tokenStrip');
-      const out = document.getElementById('parserOut');
+      const strip = document.getElementById('tokenStrip'), out = document.getElementById('parserOut');
       try {
         const res = parseExpr(document.getElementById('parserInput').value);
         strip.innerHTML = res.tokens.map((t) => `<span class="tok-pill">${escapeHtml(t.type)}:${escapeHtml(t.value)}</span>`).join('');
         out.textContent = JSON.stringify(res.ast, null, 2);
-      } catch (err) {
-        strip.innerHTML = '';
-        out.textContent = `SyntaxError: ${err.message}`;
-      }
+      } catch (err) { strip.innerHTML = ''; out.textContent = `SyntaxError: ${err.message}`; }
     }
     document.getElementById('parserRunBtn').addEventListener('click', runParser);
-    document.querySelectorAll('[data-expr]').forEach((b) => {
-      b.addEventListener('click', () => { document.getElementById('parserInput').value = b.dataset.expr; runParser(); });
-    });
+    document.querySelectorAll('[data-expr]').forEach((b) => b.addEventListener('click', () => { document.getElementById('parserInput').value = b.dataset.expr; runParser(); }));
     runParser();
 
-    // =====================================================================
-    // SANDBOX 4: RANDOMIZED AI MRV SUDOKU SOLVER
-    // =====================================================================
     function shuffleArray(arr) {
       const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
+      for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
       return copy;
     }
-
     function generateSudokuPuzzle(blanks = 48) {
       const b = Array.from({ length: 9 }, () => Array(9).fill(0));
       function isSafe(r, c, val) {
-        for (let i = 0; i < 9; i++) {
-          if (b[r][i] === val || b[i][c] === val) return false;
-        }
-        const br = Math.floor(r / 3) * 3;
-        const bc = Math.floor(c / 3) * 3;
-        for (let dr = 0; dr < 3; dr++) {
-          for (let dc = 0; dc < 3; dc++) {
-            if (b[br + dr][bc + dc] === val) return false;
-          }
-        }
+        for (let i = 0; i < 9; i++) if (b[r][i] === val || b[i][c] === val) return false;
+        const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+        for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) if (b[br + dr][bc + dc] === val) return false;
         return true;
       }
       function fill(idx = 0) {
         if (idx === 81) return true;
-        const r = Math.floor(idx / 9);
-        const c = idx % 9;
-        for (const v of shuffleArray([1, 2, 3, 4, 5, 6, 7, 8, 9])) {
-          if (isSafe(r, c, v)) {
-            b[r][c] = v;
-            if (fill(idx + 1)) return true;
-            b[r][c] = 0;
-          }
+        const r = Math.floor(idx / 9), c = idx % 9;
+        for (const v of shuffleArray([1,2,3,4,5,6,7,8,9])) {
+          if (isSafe(r, c, v)) { b[r][c] = v; if (fill(idx + 1)) return true; b[r][c] = 0; }
         }
         return false;
       }
       fill(0);
       const cells = shuffleArray(Array.from({ length: 81 }, (_, i) => i));
-      for (let i = 0; i < blanks; i++) {
-        const idx = cells[i];
-        b[Math.floor(idx / 9)][idx % 9] = 0;
-      }
+      for (let i = 0; i < blanks; i++) { const idx = cells[i]; b[Math.floor(idx / 9)][idx % 9] = 0; }
       return b;
     }
-
-    let currentPuzzle = generateSudokuPuzzle(48);
-    let board = currentPuzzle.map((r) => [...r]);
-
+    let currentPuzzle = generateSudokuPuzzle(48), board = currentPuzzle.map((r) => [...r]);
     function renderSudoku() {
-      const grid = document.getElementById('sudokuGrid');
-      grid.innerHTML = '';
-      for (let r = 0; r < 9; r++) {
-        for (let c = 0; c < 9; c++) {
-          const cell = document.createElement('div');
-          cell.className = `sudoku-cell ${currentPuzzle[r][c] ? 'given' : ''} ${c === 2 || c === 5 ? 'b-right' : ''} ${r === 2 || r === 5 ? 'b-bottom' : ''}`;
-          cell.textContent = board[r][c] || '';
-          grid.appendChild(cell);
-        }
+      const grid = document.getElementById('sudokuGrid'); grid.innerHTML = '';
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+        const cell = document.createElement('div');
+        cell.className = `sudoku-cell ${currentPuzzle[r][c] ? 'given' : ''} ${c === 2 || c === 5 ? 'b-right' : ''} ${r === 2 || r === 5 ? 'b-bottom' : ''}`;
+        cell.textContent = board[r][c] || ''; grid.appendChild(cell);
       }
     }
     renderSudoku();
-
-    document.getElementById('sudokuNewBtn').addEventListener('click', () => {
-      currentPuzzle = generateSudokuPuzzle(48);
-      board = currentPuzzle.map((r) => [...r]);
-      renderSudoku();
-      document.getElementById('sudokuTime').textContent = '—';
-      document.getElementById('sudokuBacktracks').textContent = '—';
-    });
-
-    document.getElementById('sudokuResetBtn').addEventListener('click', () => {
-      board = currentPuzzle.map((r) => [...r]);
-      renderSudoku();
-      document.getElementById('sudokuTime').textContent = '—';
-      document.getElementById('sudokuBacktracks').textContent = '—';
-    });
-
+    document.getElementById('sudokuNewBtn').addEventListener('click', () => { currentPuzzle = generateSudokuPuzzle(48); board = currentPuzzle.map((r) => [...r]); renderSudoku(); document.getElementById('sudokuTime').textContent = '—'; document.getElementById('sudokuBacktracks').textContent = '—'; });
+    document.getElementById('sudokuResetBtn').addEventListener('click', () => { board = currentPuzzle.map((r) => [...r]); renderSudoku(); document.getElementById('sudokuTime').textContent = '—'; document.getElementById('sudokuBacktracks').textContent = '—'; });
     document.getElementById('sudokuSolveBtn').addEventListener('click', () => {
-      const b = currentPuzzle.map((r) => [...r]);
-      let backtracks = 0;
-      const t0 = performance.now();
+      const b = currentPuzzle.map((r) => [...r]); let backtracks = 0; const t0 = performance.now();
       function candidates(r, c) {
         const used = new Set();
         for (let i = 0; i < 9; i++) { used.add(b[r][i]); used.add(b[i][c]); }
@@ -2546,61 +2417,37 @@ CERTIFICATIONS (2024–2026)
       }
       function solve() {
         let best = null;
-        for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
-          if (!b[r][c]) {
-            const cands = candidates(r, c);
-            if (!cands.length) return false;
-            if (!best || cands.length < best.cands.length) best = { r, c, cands };
-          }
+        for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) if (!b[r][c]) {
+          const cands = candidates(r, c); if (!cands.length) return false;
+          if (!best || cands.length < best.cands.length) best = { r, c, cands };
         }
         if (!best) return true;
-        for (const v of best.cands) {
-          b[best.r][best.c] = v;
-          if (solve()) return true;
-          b[best.r][best.c] = 0; backtracks++;
-        }
+        for (const v of best.cands) { b[best.r][best.c] = v; if (solve()) return true; b[best.r][best.c] = 0; backtracks++; }
         return false;
       }
-      solve();
-      board = b;
-      renderSudoku();
+      solve(); board = b; renderSudoku();
       document.getElementById('sudokuTime').textContent = `${(performance.now() - t0).toFixed(2)} ms`;
       document.getElementById('sudokuBacktracks').textContent = String(backtracks);
     });
 
-    // =====================================================================
-    // SANDBOX 5: FILEMGR.RS SIMULATED TREE
-    // =====================================================================
     const FILE_TREE = [
       { path: 'src/backend/fs_walker.rs', size: '6.4 KB', meta: 'Parallel directory walker using thread-safe metadata queues.' },
       { path: 'src/backend/indexer.rs', size: '4.1 KB', meta: 'Fast search index builder with incremental mtime checks.' },
       { path: 'src/frontend/tree_view.ts', size: '8.2 KB', meta: 'Virtualized DOM tree view with keyboard arrow navigation.' },
       { path: 'src/styles/layout.css', size: '2.9 KB', meta: 'Adaptive split-pane responsive stylesheet.' }
     ];
-    const fileTreeList = document.getElementById('fileTreeList');
-    const fileTreeMeta = document.getElementById('fileTreeMeta');
-    fileTreeList.innerHTML = FILE_TREE.map((f, i) => `
-      <button type="button" class="tree-item" data-fidx="${i}">
-        <span>${escapeHtml(f.path)}</span><span style="color:var(--os-muted);">${escapeHtml(f.size)}</span>
-      </button>
-    `).join('');
-    fileTreeList.querySelectorAll('.tree-item').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        fileTreeList.querySelectorAll('.tree-item').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = FILE_TREE[Number(btn.dataset.fidx)];
-        fileTreeMeta.textContent = `FILE: ${f.path}\nSIZE: ${f.size}\nROLE: ${f.meta}`;
-      });
-    });
+    const fileTreeList = document.getElementById('fileTreeList'), fileTreeMeta = document.getElementById('fileTreeMeta');
+    fileTreeList.innerHTML = FILE_TREE.map((f, i) => `<button type="button" class="tree-item" data-fidx="${i}"><span>${escapeHtml(f.path)}</span><span style="color:var(--os-muted);">${escapeHtml(f.size)}</span></button>`).join('');
+    fileTreeList.querySelectorAll('.tree-item').forEach((btn) => btn.addEventListener('click', () => {
+      fileTreeList.querySelectorAll('.tree-item').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = FILE_TREE[Number(btn.dataset.fidx)];
+      fileTreeMeta.textContent = `FILE: ${f.path}\nSIZE: ${f.size}\nROLE: ${f.meta}`;
+    }));
 
-    // =====================================================================
-    // SANDBOX 6: PPOP.PY KALMAN CONFIDENCE SIMULATOR
-    // =====================================================================
     let ppopBlock = 0, ppopConf = 84.0, ppopErr = 0.12;
     document.getElementById('ppopStepBtn').addEventListener('click', () => {
-      ppopBlock += 1;
-      ppopErr = Math.max(0.01, ppopErr * 0.68);
-      ppopConf = Math.min(99.8, ppopConf + (100 - ppopConf) * 0.32);
+      ppopBlock += 1; ppopErr = Math.max(0.01, ppopErr * 0.68); ppopConf = Math.min(99.8, ppopConf + (100 - ppopConf) * 0.32);
       document.getElementById('ppopBlock').textContent = String(ppopBlock);
       document.getElementById('ppopConf').textContent = `${ppopConf.toFixed(1)}%`;
       document.getElementById('ppopErr').textContent = ppopErr.toFixed(3);
@@ -2610,11 +2457,164 @@ CERTIFICATIONS (2024–2026)
     });
     document.getElementById('ppopResetBtn').addEventListener('click', () => {
       ppopBlock = 0; ppopConf = 84.0; ppopErr = 0.12;
-      document.getElementById('ppopBlock').textContent = '0';
-      document.getElementById('ppopConf').textContent = '84.0%';
-      document.getElementById('ppopErr').textContent = '0.12';
+      document.getElementById('ppopBlock').textContent = '0'; document.getElementById('ppopConf').textContent = '84.0%'; document.getElementById('ppopErr').textContent = '0.12';
       document.getElementById('ppopOut').textContent = '[GENESIS] Block #0 anchored — awaiting custody telemetry.';
     });
+
+    // =====================================================================
+    // BOOKSHELF LOADER (./books.json -> 3D Spines + Catalog Window)
+    // =====================================================================
+    const FALLBACK_BOOKS = [
+      { title: 'Introduction to Algorithms, 4e', authors: 'Cormen et al.', shelf: 2, color: '#fbbf24', format: 'Hardcover', source: 'Fallback', isbn: '9780262046305' }
+    ];
+    let books = [];
+    let highlightedBookIndex = -1;
+    const bookSearch = document.getElementById('bookSearch');
+    const bookShelfFilter = document.getElementById('bookShelfFilter');
+    const bookList = document.getElementById('bookList');
+    const bookStatus = document.getElementById('bookStatus');
+
+    function rebuildBookshelfSpines(bookItems) {
+      // Remove previous dynamic meshes & raycast entries
+      while (dynamicSpinesGroup.children.length > 0) {
+        const child = dynamicSpinesGroup.children[0];
+        dynamicSpinesGroup.remove(child);
+        const idx = pickables.indexOf(child);
+        if (idx !== -1) pickables.splice(idx, 1);
+      }
+
+      const byShelf = { 1: [], 2: [], 3: [], 4: [] };
+      bookItems.forEach((book, index) => {
+        const s = [1, 2, 3, 4].includes(Number(book.shelf)) ? Number(book.shelf) : 1;
+        byShelf[s].push({ book, index });
+      });
+
+      [1, 2, 3, 4].forEach((shelfNum) => {
+        const baseY = shelfHeights[shelfNum - 1] + 0.05;
+        const entries = byShelf[shelfNum];
+        const availableWidth = shelfW - 0.36;
+        const gap = 0.025;
+        const count = Math.max(1, entries.length);
+        const slotW = Math.min(0.32, Math.max(0.14, (availableWidth - gap * (count - 1)) / count));
+        const totalSpan = count * slotW + (count - 1) * gap;
+        let cursorX = -totalSpan / 2;
+
+        entries.forEach(({ book, index }) => {
+          const bh = 0.64 + ((index * 7) % 3) * 0.045;
+          const spineTex = createSpineTexture(book);
+          const sideMat = new THREE.MeshStandardMaterial({ color: safeHexColor(book.color, '#2dd4bf'), roughness: 0.55 });
+          const spineMat = new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.45 });
+          const mats = [sideMat, sideMat, sideMat, sideMat, spineMat, sideMat];
+
+          const mesh = new THREE.Mesh(new THREE.BoxGeometry(slotW, bh, 0.36), mats);
+          mesh.position.set(cursorX + slotW / 2, baseY + bh / 2, 0.04);
+          mesh.userData = {
+            label: `Shelf ${shelfNum}: ${book.title || 'Untitled'}`,
+            action: 'bookshelf',
+            bookIndex: index
+          };
+          dynamicSpinesGroup.add(mesh);
+          pickables.push(mesh);
+          cursorX += slotW + gap;
+        });
+      });
+    }
+
+    function renderBooks() {
+      const q = bookSearch.value.trim().toLowerCase();
+      const shelfVal = bookShelfFilter.value;
+      const filtered = books
+        .map((b, idx) => ({ b, idx }))
+        .filter(({ b }) => {
+          const matchesShelf = shelfVal === 'all' || String(b.shelf || 1) === shelfVal;
+          const hay = `${b.title || ''} ${b.authors || ''} ${b.isbn || ''} ${b.format || ''}`.toLowerCase();
+          return matchesShelf && (!q || hay.includes(q));
+        });
+
+      bookList.innerHTML = filtered.map(({ b, idx }) => {
+        const accent = safeHexColor(b.color, '#2dd4bf');
+        const hi = idx === highlightedBookIndex ? 'highlighted' : '';
+        return `
+          <div class="book-card ${hi}" style="border-left-color:${escapeHtml(accent)};">
+            <div style="font-weight:600;color:#f8fafc;">${escapeHtml(b.title || 'Untitled')}</div>
+            <div style="color:var(--os-muted);font-size:0.73rem;">${escapeHtml(b.authors || 'Unknown author')}</div>
+            <div class="book-meta">Shelf ${Number(b.shelf) || 1} · ${escapeHtml(b.format || 'Catalog')} · ${escapeHtml(b.source || 'Library')}</div>
+            ${b.isbn ? `<div class="book-meta">ID: ${escapeHtml(b.isbn)}</div>` : ''}
+          </div>
+        `;
+      }).join('') || '<div class="sandbox-hint">No matching books in catalog.</div>';
+    }
+
+    async function loadBooks() {
+      try {
+        const res = await fetch('./books.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        books = Array.isArray(data) && data.length ? data : FALLBACK_BOOKS;
+        bookStatus.textContent = `Synced ${books.length} books`;
+      } catch {
+        books = FALLBACK_BOOKS;
+        bookStatus.textContent = 'Fallback catalog';
+      }
+      rebuildBookshelfSpines(books);
+      renderBooks();
+    }
+    bookSearch.addEventListener('input', renderBooks);
+    bookShelfFilter.addEventListener('change', renderBooks);
+    loadBooks();
+
+    // =====================================================================
+    // TLDR DIGEST LOADER (./tldr.json -> Coffee Table Reader)
+    // =====================================================================
+    const tldrSearch = document.getElementById('tldrSearch');
+    const tldrList = document.getElementById('tldrList');
+    const tldrStatus = document.getElementById('tldrStatus');
+    let tldrData = { updatedAt: '', items: [] };
+
+    function renderTldr() {
+      const q = tldrSearch.value.trim().toLowerCase();
+      const items = (tldrData.items || []).filter((item) => {
+        const hay = `${item.title || ''} ${item.topic || ''} ${item.pubDate || ''}`.toLowerCase();
+        return !q || hay.includes(q);
+      });
+
+      if (!items.length) {
+        tldrList.innerHTML = '<div class="tldr-card" style="color:var(--os-muted);">No TLDR headlines yet. Run the GitHub Action workflow to generate <code>./tldr.json</code>.</div>';
+        return;
+      }
+
+      tldrList.innerHTML = items.map((item) => {
+        const safeLink = safeHttpsUrl(item.link);
+        return `
+          <div class="tldr-card">
+            <div style="font-family:var(--font-mono);font-size:0.66rem;color:var(--teal);">${escapeHtml(item.topic || 'Tech')} · ${escapeHtml(item.pubDate || '')}</div>
+            <div style="font-weight:600;margin:3px 0;">${escapeHtml(item.title || 'Untitled')}</div>
+            ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Read issue ↗</a>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadTldr() {
+      try {
+        const res = await fetch('./tldr.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        tldrData = {
+          updatedAt: payload.updatedAt || '',
+          items: Array.isArray(payload.items) ? payload.items : []
+        };
+        tldrStatus.textContent = tldrData.updatedAt
+          ? `Updated ${new Date(tldrData.updatedAt).toLocaleDateString('en-US')}`
+          : `${tldrData.items.length} items`;
+      } catch {
+        tldrData = { updatedAt: '', items: [] };
+        tldrStatus.textContent = 'Awaiting ./tldr.json';
+      }
+      renderTldr();
+    }
+    tldrSearch.addEventListener('input', renderTldr);
+    loadTldr();
 
     // =====================================================================
     // GITHUB REPOS LOADER (./repos.json + SAFE FALLBACK)
@@ -2623,14 +2623,11 @@ CERTIFICATIONS (2024–2026)
       { name: 'saimaster47.github.io', language: 'HTML', description: '3D Retro Cryptography Desk & interactive Portfolio.', html_url: 'https://github.com/saimaster47/saimaster47.github.io', stargazers_count: 0 }
     ];
     let repos = [];
-    const repoSearch = document.getElementById('repoSearch');
-    const repoLang = document.getElementById('repoLang');
-    const repoList = document.getElementById('repoList');
-    const repoStatus = document.getElementById('repoStatus');
+    const repoSearch = document.getElementById('repoSearch'), repoLang = document.getElementById('repoLang');
+    const repoList = document.getElementById('repoList'), repoStatus = document.getElementById('repoStatus');
 
     function renderRepos() {
-      const q = repoSearch.value.trim().toLowerCase();
-      const lang = repoLang.value;
+      const q = repoSearch.value.trim().toLowerCase(), lang = repoLang.value;
       const list = repos.filter((r) => {
         const name = String(r.name || ''), desc = String(r.description || ''), rLang = String(r.language || 'Other');
         return (!q || name.toLowerCase().includes(q) || desc.toLowerCase().includes(q)) && (lang === 'all' || rLang === lang);

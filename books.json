@@ -1,0 +1,164 @@
+[
+  {
+    "title": "Assembly Language for x86 Processors, 8/e",
+    "authors": "Kip R. Irvine",
+    "shelf": 1,
+    "color": "#2dd4bf",
+    "format": "Pearson+ Lifetime, PXE",
+    "source": "Online Library (Metadata Only)",
+    "isbn": "9780135381649"
+  },
+  {
+    "title": "Starting Out with Java from Control Structures through Objects, 8e",
+    "authors": "Tony Gaddis",
+    "shelf": 1,
+    "color": "#38bdf8",
+    "format": "Pearson+ Lifetime, CITE",
+    "source": "Online Library (Metadata Only)",
+    "isbn": "9780137451524"
+  },
+  {
+    "title": "Lone Star Politics: Tradition and Transformation in Texas, 8th Edition",
+    "authors": "Ken Collier; Steven Galatas; Julie Harrelson-Stephens",
+    "shelf": 1,
+    "color": "#f97316",
+    "format": "ePub",
+    "source": "Online Library (Metadata Only)",
+    "isbn": "9781071875629"
+  },
+  {
+    "title": "Digital Design and Computer Architecture ARM Edition",
+    "authors": "Sarah L. Harris & David Money Harris",
+    "shelf": 1,
+    "color": "#34d399",
+    "format": "Offline Copy",
+    "source": "Online Library (Metadata Only)",
+    "isbn": "9780128000564"
+  },
+  {
+    "title": "C Programming: A Modern Approach, Second Edition",
+    "authors": "K. N. King",
+    "shelf": 2,
+    "color": "#2dd4bf",
+    "format": "Paper Back",
+    "source": "Physical Library",
+    "isbn": "9780393979503"
+  },
+  {
+    "title": "Logic and Computer Design Fundamentals, Fifth Edition",
+    "authors": "M. Morris Mano, Charles R. Kime and Tom Martin",
+    "shelf": 2,
+    "color": "#38bdf8",
+    "format": "Paper Back",
+    "source": "Physical Library",
+    "isbn": "9780133760637"
+  },
+  {
+    "title": "Introduction to Algorithms, Fourth Edition",
+    "authors": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein",
+    "shelf": 2,
+    "color": "#fbbf24",
+    "format": "Hardcover",
+    "source": "Physical Library",
+    "isbn": "9780262046305"
+  },
+  {
+    "title": "Concepts of Programming Languages",
+    "authors": "Robert W. Sebesta",
+    "shelf": 2,
+    "color": "#e11d48",
+    "format": "Paper Back",
+    "source": "Physical Library",
+    "isbn": "9780134997186"
+  },
+  {
+    "title": "Computer Organization and Design MIPS Edition, Sixth Edition",
+    "authors": "David A. Patterson and John L. Hennessy",
+    "shelf": 2,
+    "color": "#34d399",
+    "format": "Paper Back",
+    "source": "Physical Library",
+    "isbn": "9780128201091"
+  },
+  {
+    "title": "Computer Networks: A Top-Down Approach, Eighth Edition",
+    "authors": "James F. Kurose and Keith W. Ross",
+    "shelf": 3,
+    "color": "#38bdf8",
+    "format": "Paper Back",
+    "source": "Physical Library",
+    "isbn": "9780136681557"
+  },
+  {
+    "title": "Local Area Networks",
+    "authors": "Gerd E. Keiser",
+    "shelf": 3,
+    "color": "#64748b",
+    "format": "Hardcover",
+    "source": "Physical Library",
+    "isbn": "9780070335615"
+  },
+  {
+    "title": "Network Theory: An Introductory Course",
+    "authors": "Thomas S. Huang and Ronald R. Parker",
+    "shelf": 3,
+    "color": "#94a3b8",
+    "format": "Hardcover",
+    "source": "Physical Library",
+    "isbn": "9780201028751"
+  },
+  {
+    "title": "Linear System Theory and Design",
+    "authors": "Chi-Tsong Chen",
+    "shelf": 3,
+    "color": "#f97316",
+    "format": "Hardcover",
+    "source": "Physical Library",
+    "isbn": "0030602890"
+  },
+  {
+    "title": "Calculus, Seventh Edition",
+    "authors": "Smith Strauss",
+    "shelf": 4,
+    "color": "#2dd4bf",
+    "format": "Hardcover",
+    "source": "Physical Library",
+    "isbn": "9781524916817"
+  },
+  {
+    "title": "Calculus, Seventh Edition - Student's Solution and Survival Manual",
+    "authors": "Smith Strauss",
+    "shelf": 4,
+    "color": "#34d399",
+    "format": "Paper Back",
+    "source": "Physical Library",
+    "isbn": "9781524934040"
+  },
+  {
+    "title": "An Introduction to Linear Analysis",
+    "authors": "Donald L. Kreider, Robert G. Kuller, Donald R. Ostberg and Fred W. Perkins",
+    "shelf": 4,
+    "color": "#64748b",
+    "format": "Hardcover",
+    "source": "Physical Library",
+    "isbn": "020103946X"
+  },
+  {
+    "title": "Thinking in Systems: A Primer",
+    "authors": "Donella H. Meadows",
+    "shelf": 4,
+    "color": "#fbbf24",
+    "format": "Paper Back",
+    "source": "Physical Library",
+    "isbn": "9781603580557"
+  },
+  {
+    "title": "Virtue Ethics: A Contemporary Introduction",
+    "authors": "Liezl van Zyl",
+    "shelf": 4,
+    "color": "#e11d48",
+    "format": "Paper Back",
+    "source": "Physical Library",
+    "isbn": "9780415836166"
+  }
+]

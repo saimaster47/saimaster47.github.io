@@ -1,0 +1,105 @@
+name: Update TLDR Digest
+
+on:
+  schedule:
+    - cron: '0 13 * * 1' # Weekly on Monday at 13:00 UTC (7:00 AM CST / 8:00 AM CDT)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync-tldr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Fetch and normalize TLDR feeds
+        run: |
+          node - <<'EOF'
+          import fs from 'node:fs';
+
+          const FEEDS = [
+            { topic: 'AI',       url: 'https://tldr.tech/api/rss/ai' },
+            { topic: 'Hardware', url: 'https://tldr.tech/api/rss/hardware' },
+            { topic: 'InfoSec',  url: 'https://tldr.tech/api/rss/infosec' },
+            { topic: 'IT',       url: 'https://tldr.tech/api/rss/it' },
+            { topic: 'Founders', url: 'https://tldr.tech/api/rss/founders' },
+            { topic: 'Crypto',   url: 'https://tldr.tech/api/rss/crypto' },
+            { topic: 'Dev',      url: 'https://tldr.tech/api/rss/dev' }
+          ];
+
+          const PER_FEED_LIMIT = 5;
+          const allItems = [];
+          const errors = [];
+
+          const pick = (block, tag) => {
+            const hit = block.match(
+              new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i')
+            );
+            return hit ? hit[1].replace(/<!\[CDATA\[|\]\]>/g, '').trim() : '';
+          };
+
+          const toSafeHttps = (raw) => {
+            try {
+              const u = new URL(raw);
+              return u.protocol === 'https:' ? u.href : '';
+            } catch {
+              return '';
+            }
+          };
+
+          for (const feed of FEEDS) {
+            try {
+              const res = await fetch(feed.url, {
+                headers: { 'User-Agent': 'saimaster47-portfolio-sync' }
+              });
+              if (!res.ok) {
+                errors.push(`${feed.topic}: HTTP ${res.status}`);
+                continue;
+              }
+              const xml = await res.text();
+              const entries = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
+                .slice(0, PER_FEED_LIMIT)
+                .map((m) => ({
+                  title: pick(m[1], 'title'),
+                  link: toSafeHttps(pick(m[1], 'link')),
+                  pubDate: pick(m[1], 'pubDate'),
+                  topic: feed.topic
+                }))
+                .filter((item) => item.title && item.link);
+
+              allItems.push(...entries);
+            } catch (err) {
+              errors.push(`${feed.topic}: ${err.message}`);
+            }
+          }
+
+          allItems.sort((a, b) => {
+            const da = Date.parse(a.pubDate) || 0;
+            const db = Date.parse(b.pubDate) || 0;
+            return db - da;
+          });
+
+          // Metadata + outbound https:// links only (no full newsletter bodies)
+          const payload = {
+            updatedAt: new Date().toISOString(),
+            attribution: 'Headlines via TLDR (tldr.tech) - informational purposes only; not investment, tax, or legal advice.',
+            topics: FEEDS.map((f) => f.topic),
+            errors,
+            items: allItems
+          };
+
+          fs.writeFileSync('tldr.json', JSON.stringify(payload, null, 2) + '\n');
+          EOF
+
+      - name: Commit if tldr.json changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tldr.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync tldr.json"
+            git push
+          fi
