@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Strict Content Security Policy tailored for GitHub Pages, Three.js (jsdelivr), and Google Fonts -->
   <meta
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
   />
-  <title>Sylvester Junior Reyes — 3D Software Engineering &amp; Cryptography Portfolio</title>
+  <title>Sylvester Junior Reyes — saimaster47 // portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- ES Module Import Map for Three.js r170 -->
   <script type="importmap">
     {
       "imports": {
@@ -19,21 +21,24 @@
     }
   </script>
   <style>
+    /* =====================================================================
+       DESIGN TOKENS — Retro Phosphor Portfolio Theme
+       ===================================================================== */
     :root {
-      --bg: #07090f;
-      --surface: rgba(14, 19, 31, 0.82);
-      --surface-solid: #0e131f;
-      --border: rgba(94, 234, 212, 0.14);
-      --border-subtle: rgba(148, 163, 184, 0.12);
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #2dd4bf;
-      --accent-2: #38bdf8;
-      --accent-3: #818cf8;
+      --bg: #05080d;
+      --os-bg: #081116;
+      --os-surface: rgba(15, 29, 36, 0.97);
+      --os-header: #0d1d26;
+      --os-card: rgba(7, 17, 23, 0.9);
+      --os-border: rgba(45, 212, 191, 0.34);
+      --os-text: #e2f9f5;
+      --os-muted: #8fb4bc;
+      --teal: #2dd4bf;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --orange: #f97316;
       --danger: #fb7185;
       --success: #34d399;
-      --warn: #fbbf24;
-      --radius: 14px;
       --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
@@ -44,561 +49,669 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html,
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.9rem 2rem;
-      background: rgba(7, 9, 15, 0.78);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .brand {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    @media (max-width: 768px) {
-      nav {
-        padding: 0.8rem 1rem;
-      }
-
-      .nav-links {
-        display: none;
-      }
-    }
-
-    /* Hero + 3D Stage */
-    #hero {
-      position: relative;
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
-      align-items: center;
-      gap: 2rem;
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 6rem 2rem 3rem;
-    }
-
-    @media (max-width: 980px) {
-      #hero {
-        grid-template-columns: 1fr;
-        padding-top: 5.5rem;
-      }
-    }
-
-    .hero-copy {
-      position: relative;
-      z-index: 2;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(45, 212, 191, 0.08);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      margin-bottom: 1.25rem;
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 5vw, 3.85rem);
-      line-height: 1.08;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-
-    .gradient-text {
-      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-sub {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 560px;
-      margin-bottom: 1.75rem;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1.2rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #041016;
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-    }
-
-    .btn-ghost {
-      background: rgba(148, 163, 184, 0.08);
-      border-color: var(--border-subtle);
-      color: var(--text);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .terminal-card {
-      background: rgba(10, 14, 24, 0.9);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      max-width: 540px;
-    }
-
-    .term-dots {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 0.7rem;
-    }
-
-    .term-dots span {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #334155;
-    }
-
-    .term-key {
-      color: var(--accent);
-    }
-
-    .term-str {
-      color: #fde68a;
-    }
-
-    /* 3D Stage */
-    .stage-wrap {
-      position: relative;
-      height: 500px;
-      border-radius: 18px;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, rgba(45, 212, 191, 0.09), rgba(7, 9, 15, 0.95) 70%);
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: var(--bg);
+      color: var(--os-text);
+      font-family: var(--font-sans);
     }
 
-    #scene3d {
+    /* =====================================================================
+       3D DESK CANVAS & HOVER TOOLTIP
+       ===================================================================== */
+    #deskCanvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
       display: block;
+      z-index: 1;
       cursor: grab;
     }
 
-    #scene3d:active {
+    #deskCanvas:active {
       cursor: grabbing;
     }
 
-    .hud-overlay {
+    #propTooltip {
+      position: fixed;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -140%);
+      background: rgba(8, 17, 22, 0.94);
+      border: 1px solid var(--teal);
+      color: var(--os-text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.12s ease;
+    }
+
+    body.os-open #propTooltip {
+      opacity: 0 !important;
+      display: none;
+    }
+
+    /* =====================================================================
+       COLLAPSIBLE TOP DROPDOWN MENU (Zero Clutter)
+       ===================================================================== */
+    .menu-wrapper {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 45;
+      font-family: var(--font-mono);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      background: rgba(8, 17, 22, 0.88);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--teal);
+      background: rgba(15, 29, 36, 0.96);
+    }
+
+    .menu-panel {
       position: absolute;
-      top: 0.85rem;
-      left: 0.85rem;
-      right: 0.85rem;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(268px, calc(100vw - 24px));
+      padding: 12px;
+      border-radius: 11px;
+      background: rgba(8, 17, 22, 0.96);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(14px);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-panel.open {
+      display: flex;
+    }
+
+    .menu-section-label {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--os-muted);
+      margin-bottom: 4px;
+    }
+
+    .menu-btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    .menu-btn-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .menu-btn,
+    .menu-select,
+    .menu-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: rgba(15, 29, 36, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--os-text);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .menu-btn:hover,
+    .menu-btn.active,
+    .menu-link:hover,
+    .menu-select:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .menu-btn.highlight {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: var(--amber);
+    }
+
+    .menu-btn.highlight:hover,
+    .menu-btn.highlight.active {
+      border-color: var(--amber);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: rgba(45, 212, 191, 0.16);
+    }
+
+    /* =====================================================================
+       PORTFOLIO OS MONITOR OVERLAY
+       ===================================================================== */
+    #osStage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 16px 16px;
+      background: radial-gradient(circle at center, rgba(8, 17, 22, 0.35), rgba(3, 7, 11, 0.82));
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97);
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    #osStage.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .crt-bezel {
+      position: relative;
+      width: min(1180px, 100%);
+      height: min(740px, calc(100vh - 72px));
+      background: #161b22;
+      border: 2px solid #2c3542;
+      border-radius: 20px;
+      padding: 13px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.84), inset 0 0 0 2px #0a0d12;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .os-desktop {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 11px;
+      background:
+        /* Subtle phosphor cipher grid */
+        linear-gradient(to right, rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+        /* Ambient radial glow */
+        radial-gradient(circle at 76% 24%, rgba(56, 189, 248, 0.14), transparent 44%),
+        radial-gradient(circle at 18% 82%, rgba(45, 212, 191, 0.13), transparent 48%),
+        radial-gradient(circle at 90% 86%, rgba(251, 191, 36, 0.07), transparent 40%),
+        var(--os-bg);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      border: 1px solid rgba(45, 212, 191, 0.24);
+    }
+
+    /* Subtle CRT scanline texture */
+    .os-desktop::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.15) 3px,
+        rgba(0, 0, 0, 0.15) 4px
+      );
+    }
+
+    /* Ambient right-side phosphor telemetry watermark filling empty desktop space */
+    .desktop-wallpaper-art {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .wallpaper-ring {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      border: 1px dashed rgba(45, 212, 191, 0.18);
+      box-shadow: inset 0 0 80px rgba(45, 212, 191, 0.05);
+    }
+
+    .wallpaper-ring::before {
+      content: '';
+      position: absolute;
+      inset: 58px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.14);
+    }
+
+    .wallpaper-hud {
+      position: absolute;
+      right: 28px;
+      bottom: 24px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.65;
+      color: rgba(143, 180, 188, 0.42);
+      user-select: none;
+    }
+
+    .wallpaper-hud strong {
+      color: rgba(45, 212, 191, 0.58);
+      font-weight: 600;
+    }
+
+    .desktop-icons {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 110px));
+      gap: 10px;
+      padding: 16px;
+      max-width: 390px;
+    }
+
+    .desk-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 6px;
+      border-radius: 9px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--os-text);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .desk-icon:hover {
+      background: rgba(45, 212, 191, 0.11);
+      border-color: rgba(45, 212, 191, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .desk-icon .glyph {
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+
+    /* =====================================================================
+       OS WINDOWS — Draggable & Viewport-Clamped
+       ===================================================================== */
+    .os-window {
+      position: absolute;
+      width: min(740px, calc(100% - 28px));
+      max-height: calc(100% - 24px);
+      display: flex;
+      flex-direction: column;
+      background: var(--os-surface);
+      border: 1px solid var(--os-border);
+      border-radius: 12px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .os-window.focused {
+      border-color: var(--teal);
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(45, 212, 191, 0.25);
+    }
+
+    .os-window.closed {
+      display: none;
+    }
+
+    .win-titlebar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      pointer-events: none;
+      padding: 9px 13px;
+      background: var(--os-header);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.22);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--teal);
+      cursor: move;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .win-btn {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .hud-badge {
-      background: rgba(7, 9, 15, 0.72);
-      border: 1px solid var(--border-subtle);
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-    }
-
-    .hud-pills {
-      position: absolute;
-      bottom: 0.85rem;
-      left: 0.85rem;
-      right: 0.85rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      justify-content: center;
-    }
-
-    .node-pill {
-      pointer-events: auto;
-      background: rgba(7, 9, 15, 0.82);
-      border: 1px solid var(--border-subtle);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      padding: 0.28rem 0.6rem;
-      border-radius: 999px;
-      transition: all 0.2s ease;
-    }
-
-    .node-pill:hover,
-    .node-pill.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(45, 212, 191, 0.12);
-    }
-
-    #nodeTooltip {
-      position: absolute;
-      pointer-events: none;
-      background: rgba(7, 9, 15, 0.92);
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      padding: 0.4rem 0.65rem;
-      font-size: 0.74rem;
-      color: var(--text);
-      transform: translate(-50%, -125%);
-      opacity: 0;
-      transition: opacity 0.15s ease;
-      white-space: nowrap;
-      z-index: 5;
-    }
-
-    /* Sections */
-    section {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 4.5rem 2rem;
-    }
-
-    .section-header {
-      margin-bottom: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .section-tag {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.35rem;
-    }
-
-    h2 {
-      font-size: clamp(1.7rem, 3vw, 2.25rem);
-      letter-spacing: -0.02em;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      max-width: 640px;
-      font-size: 0.95rem;
-    }
-
-    /* Filters */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .filter-btn {
-      background: rgba(148, 163, 184, 0.06);
-      border: 1px solid var(--border-subtle);
-      color: var(--muted);
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: rgba(45, 212, 191, 0.12);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Project Cards */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      transition: border-color 0.25s, transform 0.15s ease;
-      transform-style: preserve-3d;
-    }
-
-    .card:hover {
-      border-color: var(--border);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .card-cat {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--accent-2);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      margin-top: 0.2rem;
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      padding: 0.2rem 0.5rem;
+      padding: 3px 9px;
       border-radius: 6px;
-      background: rgba(148, 163, 184, 0.08);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.1);
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.25rem;
-    }
-
-    /* Sandboxes */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--muted);
-      padding: 0.55rem 1rem;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 500;
-    }
-
-    .tab-btn.active {
-      background: rgba(45, 212, 191, 0.12);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .sandbox-panel {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-
-    .sandbox-panel.active {
-      display: block;
-    }
-
-    .input,
-    .textarea,
-    .select {
-      width: 100%;
-      background: #070a12;
-      border: 1px solid var(--border-subtle);
-      color: var(--text);
-      padding: 0.6rem 0.85rem;
-      border-radius: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-    }
-
-    .input:focus,
-    .textarea:focus,
-    .select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .mono-out {
-      background: #05070c;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 0.9rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: #a7f3d0;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-
-    .share-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 0.65rem;
-      margin: 1rem 0;
-    }
-
-    .share-item {
-      background: #070a12;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.6rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      display: flex;
-      gap: 0.5rem;
-      align-items: flex-start;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(8, 17, 22, 0.85);
+      color: var(--os-text);
       cursor: pointer;
     }
 
-    .share-item.selected {
-      border-color: var(--accent);
-      background: rgba(45, 212, 191, 0.08);
+    .win-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
     }
 
-    /* Sudoku */
+    .win-body {
+      padding: 15px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--os-text);
+    }
+
+    /* =====================================================================
+       ELEVATED PROJECT SHOWCASE HEADER & SANDBOX FRAME
+       ===================================================================== */
+    .showcase-header {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.1), rgba(15, 29, 36, 0.92));
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 10px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .showcase-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .pill-cat {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .pill-mode {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.16);
+      color: var(--teal);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      box-shadow: 0 0 10px rgba(45, 212, 191, 0.18);
+    }
+
+    .pill-mode.roadmap {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .showcase-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 2px;
+    }
+
+    .showcase-role {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .showcase-desc {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .stack-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(8, 17, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--os-muted);
+    }
+
+    .sandbox-frame {
+      background: var(--os-card);
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .sandbox-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--os-muted);
+      margin-bottom: 9px;
+    }
+
+    .notice-amber {
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      background: rgba(251, 191, 36, 0.09);
+      color: #fde68a;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      margin-bottom: 10px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .os-input,
+    .os-select {
+      background: #050c10;
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--os-text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 7px;
+    }
+
+    .os-btn {
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .os-btn:hover {
+      background: rgba(45, 212, 191, 0.25);
+    }
+
+    .os-btn.primary {
+      background: var(--teal);
+      color: #051312;
+      font-weight: 700;
+    }
+
+    .os-btn.amber {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .os-out {
+      background: #04090d;
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #99f6e4;
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: #050c10;
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+    }
+
+    .stat-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      color: var(--os-muted);
+    }
+
+    .stat-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .stat-val.alert {
+      color: var(--danger);
+    }
+
+    /* Shamir Share Cards */
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .share-chip {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 7px 8px;
+      border-radius: 7px;
+      background: #050d12;
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .share-chip.selected {
+      border-color: var(--teal);
+      background: rgba(45, 212, 191, 0.12);
+    }
+
+    /* Parser Tokens */
+    .token-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .tok-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    /* Sudoku Grid */
     .sudoku-grid {
       display: grid;
-      grid-template-columns: repeat(9, 34px);
+      grid-template-columns: repeat(9, 29px);
       gap: 2px;
-      background: #1e293b;
+      background: #1e3a3f;
       padding: 3px;
-      border-radius: 8px;
+      border-radius: 7px;
       width: fit-content;
     }
 
     .sudoku-cell {
-      width: 34px;
-      height: 34px;
-      background: #070a12;
+      width: 29px;
+      height: 29px;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #050c10;
       font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent);
+      font-size: 0.8rem;
+      color: var(--teal);
     }
 
     .sudoku-cell.given {
       color: #f8fafc;
-      background: #0f172a;
+      background: #0f1d26;
+      font-weight: 700;
     }
 
     .sudoku-cell.b-right {
@@ -609,460 +722,694 @@
       border-bottom: 2px solid #475569;
     }
 
-    /* GitHub Repo Sync Bar */
-    .gh-controls {
+    /* FileMgr Tree Buttons */
+    .tree-item {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      margin-right: 0.4rem;
-    }
-
-    .status-dot.warn {
-      background: var(--warn);
-    }
-
-    /* Resume Sections */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .timeline-item {
-      border-left: 2px solid var(--border);
-      padding-left: 1.1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .timeline-date {
+      width: 100%;
+      padding: 6px 9px;
+      margin-bottom: 4px;
+      border-radius: 6px;
+      background: #050d12;
+      border: 1px solid rgba(45, 212, 191, 0.18);
+      color: var(--os-text);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--accent);
+      font-size: 0.72rem;
+      cursor: pointer;
+      text-align: left;
     }
 
-    /* Modal */
-    .modal-backdrop {
+    .tree-item:hover,
+    .tree-item.active {
+      border-color: var(--teal);
+      background: rgba(45, 212, 191, 0.1);
+    }
+
+    /* GitHub Repo Cards */
+    .repo-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    .repo-card {
+      background: #050d12;
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.78rem;
+    }
+
+    .repo-card a {
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-decoration: none;
+    }
+
+    /* =====================================================================
+       TASKBAR
+       ===================================================================== */
+    .os-taskbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #091319;
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .taskbar-left,
+    .taskbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .start-btn {
+      background: var(--teal);
+      color: #041211;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .task-pill {
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      color: var(--os-text);
+      border-radius: 6px;
+      padding: 3px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .task-pill.active {
+      background: var(--teal);
+      color: #041211;
+      font-weight: 600;
+    }
+
+    .clock-btn {
+      background: rgba(15, 29, 36, 0.72);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      color: var(--os-text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .clock-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: rgba(45, 212, 191, 0.12);
+    }
+
+    /* =====================================================================
+       BOOT SPLASH
+       ===================================================================== */
+    #bootOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(3, 5, 10, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
+      z-index: 60;
+      background: #04070b;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      z-index: 100;
+      padding: 20px;
+      transition: opacity 0.35s ease;
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    #bootOverlay.hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .modal {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 680px;
-      width: 100%;
-      padding: 1.75rem;
-      max-height: 86vh;
-      overflow-y: auto;
+    .boot-box {
+      width: min(600px, 100%);
+      background: #081116;
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      border-radius: 12px;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--teal);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
     }
 
-    .modal h3 {
-      font-size: 1.4rem;
-      margin-bottom: 0.3rem;
+    #bootLog {
+      white-space: pre-wrap;
+      min-height: 140px;
+      margin-bottom: 14px;
+      color: #99f6e4;
     }
 
-    .modal-close {
-      float: right;
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 0.25rem 0.6rem;
-    }
+    /* Mobile Adaptations */
+    @media (max-width: 768px) {
+      #osStage {
+        padding: 52px 8px 8px;
+      }
 
-    footer {
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-      border-top: 1px solid var(--border-subtle);
-      color: var(--muted);
-      font-size: 0.84rem;
+      .crt-bezel {
+        height: calc(100vh - 60px);
+        padding: 8px;
+        border-radius: 14px;
+      }
+
+      .desktop-icons {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: none;
+        padding: 10px 8px;
+        gap: 6px;
+      }
+
+      .desk-icon {
+        font-size: 0.62rem;
+        padding: 7px 2px;
+      }
+
+      .os-window {
+        width: calc(100% - 16px) !important;
+        max-height: calc(100% - 16px);
+      }
+
+      .sudoku-grid {
+        grid-template-columns: repeat(9, 25px);
+      }
+
+      .sudoku-cell {
+        width: 25px;
+        height: 25px;
+        font-size: 0.72rem;
+      }
     }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="#hero" class="brand"><span class="brand-dot"></span>saimaster47.github.io</a>
-    <div class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="#sandboxes">Live Sandboxes</a>
-      <a href="#github-repos">GitHub Sync</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-    </div>
-  </nav>
-
-  <!-- Hero + 3D Stage -->
-  <header id="hero">
-    <div class="hero-copy">
-      <div class="pill">● Texas Tech University · B.S. Computer Science (Minor: Math)</div>
-      <h1>Sylvester Junior <span class="gradient-text">Reyes</span></h1>
-      <p class="hero-sub">
-        Software engineer &amp; builder focused on passwordless cryptography, systems engineering, compiler design, and AI constraint satisfaction.
-      </p>
-      <div class="cta-row">
-        <a href="#projects" class="btn btn-primary">Explore Architectures</a>
-        <a href="#sandboxes" class="btn btn-ghost">Launch Sandboxes</a>
-        <a href="https://github.com/saimaster47" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
-        <button id="copyEmailBtn" class="btn btn-ghost">Copy Email</button>
-      </div>
-      <div class="terminal-card">
-        <div class="term-dots"><span></span><span></span><span></span></div>
-        <div><span class="term-key">location</span>: <span class="term-str">"Lubbock, TX"</span></div>
-        <div><span class="term-key">email</span>: <span class="term-str">"sjreyes47@yahoo.com"</span></div>
-        <div><span class="term-key">focus</span>: [<span class="term-str">"Cryptography"</span>, <span class="term-str">"Systems"</span>, <span class="term-str">"Compilers"</span>, <span class="term-str">"AI"</span>]</div>
-        <div><span class="term-key">honors</span>: [<span class="term-str">"NSCS"</span>, <span class="term-str">"NSLS"</span>]</div>
-      </div>
-    </div>
-
-    <div class="stage-wrap">
-      <div class="hud-overlay">
-        <span class="hud-badge">◈ Drag to orbit · Click any node</span>
-        <span class="hud-badge" id="activeNodeHud">Enclave Core: Active</span>
-      </div>
-      <canvas id="scene3d"></canvas>
-      <div id="nodeTooltip"></div>
-      <div class="hud-pills" id="hudPills"></div>
-    </div>
-  </header>
-
-  <!-- Flagship Projects -->
-  <section id="projects">
-    <div class="section-header">
+  <!-- Collapsible Top-Left Dropdown Menu -->
+  <div class="menu-wrapper" id="topMenu">
+    <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="menuPanel">
+      <span>saimaster47 // portfolio</span>
+      <span id="menuCaret">▾</span>
+    </button>
+    <div class="menu-panel" id="menuPanel" role="menu">
       <div>
-        <div class="section-tag">Flagship Architectures</div>
-        <h2>Featured Engineering Projects</h2>
+        <div class="menu-section-label">Camera View</div>
+        <div class="menu-btn-row">
+          <button type="button" class="menu-btn active" data-cam="stepback">Step Back (Room)</button>
+          <button type="button" class="menu-btn" data-cam="desk">Desk View</button>
+          <button type="button" class="menu-btn highlight" data-cam="monitor">Sit at Monitor</button>
+        </div>
       </div>
-      <p class="section-desc">
-        Curated systems from my resume with interactive 3D enclave nodes and architecture deep-dives. NDA-restricted KeyChain implementation details are intentionally omitted.
-      </p>
-    </div>
-
-    <div class="filter-bar" id="projectFilters">
-      <button class="filter-btn active" data-filter="all">All (6)</button>
-      <button class="filter-btn" data-filter="crypto">Cryptography &amp; Security</button>
-      <button class="filter-btn" data-filter="systems">Systems &amp; Compilers</button>
-      <button class="filter-btn" data-filter="ai">AI &amp; Numerical Analysis</button>
-    </div>
-
-    <div class="grid-3" id="projectsGrid"></div>
-  </section>
-
-  <!-- Interactive Engineering Sandboxes -->
-  <section id="sandboxes">
-    <div class="section-header">
+      <div class="menu-divider"></div>
       <div>
-        <div class="section-tag">Interactive Execution</div>
-        <h2>Live Client-Side Engineering Sandboxes</h2>
-      </div>
-      <p class="section-desc">Run simplified browser implementations of core algorithms directly—no backend required.</p>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="shamir">1. KeyChain · Shamir's Secret Sharing</button>
-      <button class="tab-btn" data-tab="parser">2. Compiler · AST Visualizer</button>
-      <button class="tab-btn" data-tab="sudoku">3. AI · MRV Sudoku Solver</button>
-      <button class="tab-btn" data-tab="aegis">4. Project Aegis · Packet Stream</button>
-    </div>
-
-    <!-- Shamir -->
-    <div class="sandbox-panel active" id="tab-shamir">
-      <p style="color:var(--warn);font-family:var(--font-mono);font-size:0.78rem;margin-bottom:0.75rem;">
-        Notice: Educational demo only — uses <code>Math.random()</code> (not CSPRNG). KeyChain hardware-enclave &amp; relay specifics are omitted under NDA.
-      </p>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.9rem;">
-        Splits any secret over the finite field <strong>GF(257)</strong> into <strong>5 shares</strong> with threshold <strong>k = 3</strong>. Select at least 3 shares to reconstruct using Lagrange interpolation.
-      </p>
-      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
-        <input id="shamirSecret" class="input" style="max-width:320px;" value="KeyChain-2026" placeholder="Enter secret text..." />
-        <button id="shamirSplitBtn" class="btn btn-primary">Split Secret (3-of-5)</button>
-        <button id="shamirRecoverBtn" class="btn btn-ghost">Reconstruct Selected</button>
-      </div>
-      <div class="share-grid" id="shareGrid"></div>
-      <div class="mono-out" id="shamirOut">Click "Split Secret" to generate polynomial shares over GF(257).</div>
-    </div>
-
-    <!-- Parser -->
-    <div class="sandbox-panel" id="tab-parser">
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.9rem;">
-        Recursive descent parser for arithmetic expressions (<code>+ - * / ( )</code>) generating a live Abstract Syntax Tree (AST) with deterministic error reporting.
-      </p>
-      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.9rem;">
-        <input id="parserInput" class="input" style="max-width:420px;" value="(42 + 8) * (7 - 3) / 2" />
-        <button id="parseBtn" class="btn btn-primary">Tokenize &amp; Parse</button>
-      </div>
-      <div class="mono-out" id="parserOut"></div>
-    </div>
-
-    <!-- Sudoku -->
-    <div class="sandbox-panel" id="tab-sudoku">
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.9rem;">
-        Backtracking solver using <strong>Minimum Remaining Values (MRV)</strong> heuristic variable ordering.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:1.75rem;align-items:flex-start;">
-        <div class="sudoku-grid" id="sudokuGrid"></div>
-        <div style="flex:1;min-width:240px;">
-          <div style="display:flex;gap:0.6rem;margin-bottom:1rem;flex-wrap:wrap;">
-            <button id="solveSudokuBtn" class="btn btn-primary">Solve with MRV</button>
-            <button id="resetSudokuBtn" class="btn btn-ghost">Reset Puzzle</button>
-          </div>
-          <div class="mono-out" id="sudokuStats">Ready. Click "Solve with MRV" to benchmark heuristic search.</div>
+        <div class="menu-section-label">Chair Rotation</div>
+        <div class="menu-btn-pair">
+          <button type="button" class="menu-btn" id="chairLeftBtn">Spin ↺</button>
+          <button type="button" class="menu-btn" id="chairRightBtn">Spin ↻</button>
         </div>
       </div>
-    </div>
-
-    <!-- Aegis -->
-    <div class="sandbox-panel" id="tab-aegis">
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.9rem;">
-        Simulated Linux <code>AF_PACKET</code> raw-socket capture stream with anomaly detection and SQLite event logging preview.
-      </p>
-      <div style="display:flex;gap:0.6rem;margin-bottom:0.9rem;flex-wrap:wrap;">
-        <button id="toggleAegisBtn" class="btn btn-primary">Start Capture</button>
-        <button id="injectAnomalyBtn" class="btn btn-ghost">Simulate Port Scan</button>
-        <button id="clearAegisBtn" class="btn btn-ghost">Clear Buffer</button>
-      </div>
-      <div class="mono-out" id="aegisLog" style="height:240px;">[AEGIS] Ready. Press "Start Capture" to inspect simulated packet events.</div>
-    </div>
-  </section>
-
-  <!-- Live GitHub Sync -->
-  <section id="github-repos">
-    <div class="section-header">
+      <div class="menu-divider"></div>
       <div>
-        <div class="section-tag">Automated CI/CD Feed</div>
-        <h2>Live GitHub Repositories</h2>
+        <div class="menu-section-label">Window Backdrop</div>
+        <select id="weatherSelect" class="menu-select" aria-label="Window Backdrop">
+          <option value="city">City Skyline</option>
+          <option value="rain">Rainy</option>
+          <option value="snow">Snowy</option>
+          <option value="clear">Clear</option>
+          <option value="fall">Fall Leaves</option>
+        </select>
       </div>
-      <div id="syncStatus" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--muted);">
-        <span class="status-dot"></span>Loading ./repos.json…
-      </div>
-    </div>
-    <p class="section-desc" style="margin-bottom:1.25rem;">
-      Synced automatically from <a href="https://github.com/saimaster47" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">github.com/saimaster47</a> via GitHub Actions. New public repositories, edits, and deletions update automatically.
-    </p>
-    <div class="gh-controls">
-      <input id="repoSearch" class="input" style="max-width:300px;" placeholder="Search repositories..." />
-      <select id="repoLangFilter" class="select" style="max-width:190px;">
-        <option value="all">All Languages</option>
-      </select>
-    </div>
-    <div class="grid-3" id="ghReposGrid"></div>
-  </section>
-
-  <!-- Experience & Activities -->
-  <section id="experience">
-    <div class="section-header">
+      <div class="menu-divider"></div>
       <div>
-        <div class="section-tag">Background</div>
-        <h2>Experience &amp; Leadership</h2>
+        <div class="menu-section-label">Clock Format</div>
+        <button type="button" id="menuClockToggleBtn" class="menu-btn">
+          <span>Clock</span><span id="menuClockLabel">12h (AM/PM)</span>
+        </button>
       </div>
-    </div>
-    <div class="two-col">
-      <div class="card">
-        <div class="card-cat">Work Experience</div>
-        <div class="timeline-item">
-          <div class="timeline-date">Mar 2026 – Present</div>
-          <h3>Night Auditor — DoubleTree by Hilton</h3>
-          <p>Lubbock, TX · Monitored automated night audit logs and data processing pipelines to ensure transactional integrity, system stability, and strict data-security compliance.</p>
-        </div>
-        <div class="card-cat" style="margin-top:0.5rem;">Education</div>
-        <div class="timeline-item" style="margin-bottom:0;">
-          <div class="timeline-date">Texas Tech University · Lubbock, TX</div>
-          <h3>B.S. in Computer Science, Minor in Mathematics</h3>
-          <p>Coursework: Numerical Analysis, Automata Theory, Concepts of Programming Languages, Computer Architecture, AI, Computer Networking, Algorithm Design, Multivariable Calculus.</p>
-        </div>
+      <div class="menu-divider"></div>
+      <div class="menu-btn-row">
+        <button type="button" class="menu-btn" id="replayBootBtn">Replay Boot</button>
+        <a href="https://github.com/saimaster47" target="_blank" rel="noopener noreferrer" class="menu-link">
+          <span>GitHub</span><span>↗</span>
+        </a>
       </div>
-
-      <div class="card">
-        <div class="card-cat">Competitions &amp; Leadership</div>
-        <div class="timeline-item">
-          <div class="timeline-date">Startup Pitch &amp; Venture Competitor</div>
-          <h3>iLaunch Competition</h3>
-          <p>Pitched and defended an early-stage software venture before judges, detailing product architecture, market viability, and commercialization strategy.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">Innovation &amp; Entrepreneurship Competitor</div>
-          <h3>Idea Competition</h3>
-          <p>Developed and presented an original technology concept, translating technical software design into a structured value proposition and go-to-market plan.</p>
-        </div>
-        <div class="timeline-item" style="margin-bottom:0;">
-          <div class="timeline-date">Hackathon Participant</div>
-          <h3>HackWest2026</h3>
-          <p>Collaborated in a competitive hackathon environment to rapidly prototype software solutions under tight time constraints.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills & Certifications -->
-  <section id="skills">
-    <div class="section-header">
-      <div>
-        <div class="section-tag">Stack &amp; Credentials</div>
-        <h2>Skills &amp; Certifications</h2>
-      </div>
-    </div>
-    <div class="two-col">
-      <div class="card">
-        <div class="card-cat">Technical Stack</div>
-        <div class="tags" id="skillsTags"></div>
-      </div>
-      <div class="card">
-        <div class="card-cat">Certifications</div>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.55rem;font-size:0.9rem;color:var(--muted);">
-          <li><strong style="color:var(--text);">Introduction to Software Engineering</strong> · 2026</li>
-          <li><strong style="color:var(--text);">Introduction to Agile Development and Scrum</strong> · 2025</li>
-          <li><strong style="color:var(--text);">Introduction to Cloud Computing</strong> · 2025</li>
-          <li><strong style="color:var(--text);">Introduction to DevOps</strong> · 2024</li>
-          <li><strong style="color:var(--text);">NodeJS</strong> · 2024</li>
-          <li><strong style="color:var(--text);">JavaScript</strong> · 2024</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project Modal -->
-  <div class="modal-backdrop" id="projectModal">
-    <div class="modal">
-      <button class="modal-close" id="closeModalBtn">✕</button>
-      <div class="card-cat" id="modalCat"></div>
-      <h3 id="modalTitle"></h3>
-      <p id="modalRole" style="color:var(--accent);font-family:var(--font-mono);font-size:0.78rem;margin-bottom:1rem;"></p>
-      <p id="modalDesc" style="color:var(--muted);margin-bottom:1rem;"></p>
-      <ul id="modalHighlights" style="padding-left:1.2rem;color:#cbd5e1;font-size:0.9rem;margin-bottom:1.1rem;display:flex;flex-direction:column;gap:0.45rem;"></ul>
-      <div class="tags" id="modalTags"></div>
     </div>
   </div>
 
-  <footer>
-    Built by <strong>Sylvester Junior Reyes</strong> · <a href="mailto:sjreyes47@yahoo.com" style="color:var(--accent);">sjreyes47@yahoo.com</a> · <a href="https://github.com/saimaster47" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">github.com/saimaster47</a>
-  </footer>
+  <!-- Three.js 3D Desk Stage & Hover Tooltip -->
+  <canvas id="deskCanvas"></canvas>
+  <div id="propTooltip"></div>
+
+  <!-- Interactive "Portfolio" OS Overlay -->
+  <section id="osStage" aria-label="Portfolio Desktop Environment">
+    <div class="crt-bezel">
+      <div class="os-desktop" id="osDesktop">
+        <!-- Theme-matched decorative phosphor wallpaper filling empty right-hand space -->
+        <div class="desktop-wallpaper-art" aria-hidden="true">
+          <div class="wallpaper-ring"></div>
+          <div class="wallpaper-hud">
+            <div><strong>GF(257)</strong> // SHAMIR_THRESHOLD_3_OF_5</div>
+            <div><strong>DESK_CORNER</strong> // BOOKSHELF [L] · TLDR_LOUNGE [R]</div>
+            <div><strong>DRAG_WINDOWS</strong> // FREE_PLACEMENT_ENABLED</div>
+          </div>
+        </div>
+
+        <!-- Responsive Desktop Icon Grid (left column) -->
+        <div class="desktop-icons">
+          <button type="button" class="desk-icon" data-open="keychain"><span class="glyph">🔐</span><span>KeyChain.app</span></button>
+          <button type="button" class="desk-icon" data-open="aegis"><span class="glyph">📡</span><span>Aegis.sh</span></button>
+          <button type="button" class="desk-icon" data-open="parser"><span class="glyph">🌲</span><span>Parser.c</span></button>
+          <button type="button" class="desk-icon" data-open="sudoku"><span class="glyph">🧩</span><span>SudokuAI</span></button>
+          <button type="button" class="desk-icon" data-open="filemgr"><span class="glyph">🗂️</span><span>FileMgr.rs</span></button>
+          <button type="button" class="desk-icon" data-open="ppop"><span class="glyph">⛓️</span><span>PPOP.py</span></button>
+          <button type="button" class="desk-icon" data-open="bookshelf"><span class="glyph">📚</span><span>Bookshelf</span></button>
+          <button type="button" class="desk-icon" data-open="tldr"><span class="glyph">📰</span><span>TLDR_News</span></button>
+          <button type="button" class="desk-icon" data-open="resume"><span class="glyph">📄</span><span>Resume.txt</span></button>
+          <button type="button" class="desk-icon" data-open="repos"><span class="glyph">🐙</span><span>GitHub_Repos</span></button>
+        </div>
+
+        <!-- 1. KeyChain.app -->
+        <div class="os-window closed" id="win-keychain" data-app="keychain">
+          <div class="win-titlebar">
+            <span>KeyChain.app — Portfolio</span>
+            <button type="button" class="win-btn" data-close="keychain">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Cryptography &amp; Security</span>
+                <span class="pill-mode">Interactive Sandbox</span>
+              </div>
+              <div class="showcase-title">KeyChain — Passwordless Auth &amp; Secret Recovery</div>
+              <div class="showcase-role">Founder &amp; Lead Developer · Software Development</div>
+              <p class="showcase-desc">
+                Cross-platform hardware-backed key management using macOS Secure Enclave, Android TEE, and Windows TPM. Threshold secret recovery ensures no single lost device permanently locks out user keys.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">Node.js</span>
+                <span class="stack-tag">Cloudflare Workers</span>
+                <span class="stack-tag">Shamir Secret Sharing</span>
+                <span class="stack-tag">GF(257)</span>
+                <span class="stack-tag">TEE / TPM</span>
+              </div>
+            </div>
+            <div class="sandbox-frame">
+              <div class="notice-amber">
+                NDA &amp; Educational Notice: Uses <code>Math.random()</code> (not CSPRNG) to demonstrate Lagrange interpolation. Hardware-enclave &amp; relay internals are omitted under NDA.
+              </div>
+              <div class="sandbox-hint">Step 1: Enter any secret and split into 5 polynomial shares. Step 2: Select any 3+ shares to reconstruct.</div>
+              <div class="row">
+                <input id="shamirSecret" class="os-input" value="KeyChain-2026" style="flex:1;min-width:160px;" />
+                <button type="button" id="shamirSplitBtn" class="os-btn primary">Split (3-of-5)</button>
+                <button type="button" id="shamirRecoverBtn" class="os-btn">Reconstruct</button>
+              </div>
+              <div class="share-grid" id="shareGrid"></div>
+              <div class="os-out" id="shamirOut">Click "Split (3-of-5)" to generate shares over GF(257).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Aegis.sh (Project Aegis / Netrunner) -->
+        <div class="os-window closed" id="win-aegis" data-app="aegis">
+          <div class="win-titlebar">
+            <span>Aegis.sh — Project Aegis (Netrunner)</span>
+            <button type="button" class="win-btn" data-close="aegis">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Network Security</span>
+                <span class="pill-mode">Interactive Sandbox</span>
+              </div>
+              <div class="showcase-title">Project Aegis (Netrunner)</div>
+              <div class="showcase-role">Systems &amp; Network Security Engineering</div>
+              <p class="showcase-desc">
+                Host-based Linux network traffic monitor built with raw <code>AF_PACKET</code> sockets and persistent SQLite event logging to detect anomalous scans and suspicious traffic bursts in real time.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">Python</span>
+                <span class="stack-tag">Linux</span>
+                <span class="stack-tag">Raw Sockets</span>
+                <span class="stack-tag">SQLite</span>
+              </div>
+            </div>
+            <div class="sandbox-frame">
+              <div class="stat-strip">
+                <div class="stat-box"><div class="stat-label">Packets Captured</div><div class="stat-val" id="aegisPktCount">0</div></div>
+                <div class="stat-box"><div class="stat-label">Anomalies Flagged</div><div class="stat-val alert" id="aegisAlertCount">0</div></div>
+                <div class="stat-box"><div class="stat-label">SQLite Log</div><div class="stat-val">READY</div></div>
+              </div>
+              <div class="row">
+                <button type="button" id="aegisToggleBtn" class="os-btn primary">Start Capture</button>
+                <button type="button" id="aegisScanBtn" class="os-btn amber">Simulate Port Scan</button>
+                <button type="button" id="aegisClearBtn" class="os-btn">Clear Log</button>
+              </div>
+              <div class="os-out" id="aegisLog">[AEGIS] Simulated AF_PACKET monitor idle. Press "Start Capture".</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Parser.c -->
+        <div class="os-window closed" id="win-parser" data-app="parser">
+          <div class="win-titlebar">
+            <span>Parser.c — Portfolio</span>
+            <button type="button" class="win-btn" data-close="parser">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Compiler Design</span>
+                <span class="pill-mode">Interactive Sandbox</span>
+              </div>
+              <div class="showcase-title">Recursive Descent Parser &amp; Lexical Analyzer</div>
+              <div class="showcase-role">Programming Languages &amp; Automata Theory</div>
+              <p class="showcase-desc">
+                Validates context-free arithmetic grammars with single-token lookahead, turning raw input into an unambiguous Abstract Syntax Tree (AST) with deterministic error reporting.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">C</span>
+                <span class="stack-tag">CFG</span>
+                <span class="stack-tag">Lookahead</span>
+                <span class="stack-tag">AST</span>
+              </div>
+            </div>
+            <div class="sandbox-frame">
+              <div class="row">
+                <button type="button" class="os-btn" data-expr="(42 + 8) * (7 - 3) / 2">Preset 1</button>
+                <button type="button" class="os-btn" data-expr="3 + 4 * 5 - (6 / 2)">Preset 2</button>
+                <button type="button" class="os-btn" data-expr="10 * (2 + 3">Test Syntax Error</button>
+              </div>
+              <div class="row">
+                <input id="parserInput" class="os-input" value="(42 + 8) * (7 - 3) / 2" style="flex:1;min-width:180px;" />
+                <button type="button" id="parserRunBtn" class="os-btn primary">Tokenize &amp; Parse</button>
+              </div>
+              <div class="sandbox-hint">Lexical Tokens:</div>
+              <div class="token-strip" id="tokenStrip"></div>
+              <div class="sandbox-hint">Parsed AST JSON:</div>
+              <div class="os-out" id="parserOut"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SudokuAI -->
+        <div class="os-window closed" id="win-sudoku" data-app="sudoku">
+          <div class="win-titlebar">
+            <span>SudokuAI — Portfolio</span>
+            <button type="button" class="win-btn" data-close="sudoku">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Artificial Intelligence</span>
+                <span class="pill-mode">Interactive Sandbox</span>
+              </div>
+              <div class="showcase-title">Constraint Satisfaction &amp; MRV Sudoku Solver</div>
+              <div class="showcase-role">AI &amp; Algorithmic Complexity</div>
+              <p class="showcase-desc">
+                Solves randomized 9×9 constraint-satisfaction puzzles using backtracking search and the <strong>Minimum Remaining Values (MRV)</strong> heuristic to dramatically prune the search tree.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">AI</span>
+                <span class="stack-tag">CSP</span>
+                <span class="stack-tag">Backtracking</span>
+                <span class="stack-tag">MRV Heuristic</span>
+              </div>
+            </div>
+            <div class="sandbox-frame">
+              <div class="stat-strip">
+                <div class="stat-box"><div class="stat-label">Solve Time</div><div class="stat-val" id="sudokuTime">—</div></div>
+                <div class="stat-box"><div class="stat-label">Backtracks</div><div class="stat-val" id="sudokuBacktracks">—</div></div>
+                <div class="stat-box"><div class="stat-label">Heuristic</div><div class="stat-val">MRV</div></div>
+              </div>
+              <div class="row">
+                <button type="button" id="sudokuNewBtn" class="os-btn primary">New Random</button>
+                <button type="button" id="sudokuSolveBtn" class="os-btn">Solve with MRV</button>
+                <button type="button" id="sudokuResetBtn" class="os-btn">Reset Puzzle</button>
+              </div>
+              <div class="sudoku-grid" id="sudokuGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. FileMgr.rs -->
+        <div class="os-window closed" id="win-filemgr" data-app="filemgr">
+          <div class="win-titlebar">
+            <span>FileMgr.rs — Portfolio</span>
+            <button type="button" class="win-btn" data-close="filemgr">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Systems &amp; Desktop UI</span>
+                <span class="pill-mode">Interactive Sandbox</span>
+              </div>
+              <div class="showcase-title">Cross-Platform File Manager (Rust + TypeScript)</div>
+              <div class="showcase-role">Systems &amp; Web Development</div>
+              <p class="showcase-desc">
+                Combines memory-safe, parallel Rust directory traversal on the backend with a snappy, keyboard-friendly TypeScript/CSS interface for exploring large directory trees.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">Rust</span>
+                <span class="stack-tag">TypeScript</span>
+                <span class="stack-tag">CSS</span>
+                <span class="stack-tag">Async I/O</span>
+              </div>
+            </div>
+            <div class="sandbox-frame">
+              <div class="sandbox-hint">Click any simulated module below to inspect parallel traversal metadata:</div>
+              <div id="fileTreeList"></div>
+              <div class="os-out" id="fileTreeMeta">Select a file above to inspect simulated Rust walker metadata.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. PPOP.py -->
+        <div class="os-window closed" id="win-ppop" data-app="ppop">
+          <div class="win-titlebar">
+            <span>PPOP.py — Portfolio</span>
+            <button type="button" class="win-btn" data-close="ppop">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Numerical Analysis &amp; Blockchain</span>
+                <span class="pill-mode">Interactive Sandbox</span>
+              </div>
+              <div class="showcase-title">Probabilistic Proof of Provenance (PPOP)</div>
+              <div class="showcase-role">Numerical Analysis &amp; Supply Chain Verification</div>
+              <p class="showcase-desc">
+                Verifies physical supply-chain integrity by pairing Kalman filtering and weighted least squares estimation with immutable genesis/supply provenance blocks.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">Python</span>
+                <span class="stack-tag">Kalman Filter</span>
+                <span class="stack-tag">Weighted Least Squares</span>
+                <span class="stack-tag">Jupyter</span>
+              </div>
+            </div>
+            <div class="sandbox-frame">
+              <div class="sandbox-hint">Simulate a supply-chain sensor reading step to watch Kalman confidence update:</div>
+              <div class="stat-strip">
+                <div class="stat-box"><div class="stat-label">Block #</div><div class="stat-val" id="ppopBlock">0</div></div>
+                <div class="stat-box"><div class="stat-label">Confidence</div><div class="stat-val" id="ppopConf">84.0%</div></div>
+                <div class="stat-box"><div class="stat-label">Residual Error</div><div class="stat-val" id="ppopErr">0.12</div></div>
+              </div>
+              <div class="row">
+                <button type="button" id="ppopStepBtn" class="os-btn primary">Run Kalman Update Step</button>
+                <button type="button" id="ppopResetBtn" class="os-btn">Reset Chain</button>
+              </div>
+              <div class="os-out" id="ppopOut">[GENESIS] Block #0 anchored — awaiting custody telemetry.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Bookshelf (Future Scanned Library Placeholder) -->
+        <div class="os-window closed" id="win-bookshelf" data-app="bookshelf">
+          <div class="win-titlebar">
+            <span>Bookshelf — Scanned Library (Planned)</span>
+            <button type="button" class="win-btn" data-close="bookshelf">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Left-Wall 3D Prop</span>
+                <span class="pill-mode roadmap">Future Integration</span>
+              </div>
+              <div class="showcase-title">Personal Bookshelf — Scanned Spine Catalog</div>
+              <div class="showcase-role">Planned: ISBN / Cover Scan → 3D Shelf Spines</div>
+              <p class="showcase-desc">
+                Reserved slot for scanning your physical books and mapping each spine/cover onto the left-wall 3D bookshelf in the room.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">books.json</span>
+                <span class="stack-tag">CanvasTexture Spines</span>
+                <span class="stack-tag">Future TODO</span>
+              </div>
+            </div>
+            <div class="os-out">PLANNED SHELF CATALOG (books.json)
+  [Shelf 1] Cryptography &amp; Security     — awaiting ISBN scan
+  [Shelf 2] Algorithms, Compilers &amp; AI   — awaiting ISBN scan
+  [Shelf 3] Systems, Math &amp; Philosophy   — awaiting ISBN scan
+
+NEXT STEP: Export scanned titles/colors into ./books.json and click spines to open notes.</div>
+          </div>
+        </div>
+
+        <!-- 8. TLDR_News (Future Beanbag Coffee Table Newsletter Placeholder) -->
+        <div class="os-window closed" id="win-tldr" data-app="tldr">
+          <div class="win-titlebar">
+            <span>TLDR_News — Coffee Table Reader (Planned)</span>
+            <button type="button" class="win-btn" data-close="tldr">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Right-Corner 3D Prop</span>
+                <span class="pill-mode roadmap">Future Integration</span>
+              </div>
+              <div class="showcase-title">TLDR Tech Newsletter — Beanbag Newspaper Reader</div>
+              <div class="showcase-role">Planned: RSS / GitHub Action Digest → Coffee Table Papers</div>
+              <p class="showcase-desc">
+                Reserved slot for the newspapers sitting on the coffee table beside the right-side beanbag—future home for your TLDR tech industry briefings.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">TLDR Digest</span>
+                <span class="stack-tag">tldr.json</span>
+                <span class="stack-tag">Future TODO</span>
+              </div>
+            </div>
+            <div class="os-out">PLANNED FEED PIPELINE (./tldr.json)
+  • Big Tech &amp; AI
+  • Programming &amp; Systems
+  • InfoSec &amp; Cryptography
+  • Startups &amp; Engineering Culture
+
+NEXT STEP: Add a scheduled feed/JSON sync so clicking the newspapers opens today's issue.</div>
+          </div>
+        </div>
+
+        <!-- 9. Resume.txt -->
+        <div class="os-window closed" id="win-resume" data-app="resume">
+          <div class="win-titlebar">
+            <span>Resume.txt — Portfolio</span>
+            <button type="button" class="win-btn" data-close="resume">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Credentials</span>
+                <span class="pill-mode">Verified Profile</span>
+              </div>
+              <div class="showcase-title">Sylvester Junior Reyes</div>
+              <div class="showcase-role">Lubbock, TX · sjreyes47@yahoo.com · github.com/saimaster47</div>
+              <p class="showcase-desc">B.S. in Computer Science (Minor in Mathematics), Texas Tech University — 3.17 GPA · Expected Spring 2027.</p>
+              <div class="stack-tags">
+                <span class="stack-tag">NSCS</span>
+                <span class="stack-tag">NSLS</span>
+                <span class="stack-tag">HackWest2026</span>
+                <span class="stack-tag">iLaunch</span>
+                <span class="stack-tag">Idea Competition</span>
+              </div>
+            </div>
+            <div class="os-out">EXPERIENCE
+  Night Auditor — DoubleTree by Hilton (Lubbock, TX) · Mar 2026 – Present
+  • Automated audit-log verification &amp; pipeline integrity monitoring.
+
+EDUCATION
+  Texas Tech University — B.S. Computer Science, Math Minor (3.17 GPA, Spring 2027)
+  • Numerical Analysis, Automata Theory, PL Concepts, AI, Networking, Architecture.
+
+HONORS &amp; COMPETITIONS
+  • National Society of Collegiate Scholars (NSCS)
+  • National Society of Leadership and Success (NSLS)
+  • iLaunch Competition · Idea Competition · HackWest2026
+
+CERTIFICATIONS (2024–2026)
+  • IBM Introduction to Software Engineering (2026)
+  • IBM Introduction to Agile Development and Scrum (2025)
+  • IBM Introduction to Cloud Computing (2025)
+  • IBM Introduction to DevOps (2024)
+  • NodeJS (2024) · JavaScript (2024)</div>
+          </div>
+        </div>
+
+        <!-- 10. GitHub_Repos -->
+        <div class="os-window closed" id="win-repos" data-app="repos">
+          <div class="win-titlebar">
+            <span>GitHub_Repos — Portfolio</span>
+            <button type="button" class="win-btn" data-close="repos">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">CI/CD Feed</span>
+                <span class="pill-mode">Live Sync</span>
+              </div>
+              <div class="showcase-title">GitHub Repositories — ./repos.json</div>
+              <p class="showcase-desc">Automatically synced via GitHub Actions and sanitized with <code>escapeHtml()</code> + strict <code>https:</code> URL validation.</p>
+            </div>
+            <div class="row">
+              <input id="repoSearch" class="os-input" placeholder="Search repositories..." style="flex:1;min-width:150px;" />
+              <select id="repoLang" class="os-select"><option value="all">All Languages</option></select>
+              <span id="repoStatus" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--amber);">Loading…</span>
+            </div>
+            <div class="repo-list" id="repoList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Taskbar -->
+      <div class="os-taskbar">
+        <div class="taskbar-left">
+          <button type="button" id="startMenuBtn" class="start-btn">PORTFOLIO</button>
+          <div id="taskbarPills" class="row" style="margin:0;flex-wrap:nowrap;"></div>
+        </div>
+        <div class="taskbar-right">
+          <select id="osWeatherSelect" class="os-select" aria-label="Taskbar Window Backdrop">
+            <option value="city">City</option>
+            <option value="rain">Rain</option>
+            <option value="snow">Snow</option>
+            <option value="clear">Clear</option>
+            <option value="fall">Fall</option>
+          </select>
+          <button type="button" id="osClock" class="clock-btn" title="Click to switch 12h / 24h" aria-label="Toggle 12-hour or 24-hour clock">12:00:00 PM</button>
+          <button type="button" id="stepBackFromOsBtn" class="win-btn">Step Back</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Boot Splash -->
+  <div id="bootOverlay">
+    <div class="boot-box">
+      <div id="bootLog"></div>
+      <div class="row" style="margin:0;justify-content:flex-end;">
+        <button type="button" id="enterDeskBtn" class="os-btn primary">Enter Desk</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module">
     import * as THREE from 'three';
 
-    // ----- Data -----
-    const PROJECTS = [
-      {
-        id: 'keychain',
-        short: 'KeyChain',
-        title: 'KeyChain',
-        role: 'Founder & Lead Developer · Software Development',
-        category: 'crypto',
-        categoryLabel: 'Cryptography & Security',
-        color: 0x2dd4bf,
-        summary: 'Cross-platform passwordless authentication and hardware-backed cryptographic key-management system.',
-        highlights: [
-          'Integrated hardware-backed key storage across macOS Secure Enclave, Android Keystore/TEE, and Windows TPM.',
-          "Engineered threshold secret recovery using Shamir's Secret Sharing.",
-          'Implemented end-to-end encrypted relay workflows via Node.js and Cloudflare Workers under strict NDA guidelines.'
-        ],
-        tags: ['Node.js', 'Cloudflare Workers', 'Shamir Secret Sharing', 'TEE / TPM']
-      },
-      {
-        id: 'ppop',
-        short: 'PPOP',
-        title: 'Probabilistic Proof of Provenance (PPOP)',
-        role: 'Numerical Analysis & Blockchain',
-        category: 'ai',
-        categoryLabel: 'AI & Numerical Analysis',
-        color: 0x38bdf8,
-        summary: 'Supply chain verification engine combining Kalman filtering, weighted least squares, and blockchain blocks.',
-        highlights: [
-          'Implemented supply chain verification utilizing Kalman filtering, weighted least squares, and blockchain genesis/supply blocks.',
-          'Designed Jupyter ipywidgets dashboards to visualize numerical data analysis and verification metrics.'
-        ],
-        tags: ['Python', 'Kalman Filter', 'Blockchain', 'Jupyter']
-      },
-      {
-        id: 'filemgr',
-        short: 'File Mgr',
-        title: 'File Manager Program',
-        role: 'Systems & Web Development',
-        category: 'systems',
-        categoryLabel: 'Systems & Compilers',
-        color: 0xfb923c,
-        summary: 'Custom cross-platform file manager built with a Rust backend and responsive TypeScript/CSS UI.',
-        highlights: [
-          'Architected fast backend filesystem operations in Rust.',
-          'Built a responsive interactive frontend with TypeScript and CSS.'
-        ],
-        tags: ['Rust', 'TypeScript', 'CSS']
-      },
-      {
-        id: 'aegis',
-        short: 'Aegis',
-        title: 'Project Aegis (Netrunner)',
-        role: 'Network Security & Systems Engineering',
-        category: 'crypto',
-        categoryLabel: 'Cryptography & Security',
-        color: 0xfb7185,
-        summary: 'Continuous host-based network traffic monitor and raw-socket packet sniffer for Linux.',
-        highlights: [
-          'Engineered continuous host-based packet sniffing in Python using raw sockets on Linux.',
-          'Implemented real-time packet parsing and persistent SQLite event logging to detect anomalous network activity.'
-        ],
-        tags: ['Python', 'Raw Sockets', 'Linux', 'SQLite']
-      },
-      {
-        id: 'parser',
-        short: 'Parser',
-        title: 'Recursive Descent Parser & Lexical Analyzer',
-        role: 'Compiler Design & Programming Languages',
-        category: 'systems',
-        categoryLabel: 'Systems & Compilers',
-        color: 0x818cf8,
-        summary: 'C lexical analyzer and recursive descent parser validating context-free grammars and parse trees.',
-        highlights: [
-          'Tokenizes source input, validates context-free grammar rules, and constructs parse trees.',
-          'Implemented deterministic syntax error detection and token lookahead handling.'
-        ],
-        tags: ['C', 'Compilers', 'CFG', 'Lookahead']
-      },
-      {
-        id: 'sudoku',
-        short: 'Sudoku AI',
-        title: 'Constraint Satisfaction & Fractal Sudoku Solver',
-        role: 'Artificial Intelligence & Algorithms',
-        category: 'ai',
-        categoryLabel: 'AI & Numerical Analysis',
-        color: 0x34d399,
-        summary: 'AI constraint-satisfaction solver using backtracking search, propagation, and MRV heuristics.',
-        highlights: [
-          'Developed an AI Sudoku solver with backtracking search, constraint propagation, and heuristic variable ordering.',
-          'Benchmarked space-filling traversal strategies to evaluate algorithmic time and space complexity.'
-        ],
-        tags: ['AI', 'CSP', 'Backtracking', 'Heuristics']
-      }
-    ];
-
-    const SKILLS = [
-      'Python', 'C', 'C++', 'Rust', 'Java', 'Kotlin', 'JavaScript', 'TypeScript',
-      'Node.js', 'SQL', 'SQLite', 'MIPS Assembly', 'HTML/CSS', 'SASS', 'Linux',
-      'Git', 'GitHub', 'Cloudflare Workers', 'VS Code', 'IntelliJ IDEA', 'Netlify',
-      'Stripe CLI', 'Postman'
-    ];
-
+    // =====================================================================
+    // SECURITY HELPERS — XSS Escaping & Strict HTTPS URL Validation
+    // =====================================================================
     function escapeHtml(value = '') {
       return String(value)
         .replaceAll('&', '&amp;')
@@ -1082,342 +1429,906 @@
       }
     }
 
-    // ----- Render Skills -----
-    const skillsTags = document.getElementById('skillsTags');
-    skillsTags.innerHTML = SKILLS.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join('');
+    // =====================================================================
+    // COLLAPSIBLE TOP DROPDOWN MENU
+    // =====================================================================
+    const topMenu = document.getElementById('topMenu');
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    const menuPanel = document.getElementById('menuPanel');
+    const menuCaret = document.getElementById('menuCaret');
 
-    // ----- Render Flagship Projects -----
-    const projectsGrid = document.getElementById('projectsGrid');
-    function renderProjects(filter = 'all') {
-      const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
-      projectsGrid.innerHTML = list.map((p) => `
-        <article class="card tilt-card" data-id="${escapeHtml(p.id)}">
-          <div class="card-top">
-            <div>
-              <div class="card-cat">${escapeHtml(p.categoryLabel)}</div>
-              <h3>${escapeHtml(p.title)}</h3>
-            </div>
-          </div>
-          <p>${escapeHtml(p.summary)}</p>
-          <div class="tags">${p.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
-          <div class="card-actions">
-            <button class="btn btn-ghost" data-open-modal="${escapeHtml(p.id)}">Architecture</button>
-            <button class="btn btn-ghost" data-focus-node="${escapeHtml(p.id)}">◈ 3D Node</button>
-          </div>
-        </article>
-      `).join('');
-
-      projectsGrid.querySelectorAll('.tilt-card').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-        });
-      });
-
-      projectsGrid.querySelectorAll('[data-open-modal]').forEach((btn) => {
-        btn.addEventListener('click', () => openProjectModal(btn.dataset.openModal));
-      });
-      projectsGrid.querySelectorAll('[data-focus-node]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
-          focusNodeById(btn.dataset.focusNode);
-        });
-      });
+    function setMenuOpen(open) {
+      menuPanel.classList.toggle('open', open);
+      menuToggleBtn.setAttribute('aria-expanded', String(open));
+      menuCaret.textContent = open ? '▴' : '▾';
     }
-    renderProjects();
 
-    document.querySelectorAll('#projectFilters .filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#projectFilters .filter-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderProjects(btn.dataset.filter);
-      });
+    menuToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(!menuPanel.classList.contains('open'));
     });
 
-    // ----- Modal -----
-    const modal = document.getElementById('projectModal');
-    function openProjectModal(id) {
-      const p = PROJECTS.find((x) => x.id === id);
-      if (!p) return;
-      document.getElementById('modalCat').textContent = p.categoryLabel;
-      document.getElementById('modalTitle').textContent = p.title;
-      document.getElementById('modalRole').textContent = p.role;
-      document.getElementById('modalDesc').textContent = p.summary;
-      document.getElementById('modalHighlights').innerHTML = p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
-      document.getElementById('modalTags').innerHTML = p.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('');
-      modal.classList.add('open');
-    }
-    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
+    document.addEventListener('click', (e) => {
+      if (!topMenu.contains(e.target)) setMenuOpen(false);
     });
 
-    // ----- Copy Email -----
-    document.getElementById('copyEmailBtn').addEventListener('click', async (e) => {
-      try {
-        await navigator.clipboard.writeText('sjreyes47@yahoo.com');
-        e.target.textContent = 'Copied!';
-        setTimeout(() => {
-          e.target.textContent = 'Copy Email';
-        }, 1800);
-      } catch {
-        e.target.textContent = 'sjreyes47@yahoo.com';
+    // =====================================================================
+    // THREE.JS 3D RETRO CRYPTOGRAPHY DESK
+    // =====================================================================
+    const canvas = document.getElementById('deskCanvas');
+    const tooltip = document.getElementById('propTooltip');
+    const osStage = document.getElementById('osStage');
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x05080d);
+    scene.fog = new THREE.FogExp2(0x05080d, 0.015);
+
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 80);
+
+    // Camera Presets
+    const CAM_PRESETS = {
+      stepback: { pos: new THREE.Vector3(1.65, 2.55, 9.6), target: new THREE.Vector3(0, 1.25, -0.55) },
+      desk:     { pos: new THREE.Vector3(0.5, 2.05, 5.15), target: new THREE.Vector3(0, 1.38, -0.35) },
+      monitor:  { pos: new THREE.Vector3(0.0, 1.56, 2.15), target: new THREE.Vector3(0, 1.54, -0.25) }
+    };
+
+    let activePreset = 'stepback';
+    const targetCamPos = CAM_PRESETS.stepback.pos.clone();
+    const targetLookAt = CAM_PRESETS.stepback.target.clone();
+    const currentLookAt = CAM_PRESETS.stepback.target.clone();
+    camera.position.copy(CAM_PRESETS.stepback.pos);
+
+    function setCameraPreset(preset) {
+      if (!CAM_PRESETS[preset]) return;
+      activePreset = preset;
+      targetCamPos.copy(CAM_PRESETS[preset].pos);
+      targetLookAt.copy(CAM_PRESETS[preset].target);
+      const isMonitor = preset === 'monitor';
+      document.body.classList.toggle('os-open', isMonitor);
+      osStage.classList.toggle('active', isMonitor);
+      if (isMonitor) tooltip.style.opacity = '0';
+      document.querySelectorAll('[data-cam]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cam === preset);
+      });
+      setMenuOpen(false);
+      if (isMonitor) {
+        requestAnimationFrame(() => {
+          document.querySelectorAll('.os-window:not(.closed)').forEach(clampWindow);
+        });
+      }
+    }
+
+    // Room Lighting
+    scene.add(new THREE.AmbientLight(0x94a3b8, 0.72));
+    const crtLight = new THREE.PointLight(0x2dd4bf, 2.5, 8.5, 1.5);
+    crtLight.position.set(0, 1.56, 0.95);
+    scene.add(crtLight);
+
+    const lampLight = new THREE.PointLight(0xfbbf24, 1.9, 6.5, 1.6);
+    lampLight.position.set(-2.3, 2.15, 0.2);
+    scene.add(lampLight);
+
+    const windowDirLight = new THREE.DirectionalLight(0x5ce1ff, 0.95);
+    windowDirLight.position.set(0, 3.6, -5.0);
+    scene.add(windowDirLight);
+
+    const windowBounceLight = new THREE.PointLight(0x8b5cf6, 2.2, 11, 1.6);
+    windowBounceLight.position.set(0, 2.8, -1.7);
+    scene.add(windowBounceLight);
+
+    // Floor & Desk
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(34, 34),
+      new THREE.MeshStandardMaterial({ color: 0x070a11, roughness: 0.92 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -1.15;
+    scene.add(floor);
+
+    const deskTop = new THREE.Mesh(
+      new THREE.BoxGeometry(7.6, 0.24, 3.5),
+      new THREE.MeshStandardMaterial({ color: 0x1e1612, roughness: 0.7, metalness: 0.1 })
+    );
+    deskTop.position.set(0, 0.68, -0.2);
+    scene.add(deskTop);
+
+    const legMat = new THREE.MeshStandardMaterial({ color: 0x151922, roughness: 0.5, metalness: 0.45 });
+    [[-3.45, -1.6], [3.45, -1.6], [-3.45, 1.2], [3.45, 1.2]].forEach(([x, z]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.75, 0.18), legMat);
+      leg.position.set(x, -0.28, z);
+      scene.add(leg);
+    });
+
+    // Recessed Back Wall + Large Framed Window (fog:false on exterior plane for zero haze)
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x0c111b, roughness: 0.95 });
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0x222936, roughness: 0.5, metalness: 0.35 });
+    const winW = 5.4, winH = 2.95, winY = 2.95, wallZ = -2.45;
+
+    const wallL = new THREE.Mesh(new THREE.BoxGeometry(11.5, 11, 0.26), wallMat);
+    wallL.position.set(-(winW / 2 + 5.75), 2.8, wallZ);
+    const wallR = new THREE.Mesh(new THREE.BoxGeometry(11.5, 11, 0.26), wallMat);
+    wallR.position.set(winW / 2 + 5.75, 2.8, wallZ);
+    const wallB = new THREE.Mesh(new THREE.BoxGeometry(winW, 2.75, 0.26), wallMat);
+    wallB.position.set(0, winY - winH / 2 - 1.375, wallZ);
+    const wallT = new THREE.Mesh(new THREE.BoxGeometry(winW, 3.8, 0.26), wallMat);
+    wallT.position.set(0, winY + winH / 2 + 1.9, wallZ);
+    scene.add(wallL, wallR, wallB, wallT);
+
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.45, 0.12, 0.52), frameMat);
+    sill.position.set(0, winY - winH / 2, wallZ + 0.12);
+    const mullionV = new THREE.Mesh(new THREE.BoxGeometry(0.08, winH, 0.16), frameMat);
+    mullionV.position.set(0, winY, wallZ + 0.02);
+    const mullionH = new THREE.Mesh(new THREE.BoxGeometry(winW, 0.08, 0.16), frameMat);
+    mullionH.position.set(0, winY + 0.15, wallZ + 0.02);
+    scene.add(sill, mullionV, mullionH);
+
+    // =====================================================================
+    // LEFT WALL: BOOKSHELF (Placeholder for future scanned book spines)
+    // =====================================================================
+    const bookshelfGroup = new THREE.Group();
+    const shelfWoodMat = new THREE.MeshStandardMaterial({ color: 0x261a14, roughness: 0.72, metalness: 0.08 });
+    const shelfW = 2.45, shelfH = 3.55, shelfD = 0.58;
+
+    const sideL = new THREE.Mesh(new THREE.BoxGeometry(0.12, shelfH, shelfD), shelfWoodMat);
+    sideL.position.set(-shelfW / 2, shelfH / 2, 0);
+    const sideR = new THREE.Mesh(new THREE.BoxGeometry(0.12, shelfH, shelfD), shelfWoodMat);
+    sideR.position.set(shelfW / 2, shelfH / 2, 0);
+    const backPanel = new THREE.Mesh(new THREE.BoxGeometry(shelfW, shelfH, 0.06), shelfWoodMat);
+    backPanel.position.set(0, shelfH / 2, -shelfD / 2 + 0.03);
+    bookshelfGroup.add(sideL, sideR, backPanel);
+
+    const spinePalette = [0x2dd4bf, 0x38bdf8, 0xfbbf24, 0xf97316, 0x64748b, 0x34d399, 0x94a3b8, 0xe11d48];
+    const shelfHeights = [0.12, 0.96, 1.82, 2.68, 3.48];
+    shelfHeights.forEach((sy, sIdx) => {
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(shelfW, 0.1, shelfD), shelfWoodMat);
+      plank.position.set(0, sy, 0);
+      bookshelfGroup.add(plank);
+
+      if (sIdx < shelfHeights.length - 1) {
+        let cursorX = -shelfW / 2 + 0.22;
+        let bIdx = 0;
+        while (cursorX < shelfW / 2 - 0.25) {
+          const bw = 0.11 + ((sIdx * 7 + bIdx * 5) % 4) * 0.035;
+          const bh = 0.56 + ((sIdx * 3 + bIdx * 11) % 3) * 0.07;
+          const colorHex = spinePalette[(sIdx * 5 + bIdx * 3) % spinePalette.length];
+          const book = new THREE.Mesh(
+            new THREE.BoxGeometry(bw, bh, 0.36),
+            new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.55, metalness: 0.1 })
+          );
+          book.position.set(cursorX + bw / 2, sy + 0.05 + bh / 2, 0.04);
+          book.userData = { label: 'Bookshelf — Scanned Books Catalog (Planned)', action: 'bookshelf' };
+          bookshelfGroup.add(book);
+          cursorX += bw + 0.025;
+          bIdx++;
+        }
       }
     });
 
-    // ----- Three.js 3D Enclave -----
-    const canvas = document.getElementById('scene3d');
-    const stageWrap = canvas.parentElement;
-    const tooltip = document.getElementById('nodeTooltip');
-    const activeNodeHud = document.getElementById('activeNodeHud');
-    const hudPills = document.getElementById('hudPills');
+    bookshelfGroup.position.set(-6.35, -1.15, -0.45);
+    bookshelfGroup.rotation.y = Math.PI / 2.6;
+    scene.add(bookshelfGroup);
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, stageWrap.clientWidth / stageWrap.clientHeight, 0.1, 100);
-    camera.position.set(0, 1.2, 8.2);
+    // =====================================================================
+    // RIGHT CORNER: BEANBAG + COFFEE TABLE WITH TLDR NEWSPAPERS
+    // =====================================================================
+    const loungeGroup = new THREE.Group();
 
-    const resize = () => {
-      const w = stageWrap.clientWidth;
-      const h = stageWrap.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-    };
-    resize();
-    window.addEventListener('resize', resize);
+    const beanbagMat = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.88,
+      metalness: 0.05
+    });
+    const beanbagBase = new THREE.Mesh(new THREE.SphereGeometry(1.05, 24, 18), beanbagMat);
+    beanbagBase.scale.set(1.18, 0.68, 1.12);
+    beanbagBase.position.set(0, 0.42, 0);
+    beanbagBase.userData = { label: 'Beanbag Lounge — TLDR News Corner (Planned)', action: 'tldr' };
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-    const pLight = new THREE.PointLight(0x2dd4bf, 1.8, 25);
-    pLight.position.set(4, 4, 6);
-    scene.add(pLight);
+    const beanbagBack = new THREE.Mesh(new THREE.SphereGeometry(0.86, 20, 16), beanbagMat);
+    beanbagBack.scale.set(1.05, 1.05, 0.85);
+    beanbagBack.position.set(0.18, 0.92, -0.32);
+    beanbagBack.userData = { label: 'Beanbag Lounge — TLDR News Corner (Planned)', action: 'tldr' };
 
-    const coreGroup = new THREE.Group();
-    const coreGeo = new THREE.IcosahedronGeometry(1.15, 1);
-    const coreWire = new THREE.Mesh(
-      coreGeo,
-      new THREE.MeshBasicMaterial({ color: 0x2dd4bf, wireframe: true, transparent: true, opacity: 0.45 })
+    const beanbagAccent = new THREE.Mesh(
+      new THREE.TorusGeometry(0.62, 0.04, 10, 28),
+      new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x0f766e, emissiveIntensity: 0.35 })
     );
-    const coreSolid = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.75, 0),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x0d9488, emissiveIntensity: 0.55, flatShading: true })
-    );
-    coreGroup.add(coreWire, coreSolid);
-    scene.add(coreGroup);
+    beanbagAccent.rotation.x = Math.PI / 2;
+    beanbagAccent.position.set(0, 0.82, 0);
+    loungeGroup.add(beanbagBase, beanbagBack, beanbagAccent);
 
-    const starCount = 260;
-    const starPos = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount * 3; i++) starPos[i] = (Math.random() - 0.5) * 18;
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.04, transparent: true, opacity: 0.5 }));
-    scene.add(stars);
+    // Small coffee table beside the beanbag
+    const tableMat = new THREE.MeshStandardMaterial({ color: 0x2b2019, roughness: 0.65 });
+    const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.08, 24), tableMat);
+    tableTop.position.set(-1.35, 0.56, 0.45);
+    loungeGroup.add(tableTop);
 
-    const nodeMeshes = [];
-    const filaments = [];
-    PROJECTS.forEach((p, idx) => {
-      const geo = new THREE.OctahedronGeometry(0.32, 0);
-      const mat = new THREE.MeshStandardMaterial({ color: p.color, emissive: p.color, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.5 });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.userData = { project: p, angle: (idx / PROJECTS.length) * Math.PI * 2, radius: 2.95, yOff: idx % 2 === 0 ? 0.55 : -0.55 };
-      scene.add(mesh);
-      nodeMeshes.push(mesh);
-
-      const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-      const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: p.color, transparent: true, opacity: 0.28 }));
-      scene.add(line);
-      filaments.push(line);
-
-      const pill = document.createElement('button');
-      pill.className = 'node-pill';
-      pill.textContent = p.short;
-      pill.addEventListener('click', () => {
-        focusNodeById(p.id);
-        openProjectModal(p.id);
-      });
-      hudPills.appendChild(pill);
+    [[-1.72, 0.12], [-0.98, 0.12], [-1.35, 0.95]].forEach(([tx, tz]) => {
+      const tLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.56, 10), legMat);
+      tLeg.position.set(tx, 0.28, tz);
+      loungeGroup.add(tLeg);
     });
 
-    let rotY = 0;
-    let rotX = 0.15;
-    let isDragging = false;
-    let lastX = 0;
-    let lastY = 0;
-    const mouse = new THREE.Vector2(-9, -9);
-    const raycaster = new THREE.Raycaster();
-    let hoveredMesh = null;
-    let selectedId = null;
+    // Stacked TLDR newspapers on the coffee table
+    const paperMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85 });
+    const paper1 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.035, 0.42), paperMat);
+    paper1.position.set(-1.35, 0.618, 0.45);
+    paper1.rotation.y = 0.18;
+    paper1.userData = { label: 'TLDR Newspapers — Read Tech Digest (Planned)', action: 'tldr' };
 
-    function focusNodeById(id) {
-      selectedId = id;
-      const p = PROJECTS.find((x) => x.id === id);
-      if (p) activeNodeHud.textContent = `Node: ${p.title}`;
-      hudPills.querySelectorAll('.node-pill').forEach((el, i) => {
-        el.classList.toggle('active', PROJECTS[i].id === id);
-      });
+    const paper2 = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.028, 0.36), paperMat);
+    paper2.position.set(-1.32, 0.648, 0.42);
+    paper2.rotation.y = -0.24;
+    paper2.userData = { label: 'TLDR Newspapers — Read Tech Digest (Planned)', action: 'tldr' };
+
+    const tldrBanner = new THREE.Mesh(
+      new THREE.BoxGeometry(0.32, 0.012, 0.09),
+      new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x2dd4bf, emissiveIntensity: 0.55 })
+    );
+    tldrBanner.position.set(-1.32, 0.668, 0.42);
+    tldrBanner.rotation.y = -0.24;
+    tldrBanner.userData = { label: 'TLDR Newspapers — Read Tech Digest (Planned)', action: 'tldr' };
+
+    loungeGroup.add(paper1, paper2, tldrBanner);
+    loungeGroup.position.set(6.25, -1.15, 0.15);
+    loungeGroup.rotation.y = -Math.PI / 4.2;
+    scene.add(loungeGroup);
+
+    // Live Animated Exterior Window Canvas (5 Backdrops including Fall Leaves)
+    const extCanvas = document.createElement('canvas');
+    extCanvas.width = 512;
+    extCanvas.height = 280;
+    const extCtx = extCanvas.getContext('2d');
+    const extTex = new THREE.CanvasTexture(extCanvas);
+    extTex.colorSpace = THREE.SRGBColorSpace;
+
+    const exteriorPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(winW + 0.6, winH + 0.4),
+      new THREE.MeshBasicMaterial({ map: extTex, fog: false })
+    );
+    exteriorPlane.position.set(0, winY, wallZ - 0.65);
+    scene.add(exteriorPlane);
+
+    let weatherMode = 'city';
+    const buildings = Array.from({ length: 18 }, (_, i) => ({
+      x: i * 29 - 8,
+      w: 22 + ((i * 17) % 28),
+      h: 55 + ((i * 37) % 115),
+      seed: i * 13
+    }));
+    const stars = Array.from({ length: 70 }, () => ({
+      x: Math.random() * 512,
+      y: Math.random() * 170,
+      r: 0.7 + Math.random() * 1.4,
+      phase: Math.random() * Math.PI * 2
+    }));
+    const rainDrops = Array.from({ length: 95 }, () => ({
+      x: Math.random() * 512,
+      y: Math.random() * 280,
+      len: 10 + Math.random() * 18,
+      spd: 5.5 + Math.random() * 5
+    }));
+    const snowFlakes = Array.from({ length: 85 }, () => ({
+      x: Math.random() * 512,
+      y: Math.random() * 280,
+      r: 1.2 + Math.random() * 2.2,
+      spd: 0.6 + Math.random() * 1.2,
+      drift: Math.random() * Math.PI * 2
+    }));
+    const LEAF_COLORS = ['#dc2626', '#ea580c', '#d97706', '#f59e0b', '#b45309'];
+    const fallLeaves = Array.from({ length: 58 }, () => ({
+      x: Math.random() * 512,
+      y: Math.random() * 280,
+      w: 5 + Math.random() * 6,
+      h: 3 + Math.random() * 3.5,
+      spd: 0.8 + Math.random() * 1.4,
+      sway: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI * 2,
+      rotSpd: (Math.random() - 0.5) * 0.08,
+      color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+    }));
+
+    function drawWeather(nowMs) {
+      const t = nowMs * 0.001;
+      const w = extCanvas.width;
+      const h = extCanvas.height;
+
+      if (weatherMode === 'city') {
+        const g = extCtx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#070918');
+        g.addColorStop(0.55, '#191438');
+        g.addColorStop(1, '#311a4f');
+        extCtx.fillStyle = g;
+        extCtx.fillRect(0, 0, w, h);
+
+        stars.forEach((s) => {
+          extCtx.fillStyle = `rgba(226,232,240,${(0.25 + 0.55 * Math.abs(Math.sin(t * 1.2 + s.phase))).toFixed(2)})`;
+          extCtx.fillRect(s.x, s.y, s.r, s.r);
+        });
+
+        buildings.forEach((b) => {
+          extCtx.fillStyle = '#090b16';
+          extCtx.fillRect(b.x, h - b.h, b.w, b.h);
+          for (let wy = h - b.h + 8; wy < h - 10; wy += 12) {
+            for (let wx = b.x + 4; wx < b.x + b.w - 5; wx += 8) {
+              const flicker = Math.sin(t * 1.4 + wx * 0.37 + wy * 0.23 + b.seed);
+              if (flicker > 0.22) {
+                const alpha = (0.45 + 0.55 * Math.sin(t * 3.2 + wx * 0.9 + b.seed)).toFixed(2);
+                extCtx.fillStyle = (wx + wy) % 3 === 0
+                  ? `rgba(92,225,255,${alpha})`
+                  : `rgba(255,196,92,${alpha})`;
+                extCtx.fillRect(wx, wy, 4, 6);
+              }
+            }
+          }
+        });
+      } else if (weatherMode === 'rain') {
+        const g = extCtx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#0a1220');
+        g.addColorStop(0.6, '#152438');
+        g.addColorStop(1, '#1f344d');
+        extCtx.fillStyle = g;
+        extCtx.fillRect(0, 0, w, h);
+        extCtx.strokeStyle = 'rgba(148,210,255,0.58)';
+        extCtx.lineWidth = 1.2;
+        rainDrops.forEach((r) => {
+          r.y += r.spd;
+          r.x -= r.spd * 0.18;
+          if (r.y > h) { r.y = -r.len; r.x = Math.random() * (w + 60); }
+          extCtx.beginPath();
+          extCtx.moveTo(r.x, r.y);
+          extCtx.lineTo(r.x - 3, r.y + r.len);
+          extCtx.stroke();
+        });
+      } else if (weatherMode === 'snow') {
+        const g = extCtx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#0e1d36');
+        g.addColorStop(0.6, '#233f68');
+        g.addColorStop(1, '#4b6d94');
+        extCtx.fillStyle = g;
+        extCtx.fillRect(0, 0, w, h);
+        extCtx.fillStyle = '#dbeafe';
+        extCtx.beginPath();
+        extCtx.moveTo(0, h);
+        extCtx.quadraticCurveTo(140, h - 52, 290, h - 22);
+        extCtx.quadraticCurveTo(420, h - 5, w, h - 42);
+        extCtx.lineTo(w, h);
+        extCtx.closePath();
+        extCtx.fill();
+        extCtx.fillStyle = 'rgba(241,245,249,0.92)';
+        snowFlakes.forEach((f) => {
+          f.y += f.spd;
+          f.x += Math.sin(t + f.drift) * 0.55;
+          if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+          extCtx.beginPath();
+          extCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          extCtx.fill();
+        });
+      } else if (weatherMode === 'fall') {
+        const g = extCtx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#1e1118');
+        g.addColorStop(0.5, '#592318');
+        g.addColorStop(0.85, '#b45309');
+        g.addColorStop(1, '#f59e0b');
+        extCtx.fillStyle = g;
+        extCtx.fillRect(0, 0, w, h);
+        extCtx.fillStyle = '#231014';
+        extCtx.fillRect(0, h - 28, w, 28);
+        [60, 145, 365, 445].forEach((tx, idx) => {
+          extCtx.beginPath();
+          extCtx.arc(tx, h - 34 - (idx % 2) * 14, 38 + (idx % 2) * 10, 0, Math.PI * 2);
+          extCtx.fill();
+        });
+        fallLeaves.forEach((lf) => {
+          lf.y += lf.spd;
+          lf.x += Math.sin(t * 1.4 + lf.sway) * 1.05 + 0.35;
+          lf.rot += lf.rotSpd;
+          if (lf.y > h + 8) { lf.y = -10; lf.x = Math.random() * w; }
+          if (lf.x > w + 12) lf.x = -12;
+          extCtx.save();
+          extCtx.translate(lf.x, lf.y);
+          extCtx.rotate(lf.rot);
+          extCtx.fillStyle = lf.color;
+          extCtx.beginPath();
+          extCtx.ellipse(0, 0, lf.w, lf.h, 0, 0, Math.PI * 2);
+          extCtx.fill();
+          extCtx.restore();
+        });
+      } else {
+        const g = extCtx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#0b1e42');
+        g.addColorStop(0.6, '#1d4d88');
+        g.addColorStop(1, '#60a5fa');
+        extCtx.fillStyle = g;
+        extCtx.fillRect(0, 0, w, h);
+        stars.forEach((s) => {
+          extCtx.fillStyle = `rgba(255,255,255,${(0.3 + 0.45 * Math.abs(Math.sin(t * 0.9 + s.phase))).toFixed(2)})`;
+          extCtx.beginPath();
+          extCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          extCtx.fill();
+        });
+        extCtx.fillStyle = '#fef9c3';
+        extCtx.beginPath();
+        extCtx.arc(410, 62, 22, 0, Math.PI * 2);
+        extCtx.fill();
+        extCtx.fillStyle = '#123163';
+        extCtx.beginPath();
+        extCtx.arc(420, 56, 19, 0, Math.PI * 2);
+        extCtx.fill();
+      }
+      extTex.needsUpdate = true;
     }
 
+    const WEATHER_LIGHTS = {
+      city:  { dir: 0x5ce1ff, bounce: 0x8b5cf6, dirI: 0.95, bounceI: 2.2 },
+      rain:  { dir: 0x64748b, bounce: 0x38bdf8, dirI: 0.65, bounceI: 1.7 },
+      snow:  { dir: 0xe0f2fe, bounce: 0xbae6fd, dirI: 1.15, bounceI: 2.8 },
+      clear: { dir: 0x93c5fd, bounce: 0x7dd3fc, dirI: 1.1,  bounceI: 2.5 },
+      fall:  { dir: 0xf97316, bounce: 0xfbbf24, dirI: 1.15, bounceI: 2.6 }
+    };
+
+    const weatherSelect = document.getElementById('weatherSelect');
+    const osWeatherSelect = document.getElementById('osWeatherSelect');
+    function setWeather(mode) {
+      if (!WEATHER_LIGHTS[mode]) return;
+      weatherMode = mode;
+      weatherSelect.value = mode;
+      osWeatherSelect.value = mode;
+      const cfg = WEATHER_LIGHTS[mode];
+      windowDirLight.color.setHex(cfg.dir);
+      windowDirLight.intensity = cfg.dirI;
+      windowBounceLight.color.setHex(cfg.bounce);
+      windowBounceLight.intensity = cfg.bounceI;
+    }
+    weatherSelect.addEventListener('change', (e) => setWeather(e.target.value));
+    osWeatherSelect.addEventListener('change', (e) => setWeather(e.target.value));
+    setWeather('city');
+
+    // Desk Props: CRT Monitor, Keyboard, KeyChain Fob, Sticky Note, Mug, Amber Desk Lamp
+    const bezel = new THREE.Mesh(
+      new THREE.BoxGeometry(2.35, 1.72, 1.25),
+      new THREE.MeshStandardMaterial({ color: 0x262b35, roughness: 0.55, metalness: 0.2 })
+    );
+    bezel.position.set(0, 1.56, -0.45);
+    scene.add(bezel);
+
+    const screenMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.92, 1.32),
+      new THREE.MeshStandardMaterial({ color: 0x0a2524, emissive: 0x2dd4bf, emissiveIntensity: 0.78, roughness: 0.2 })
+    );
+    screenMesh.position.set(0, 1.56, 0.185);
+    screenMesh.userData = { label: 'CRT Monitor — Click to open Portfolio', action: 'monitor' };
+    scene.add(screenMesh);
+
+    const keyboard = new THREE.Mesh(
+      new THREE.BoxGeometry(1.45, 0.08, 0.52),
+      new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.5 })
+    );
+    keyboard.position.set(0, 0.84, 0.85);
+    keyboard.userData = { label: 'Keyboard — Open Aegis.sh', action: 'aegis' };
+    scene.add(keyboard);
+
+    const fob = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.14, 0.06, 20),
+      new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0x78350f, emissiveIntensity: 0.4, metalness: 0.7, roughness: 0.3 })
+    );
+    fob.rotation.x = Math.PI / 2;
+    fob.position.set(-1.35, 0.85, 0.75);
+    fob.userData = { label: 'KeyChain Fob — Open Shamir Sandbox', action: 'keychain' };
+    scene.add(fob);
+
+    const note = new THREE.Mesh(
+      new THREE.BoxGeometry(0.45, 0.02, 0.45),
+      new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.85 })
+    );
+    note.position.set(1.38, 0.81, 0.72);
+    note.userData = { label: 'Sticky Note — Open Resume.txt', action: 'resume' };
+    scene.add(note);
+
+    const mug = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.13, 0.28, 16),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 })
+    );
+    mug.position.set(2.05, 0.94, 0.35);
+    scene.add(mug);
+
+    const lampBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28, 0.32, 0.08, 16),
+      new THREE.MeshStandardMaterial({ color: 0x1e2430, metalness: 0.6, roughness: 0.4 })
+    );
+    lampBase.position.set(-2.45, 0.84, 0.15);
+    const lampStem = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.04, 0.04, 1.35, 10),
+      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.35 })
+    );
+    lampStem.position.set(-2.45, 1.5, 0.15);
+    const lampShade = new THREE.Mesh(
+      new THREE.ConeGeometry(0.32, 0.32, 16),
+      new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.65 })
+    );
+    lampShade.position.set(-2.3, 2.15, 0.2);
+    lampShade.rotation.z = -0.35;
+    scene.add(lampBase, lampStem, lampShade);
+
+    // 3D Ergonomic Gaming Chair (rotatable via Spin buttons)
+    const chairGroup = new THREE.Group();
+    const chairBlack = new THREE.MeshStandardMaterial({ color: 0x151922, roughness: 0.65, metalness: 0.15 });
+    const chairTrim = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x0f766e, emissiveIntensity: 0.25, roughness: 0.4 });
+    const chairMetal = new THREE.MeshStandardMaterial({ color: 0x333a48, roughness: 0.35, metalness: 0.78 });
+
+    for (let i = 0; i < 5; i++) {
+      const ang = (i / 5) * Math.PI * 2;
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 0.78), chairMetal);
+      spoke.position.set(Math.sin(ang) * 0.36, -0.98, Math.cos(ang) * 0.36);
+      spoke.rotation.y = ang;
+      chairGroup.add(spoke);
+
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.07, 12), chairBlack);
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(Math.sin(ang) * 0.72, -1.07, Math.cos(ang) * 0.72);
+      chairGroup.add(wheel);
+    }
+
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.095, 0.78, 16), chairMetal);
+    stem.position.set(0, -0.58, 0);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.16, 1.05), chairBlack);
+    seat.position.set(0, -0.15, 0);
+    const bolsterL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 1.02), chairTrim);
+    bolsterL.position.set(-0.56, -0.11, 0);
+    const bolsterR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 1.02), chairTrim);
+    bolsterR.position.set(0.56, -0.11, 0);
+    const backrest = new THREE.Mesh(new THREE.BoxGeometry(1.06, 1.55, 0.18), chairBlack);
+    backrest.position.set(0, 0.68, 0.46);
+    backrest.rotation.x = 0.09;
+    backrest.userData = { label: 'Gaming Chair — Click to sit at Portfolio', action: 'monitor' };
+    const backBolsterL = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.48, 0.24), chairTrim);
+    backBolsterL.position.set(-0.54, 0.68, 0.41); backBolsterL.rotation.x = 0.09;
+    const backBolsterR = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.48, 0.24), chairTrim);
+    backBolsterR.position.set(0.54, 0.68, 0.41); backBolsterR.rotation.x = 0.09;
+    const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.28, 0.16), chairTrim);
+    headrest.position.set(0, 1.38, 0.39);
+    chairGroup.add(stem, seat, bolsterL, bolsterR, backrest, backBolsterL, backBolsterR, headrest);
+
+    [-0.68, 0.68].forEach((ax) => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.48, 0.08), chairMetal);
+      post.position.set(ax, 0.08, 0.08);
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.56), chairBlack);
+      pad.position.set(ax, 0.32, 0.05);
+      chairGroup.add(post, pad);
+    });
+
+    chairGroup.position.set(0, 0, 2.35);
+    scene.add(chairGroup);
+
+    let targetChairYaw = 0;
+    document.getElementById('chairLeftBtn').addEventListener('click', () => { targetChairYaw -= Math.PI / 4; });
+    document.getElementById('chairRightBtn').addEventListener('click', () => { targetChairYaw += Math.PI / 4; });
+
+    // Full 3D Orbit Around the Desk + Prop Raycasting
+    let draggingCam = false, dragMoved = false, lastX = 0, lastY = 0;
+    let orbitYaw = 0, orbitPitch = 0;
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2(-9, -9);
+    const pickables = [
+      screenMesh, keyboard, fob, note, backrest,
+      ...bookshelfGroup.children.filter((m) => m.userData?.action),
+      ...loungeGroup.children.filter((m) => m.userData?.action)
+    ];
+
     canvas.addEventListener('pointerdown', (e) => {
-      isDragging = true;
+      if (osStage.classList.contains('active')) return;
+      draggingCam = true;
+      dragMoved = false;
       lastX = e.clientX;
       lastY = e.clientY;
     });
+
     window.addEventListener('pointerup', () => {
-      isDragging = false;
+      draggingCam = false;
     });
+
     canvas.addEventListener('pointermove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      if (isDragging) {
-        rotY += (e.clientX - lastX) * 0.008;
-        rotX = Math.max(-0.9, Math.min(0.9, rotX + (e.clientY - lastY) * 0.006));
+      if (osStage.classList.contains('active')) {
+        tooltip.style.opacity = '0';
+        return;
+      }
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+      if (draggingCam) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+        orbitYaw = Math.max(-1.45, Math.min(1.45, orbitYaw - dx * 0.006));
+        orbitPitch = Math.max(-0.35, Math.min(0.65, orbitPitch + dy * 0.004));
         lastX = e.clientX;
         lastY = e.clientY;
       }
-    });
-    canvas.addEventListener('click', () => {
-      if (hoveredMesh) {
-        const p = hoveredMesh.userData.project;
-        focusNodeById(p.id);
-        openProjectModal(p.id);
-      }
-    });
 
-    let t = 0;
-    function animate() {
-      requestAnimationFrame(animate);
-      t += 0.006;
-      coreGroup.rotation.y += 0.005;
-      coreGroup.rotation.x += 0.0025;
-      stars.rotation.y -= 0.0007;
-
-      const camGroupRotY = rotY + t * 0.25;
-      nodeMeshes.forEach((m, i) => {
-        const { angle, radius, yOff, project } = m.userData;
-        const a = angle + camGroupRotY;
-        const x = Math.cos(a) * radius;
-        const z = Math.sin(a) * radius;
-        const y = yOff + Math.sin(t * 2.2 + i) * 0.22 + rotX * 1.4;
-        m.position.set(x, y, z);
-        m.rotation.x += 0.015;
-        m.rotation.y += 0.02;
-        const targetScale = hoveredMesh === m || selectedId === project.id ? 1.45 : 1.0;
-        m.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
-        const pos = filaments[i].geometry.attributes.position.array;
-        pos[3] = x;
-        pos[4] = y;
-        pos[5] = z;
-        filaments[i].geometry.attributes.position.needsUpdate = true;
-      });
-
-      raycaster.setFromCamera(mouse, camera);
-      const hits = raycaster.intersectObjects(nodeMeshes);
-      if (hits.length > 0) {
-        hoveredMesh = hits[0].object;
-        canvas.style.cursor = 'pointer';
-        const p = hoveredMesh.position.clone().project(camera);
-        const tx = (p.x * 0.5 + 0.5) * stageWrap.clientWidth;
-        const ty = (-p.y * 0.5 + 0.5) * stageWrap.clientHeight;
-        tooltip.style.left = `${tx}px`;
-        tooltip.style.top = `${ty}px`;
-        tooltip.textContent = `${hoveredMesh.userData.project.title} (click to inspect)`;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(pickables);
+      if (hits.length > 0 && !draggingCam) {
+        tooltip.textContent = hits[0].object.userData.label;
+        tooltip.style.left = `${e.clientX}px`;
+        tooltip.style.top = `${e.clientY}px`;
         tooltip.style.opacity = '1';
+        canvas.style.cursor = 'pointer';
       } else {
-        hoveredMesh = null;
-        canvas.style.cursor = isDragging ? 'grabbing' : 'grab';
         tooltip.style.opacity = '0';
+        canvas.style.cursor = draggingCam ? 'grabbing' : 'grab';
+      }
+    });
+
+    canvas.addEventListener('click', () => {
+      if (osStage.classList.contains('active') || dragMoved) return;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(pickables);
+      if (hits.length > 0) {
+        const action = hits[0].object.userData.action;
+        if (action === 'monitor') setCameraPreset('monitor');
+        else { openWindow(action); setCameraPreset('monitor'); }
+      }
+    });
+
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        orbitYaw = 0;
+        orbitPitch = 0;
+        setCameraPreset(btn.dataset.cam);
+      });
+    });
+
+    function animate(timeMs) {
+      requestAnimationFrame(animate);
+      drawWeather(timeMs);
+
+      chairGroup.rotation.y += (targetChairYaw - chairGroup.rotation.y) * 0.14;
+
+      const desiredPos = targetCamPos.clone();
+      if (activePreset !== 'monitor') {
+        const offset = desiredPos.clone().sub(targetLookAt);
+        offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), orbitYaw);
+        offset.y = Math.max(-0.5, offset.y + orbitPitch * 2.4);
+        desiredPos.copy(targetLookAt).add(offset);
       }
 
+      camera.position.lerp(desiredPos, 0.08);
+      currentLookAt.lerp(targetLookAt, 0.08);
+      camera.lookAt(currentLookAt);
+      crtLight.intensity = 2.35 + Math.sin(timeMs * 0.004) * 0.25;
       renderer.render(scene, camera);
     }
-    animate();
+    requestAnimationFrame(animate);
 
-    // ----- Tabs -----
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.sandbox-panel').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      document.querySelectorAll('.os-window:not(.closed)').forEach(clampWindow);
+    });
+
+    // =====================================================================
+    // PORTFOLIO OS WINDOW MANAGER (Free Placement + Viewport Clamped)
+    // =====================================================================
+    const osDesktop = document.getElementById('osDesktop');
+    const taskbarPills = document.getElementById('taskbarPills');
+    let zTop = 15, cascadeIdx = 0;
+
+    function clampWindow(win) {
+      const w = osDesktop.clientWidth;
+      const h = osDesktop.clientHeight;
+      const maxL = Math.max(8, w - win.offsetWidth - 8);
+      const maxT = Math.max(8, h - win.offsetHeight - 8);
+      const curL = Number.parseFloat(win.style.left);
+      const curT = Number.parseFloat(win.style.top);
+      win.style.left = `${Math.min(maxL, Math.max(8, Number.isFinite(curL) ? curL : 8))}px`;
+      win.style.top = `${Math.min(maxT, Math.max(8, Number.isFinite(curT) ? curT : 8))}px`;
+    }
+
+    function placeWindow(win) {
+      if (window.innerWidth <= 768) {
+        win.style.left = '8px';
+        win.style.top = '8px';
+      } else {
+        const preferredLeft = Math.min(410, osDesktop.clientWidth - win.offsetWidth - 16);
+        const offset = (cascadeIdx % 4) * 14;
+        cascadeIdx += 1;
+        win.style.left = `${Math.max(8, preferredLeft + offset)}px`;
+        win.style.top = `${16 + offset}px`;
+      }
+      clampWindow(win);
+    }
+
+    function syncTaskbar() {
+      taskbarPills.innerHTML = '';
+      document.querySelectorAll('.os-window:not(.closed)').forEach((win) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `task-pill ${win.classList.contains('focused') ? 'active' : ''}`;
+        pill.textContent = win.dataset.app;
+        pill.addEventListener('click', () => openWindow(win.dataset.app));
+        taskbarPills.appendChild(pill);
+      });
+    }
+
+    function openWindow(app) {
+      const win = document.getElementById(`win-${app}`);
+      if (!win) return;
+      const wasClosed = win.classList.contains('closed');
+      win.classList.remove('closed');
+      document.querySelectorAll('.os-window').forEach((w) => w.classList.remove('focused'));
+      win.classList.add('focused');
+      win.style.zIndex = String(++zTop);
+      if (wasClosed) placeWindow(win);
+      else clampWindow(win);
+      syncTaskbar();
+    }
+
+    document.querySelectorAll('[data-open]').forEach((el) => {
+      el.addEventListener('click', () => openWindow(el.dataset.open));
+    });
+    document.querySelectorAll('[data-close]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const win = document.getElementById(`win-${el.dataset.close}`);
+        if (win) win.classList.add('closed');
+        syncTaskbar();
       });
     });
 
-    // ----- Sandbox 1: Shamir's Secret Sharing over GF(257) -----
+    document.querySelectorAll('.win-titlebar').forEach((bar) => {
+      const win = bar.closest('.os-window');
+      let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
+      bar.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        openWindow(win.dataset.app);
+        startX = e.clientX;
+        startY = e.clientY;
+        origL = win.offsetLeft;
+        origT = win.offsetTop;
+        bar.setPointerCapture(e.pointerId);
+      });
+      bar.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        win.style.left = `${origL + (e.clientX - startX)}px`;
+        win.style.top = `${origT + (e.clientY - startY)}px`;
+        clampWindow(win);
+      });
+      bar.addEventListener('pointerup', () => { dragging = false; });
+    });
+
+    document.getElementById('stepBackFromOsBtn').addEventListener('click', () => setCameraPreset('stepback'));
+    document.getElementById('startMenuBtn').addEventListener('click', () => openWindow('resume'));
+    syncTaskbar();
+
+    // Live Taskbar Clock (defaults to 12-hour with AM/PM; toggleable 12h / 24h)
+    const clockEl = document.getElementById('osClock');
+    const menuClockToggleBtn = document.getElementById('menuClockToggleBtn');
+    const menuClockLabel = document.getElementById('menuClockLabel');
+    let use24HourClock = false;
+
+    function formatClockTime(date) {
+      if (use24HourClock) return date.toTimeString().slice(0, 8);
+      return date.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+    }
+
+    function tickClock() {
+      clockEl.textContent = formatClockTime(new Date());
+      menuClockLabel.textContent = use24HourClock ? '24h' : '12h (AM/PM)';
+    }
+
+    function toggleClockFormat() {
+      use24HourClock = !use24HourClock;
+      tickClock();
+    }
+
+    clockEl.addEventListener('click', toggleClockFormat);
+    menuClockToggleBtn.addEventListener('click', toggleClockFormat);
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    // Boot Sequence
+    const bootOverlay = document.getElementById('bootOverlay');
+    const bootLog = document.getElementById('bootLog');
+    const bootLines = [
+      'BIOS POST OK — saimaster47 // portfolio',
+      'Loading 3D night-audit desk, bookshelf & TLDR beanbag lounge...',
+      'Mounting KeyChain GF(257), Aegis, Parser, SudokuAI, FileMgr, PPOP sandboxes...',
+      'Securing ./repos.json loader with escapeHtml() & HTTPS checks...',
+      'Portfolio ready.'
+    ];
+
+    function runBoot() {
+      setMenuOpen(false);
+      bootOverlay.classList.remove('hidden');
+      bootLog.textContent = '';
+      let i = 0;
+      const timer = setInterval(() => {
+        if (i < bootLines.length) bootLog.textContent += `${bootLines[i++]}\n`;
+        else clearInterval(timer);
+      }, 210);
+    }
+    document.getElementById('enterDeskBtn').addEventListener('click', () => {
+      bootOverlay.classList.add('hidden');
+    });
+    document.getElementById('replayBootBtn').addEventListener('click', runBoot);
+    runBoot();
+
+    // =====================================================================
+    // SANDBOX 1: KEYCHAIN — SHAMIR SECRET SHARING GF(257)
+    // =====================================================================
     const PRIME = 257;
-    const mod = (n) => ((n % PRIME) + PRIME) % PRIME;
+    const modP = (n) => ((n % PRIME) + PRIME) % PRIME;
     function modInv(a) {
-      let t = 0;
-      let newT = 1;
-      let r = PRIME;
-      let newR = mod(a);
+      let t = 0, newT = 1, r = PRIME, newR = modP(a);
       while (newR !== 0) {
         const q = Math.floor(r / newR);
         [t, newT] = [newT, t - q * newT];
         [r, newR] = [newR, r - q * newR];
       }
-      return mod(t);
+      return modP(t);
     }
 
-    let currentShares = [];
-    let selectedShareIndices = new Set([0, 1, 2]);
+    let shares = [];
+    let selectedShares = new Set([0, 1, 2]);
 
     function splitSecret(text, n = 5, k = 3) {
       const bytes = Array.from(new TextEncoder().encode(text));
-      const shares = Array.from({ length: n }, (_, i) => ({ x: i + 1, ys: [] }));
+      const out = Array.from({ length: n }, (_, i) => ({ x: i + 1, ys: [] }));
       for (const b of bytes) {
         const coeffs = [b];
         for (let d = 1; d < k; d++) coeffs.push(Math.floor(Math.random() * PRIME));
         for (let i = 0; i < n; i++) {
           const x = i + 1;
           let y = 0;
-          for (let d = 0; d < k; d++) y = mod(y + coeffs[d] * Math.pow(x, d));
-          shares[i].ys.push(y);
+          for (let d = 0; d < k; d++) y = modP(y + coeffs[d] * (x ** d));
+          out[i].ys.push(y);
         }
       }
-      return shares;
+      return out;
     }
 
-    function recoverSecret(shares) {
-      if (!shares.length) return '';
-      const len = shares[0].ys.length;
-      const out = [];
-      for (let pos = 0; pos < len; pos++) {
+    function recoverSecret(chosen) {
+      if (!chosen.length) return '';
+      const bytes = [];
+      for (let pos = 0; pos < chosen[0].ys.length; pos++) {
         let sum = 0;
-        for (let i = 0; i < shares.length; i++) {
-          let num = 1;
-          let den = 1;
-          for (let j = 0; j < shares.length; j++) {
+        for (let i = 0; i < chosen.length; i++) {
+          let num = 1, den = 1;
+          for (let j = 0; j < chosen.length; j++) {
             if (i === j) continue;
-            num = mod(num * -shares[j].x);
-            den = mod(den * (shares[i].x - shares[j].x));
+            num = modP(num * -chosen[j].x);
+            den = modP(den * (chosen[i].x - chosen[j].x));
           }
-          sum = mod(sum + shares[i].ys[pos] * mod(num * modInv(den)));
+          sum = modP(sum + chosen[i].ys[pos] * modP(num * modInv(den)));
         }
-        out.push(sum & 0xff);
+        bytes.push(sum & 0xff);
       }
-      return new TextDecoder().decode(new Uint8Array(out));
+      return new TextDecoder().decode(new Uint8Array(bytes));
     }
 
     function renderShares() {
       const grid = document.getElementById('shareGrid');
-      grid.innerHTML = currentShares.map((s, idx) => `
-        <label class="share-item ${selectedShareIndices.has(idx) ? 'selected' : ''}">
-          <input type="checkbox" data-share-idx="${idx}" ${selectedShareIndices.has(idx) ? 'checked' : ''} />
-          <div><strong>Share #${s.x}</strong><br><span style="color:var(--muted);">[${s.ys.slice(0, 4).join(', ')}…]</span></div>
+      grid.innerHTML = shares.map((s, idx) => `
+        <label class="share-chip ${selectedShares.has(idx) ? 'selected' : ''}">
+          <input type="checkbox" data-sidx="${idx}" ${selectedShares.has(idx) ? 'checked' : ''} />
+          <span>Share #${s.x} [${s.ys.slice(0, 2).join(',')}…]</span>
         </label>
       `).join('');
       grid.querySelectorAll('input').forEach((cb) => {
         cb.addEventListener('change', () => {
-          const idx = Number(cb.dataset.shareIdx);
-          if (cb.checked) selectedShareIndices.add(idx);
-          else selectedShareIndices.delete(idx);
+          const idx = Number(cb.dataset.sidx);
+          if (cb.checked) selectedShares.add(idx);
+          else selectedShares.delete(idx);
           renderShares();
         });
       });
@@ -1426,40 +2337,70 @@
     document.getElementById('shamirSplitBtn').addEventListener('click', () => {
       const secret = document.getElementById('shamirSecret').value.trim();
       if (!secret) return;
-      currentShares = splitSecret(secret, 5, 3);
-      selectedShareIndices = new Set([0, 1, 2]);
+      shares = splitSecret(secret, 5, 3);
+      selectedShares = new Set([0, 1, 2]);
       renderShares();
-      document.getElementById('shamirOut').textContent = 'Generated 5 shares over GF(257) with threshold k = 3.\nSelected shares: #1, #2, #3. Click "Reconstruct Selected" to recover.';
+      document.getElementById('shamirOut').textContent = 'Split into 5 shares over GF(257) with threshold k=3.\nSelect any 3+ shares and click "Reconstruct".';
     });
 
     document.getElementById('shamirRecoverBtn').addEventListener('click', () => {
-      if (!currentShares.length) return;
-      const chosen = Array.from(selectedShareIndices).map((i) => currentShares[i]);
-      const recovered = recoverSecret(chosen);
-      const ok = chosen.length >= 3;
-      document.getElementById('shamirOut').textContent = ok
-        ? `Lagrange interpolation (${chosen.length} shares) => "${recovered}" ✓`
-        : `Insufficient shares (${chosen.length}/3). Output is noise: "${recovered}"`;
+      if (!shares.length) return;
+      const chosen = Array.from(selectedShares).map((i) => shares[i]);
+      const text = recoverSecret(chosen);
+      document.getElementById('shamirOut').textContent = chosen.length >= 3
+        ? `Lagrange reconstruction (${chosen.length}/5 shares) => "${text}" ✓`
+        : `Insufficient shares (${chosen.length}/3) => "${text}" (corrupted noise)`;
     });
 
-    // ----- Sandbox 2: Recursive Descent Parser -----
+    // =====================================================================
+    // SANDBOX 2: PROJECT AEGIS (NETRUNNER) PACKET STREAM
+    // =====================================================================
+    let aegisTimer = null, pktCount = 0, alertCount = 0;
+    const aegisLog = document.getElementById('aegisLog');
+    const aegisPktCount = document.getElementById('aegisPktCount');
+    const aegisAlertCount = document.getElementById('aegisAlertCount');
+    const logAegis = (msg) => { aegisLog.textContent += `\n${msg}`; aegisLog.scrollTop = aegisLog.scrollHeight; };
+
+    document.getElementById('aegisToggleBtn').addEventListener('click', (e) => {
+      if (aegisTimer) {
+        clearInterval(aegisTimer); aegisTimer = null; e.target.textContent = 'Start Capture';
+      } else {
+        e.target.textContent = 'Stop Capture';
+        aegisTimer = setInterval(() => {
+          pktCount += 1; aegisPktCount.textContent = String(pktCount);
+          const ts = new Date().toISOString().slice(11, 19);
+          const proto = ['TCP', 'UDP', 'TLSv1.3', 'DNS'][Math.floor(Math.random() * 4)];
+          const port = [443, 53, 22, 8080, 5432][Math.floor(Math.random() * 5)];
+          logAegis(`[${ts}] AF_PACKET ${proto} 192.168.1.${10 + Math.floor(Math.random() * 40)} -> 10.0.0.1:${port} | SQLITE_LOG=OK`);
+        }, 700);
+      }
+    });
+    document.getElementById('aegisScanBtn').addEventListener('click', () => {
+      alertCount += 1; aegisAlertCount.textContent = String(alertCount);
+      logAegis(`[ALERT] SYN scan burst from 185.220.101.${Math.floor(Math.random() * 200)} (ports 22,80,443,3306) -> flagged in sqlite::events`);
+    });
+    document.getElementById('aegisClearBtn').addEventListener('click', () => {
+      pktCount = 0; alertCount = 0;
+      aegisPktCount.textContent = '0'; aegisAlertCount.textContent = '0';
+      aegisLog.textContent = '[AEGIS] Buffer cleared.';
+    });
+
+    // =====================================================================
+    // SANDBOX 3: RECURSIVE DESCENT PARSER
+    // =====================================================================
     function parseExpr(src) {
       const tokens = [];
       let i = 0;
       while (i < src.length) {
-        if (/\s/.test(src[i])) {
-          i++;
-          continue;
-        }
+        if (/\s/.test(src[i])) { i++; continue; }
         if (/\d/.test(src[i])) {
           let num = '';
           while (i < src.length && /[\d.]/.test(src[i])) num += src[i++];
           tokens.push({ type: 'NUM', value: Number(num) });
         } else if ('+-*/()'.includes(src[i])) {
-          tokens.push({ type: src[i], value: src[i] });
-          i++;
+          tokens.push({ type: src[i], value: src[i] }); i++;
         } else {
-          throw new Error(`Unexpected character '${src[i]}' at index ${i}`);
+          throw new Error(`Unexpected character '${src[i]}'`);
         }
       }
       let pos = 0;
@@ -1467,27 +2408,18 @@
       const consume = () => tokens[pos++];
       function expr() {
         let node = term();
-        while (peek() && (peek().type === '+' || peek().type === '-')) {
-          const op = consume().type;
-          node = { type: 'BinaryExpr', op, left: node, right: term() };
-        }
+        while (peek() && (peek().type === '+' || peek().type === '-')) node = { type: 'BinaryExpr', op: consume().type, left: node, right: term() };
         return node;
       }
       function term() {
         let node = factor();
-        while (peek() && (peek().type === '*' || peek().type === '/')) {
-          const op = consume().type;
-          node = { type: 'BinaryExpr', op, left: node, right: factor() };
-        }
+        while (peek() && (peek().type === '*' || peek().type === '/')) node = { type: 'BinaryExpr', op: consume().type, left: node, right: factor() };
         return node;
       }
       function factor() {
         const tok = peek();
         if (!tok) throw new Error('Unexpected end of input');
-        if (tok.type === 'NUM') {
-          consume();
-          return { type: 'Literal', value: tok.value };
-        }
+        if (tok.type === 'NUM') { consume(); return { type: 'Literal', value: tok.value }; }
         if (tok.type === '(') {
           consume();
           const node = expr();
@@ -1503,183 +2435,215 @@
     }
 
     function runParser() {
+      const strip = document.getElementById('tokenStrip');
       const out = document.getElementById('parserOut');
       try {
         const res = parseExpr(document.getElementById('parserInput').value);
+        strip.innerHTML = res.tokens.map((t) => `<span class="tok-pill">${escapeHtml(t.type)}:${escapeHtml(t.value)}</span>`).join('');
         out.textContent = JSON.stringify(res.ast, null, 2);
       } catch (err) {
+        strip.innerHTML = '';
         out.textContent = `SyntaxError: ${err.message}`;
       }
     }
-    document.getElementById('parseBtn').addEventListener('click', runParser);
+    document.getElementById('parserRunBtn').addEventListener('click', runParser);
+    document.querySelectorAll('[data-expr]').forEach((b) => {
+      b.addEventListener('click', () => { document.getElementById('parserInput').value = b.dataset.expr; runParser(); });
+    });
     runParser();
 
-    // ----- Sandbox 3: AI MRV Sudoku Solver -----
-    const SAMPLE_SUDOKU = [
-      [8, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 3, 6, 0, 0, 0, 0, 0],
-      [0, 7, 0, 0, 9, 0, 2, 0, 0],
-      [0, 5, 0, 0, 0, 7, 0, 0, 0],
-      [0, 0, 0, 0, 4, 5, 7, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 3, 0],
-      [0, 0, 1, 0, 0, 0, 0, 6, 8],
-      [0, 0, 8, 5, 0, 0, 0, 1, 0],
-      [0, 9, 0, 0, 0, 0, 4, 0, 0]
-    ];
-    let sudokuBoard = SAMPLE_SUDOKU.map((r) => [...r]);
+    // =====================================================================
+    // SANDBOX 4: RANDOMIZED AI MRV SUDOKU SOLVER
+    // =====================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateSudokuPuzzle(blanks = 48) {
+      const b = Array.from({ length: 9 }, () => Array(9).fill(0));
+      function isSafe(r, c, val) {
+        for (let i = 0; i < 9; i++) {
+          if (b[r][i] === val || b[i][c] === val) return false;
+        }
+        const br = Math.floor(r / 3) * 3;
+        const bc = Math.floor(c / 3) * 3;
+        for (let dr = 0; dr < 3; dr++) {
+          for (let dc = 0; dc < 3; dc++) {
+            if (b[br + dr][bc + dc] === val) return false;
+          }
+        }
+        return true;
+      }
+      function fill(idx = 0) {
+        if (idx === 81) return true;
+        const r = Math.floor(idx / 9);
+        const c = idx % 9;
+        for (const v of shuffleArray([1, 2, 3, 4, 5, 6, 7, 8, 9])) {
+          if (isSafe(r, c, v)) {
+            b[r][c] = v;
+            if (fill(idx + 1)) return true;
+            b[r][c] = 0;
+          }
+        }
+        return false;
+      }
+      fill(0);
+      const cells = shuffleArray(Array.from({ length: 81 }, (_, i) => i));
+      for (let i = 0; i < blanks; i++) {
+        const idx = cells[i];
+        b[Math.floor(idx / 9)][idx % 9] = 0;
+      }
+      return b;
+    }
+
+    let currentPuzzle = generateSudokuPuzzle(48);
+    let board = currentPuzzle.map((r) => [...r]);
 
     function renderSudoku() {
-      const g = document.getElementById('sudokuGrid');
-      g.innerHTML = '';
+      const grid = document.getElementById('sudokuGrid');
+      grid.innerHTML = '';
       for (let r = 0; r < 9; r++) {
         for (let c = 0; c < 9; c++) {
-          const d = document.createElement('div');
-          const given = SAMPLE_SUDOKU[r][c] !== 0;
-          d.className = 'sudoku-cell'
-            + (given ? ' given' : '')
-            + (c === 2 || c === 5 ? ' b-right' : '')
-            + (r === 2 || r === 5 ? ' b-bottom' : '');
-          d.textContent = sudokuBoard[r][c] || '';
-          g.appendChild(d);
+          const cell = document.createElement('div');
+          cell.className = `sudoku-cell ${currentPuzzle[r][c] ? 'given' : ''} ${c === 2 || c === 5 ? 'b-right' : ''} ${r === 2 || r === 5 ? 'b-bottom' : ''}`;
+          cell.textContent = board[r][c] || '';
+          grid.appendChild(cell);
         }
       }
     }
     renderSudoku();
 
-    document.getElementById('resetSudokuBtn').addEventListener('click', () => {
-      sudokuBoard = SAMPLE_SUDOKU.map((r) => [...r]);
+    document.getElementById('sudokuNewBtn').addEventListener('click', () => {
+      currentPuzzle = generateSudokuPuzzle(48);
+      board = currentPuzzle.map((r) => [...r]);
       renderSudoku();
-      document.getElementById('sudokuStats').textContent = 'Puzzle reset.';
+      document.getElementById('sudokuTime').textContent = '—';
+      document.getElementById('sudokuBacktracks').textContent = '—';
     });
 
-    document.getElementById('solveSudokuBtn').addEventListener('click', () => {
-      const b = SAMPLE_SUDOKU.map((r) => [...r]);
+    document.getElementById('sudokuResetBtn').addEventListener('click', () => {
+      board = currentPuzzle.map((r) => [...r]);
+      renderSudoku();
+      document.getElementById('sudokuTime').textContent = '—';
+      document.getElementById('sudokuBacktracks').textContent = '—';
+    });
+
+    document.getElementById('sudokuSolveBtn').addEventListener('click', () => {
+      const b = currentPuzzle.map((r) => [...r]);
       let backtracks = 0;
       const t0 = performance.now();
       function candidates(r, c) {
         const used = new Set();
-        for (let i = 0; i < 9; i++) {
-          used.add(b[r][i]);
-          used.add(b[i][c]);
-        }
-        const br = Math.floor(r / 3) * 3;
-        const bc = Math.floor(c / 3) * 3;
+        for (let i = 0; i < 9; i++) { used.add(b[r][i]); used.add(b[i][c]); }
+        const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
         for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) used.add(b[br + dr][bc + dc]);
-        return [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((v) => !used.has(v));
+        return [1,2,3,4,5,6,7,8,9].filter((v) => !used.has(v));
       }
       function solve() {
         let best = null;
-        for (let r = 0; r < 9; r++) {
-          for (let c = 0; c < 9; c++) {
-            if (b[r][c] === 0) {
-              const cands = candidates(r, c);
-              if (cands.length === 0) return false;
-              if (!best || cands.length < best.cands.length) best = { r, c, cands };
-            }
+        for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+          if (!b[r][c]) {
+            const cands = candidates(r, c);
+            if (!cands.length) return false;
+            if (!best || cands.length < best.cands.length) best = { r, c, cands };
           }
         }
         if (!best) return true;
         for (const v of best.cands) {
           b[best.r][best.c] = v;
           if (solve()) return true;
-          b[best.r][best.c] = 0;
-          backtracks++;
+          b[best.r][best.c] = 0; backtracks++;
         }
         return false;
       }
       solve();
-      const ms = (performance.now() - t0).toFixed(2);
-      sudokuBoard = b;
+      board = b;
       renderSudoku();
-      document.getElementById('sudokuStats').textContent = `Solved in ${ms} ms\nBacktracks: ${backtracks}\nHeuristic: Minimum Remaining Values (MRV)`;
+      document.getElementById('sudokuTime').textContent = `${(performance.now() - t0).toFixed(2)} ms`;
+      document.getElementById('sudokuBacktracks').textContent = String(backtracks);
     });
 
-    // ----- Sandbox 4: Project Aegis Stream -----
-    let aegisTimer = null;
-    const aegisLog = document.getElementById('aegisLog');
-    const appendAegis = (line) => {
-      aegisLog.textContent += `\n${line}`;
-      aegisLog.scrollTop = aegisLog.scrollHeight;
-    };
-
-    document.getElementById('toggleAegisBtn').addEventListener('click', (e) => {
-      if (aegisTimer) {
-        clearInterval(aegisTimer);
-        aegisTimer = null;
-        e.target.textContent = 'Start Capture';
-      } else {
-        e.target.textContent = 'Stop Capture';
-        aegisTimer = setInterval(() => {
-          const ts = new Date().toISOString().split('T')[1].slice(0, 8);
-          const protos = ['TCP', 'UDP', 'TLSv1.3', 'DNS'];
-          const proto = protos[Math.floor(Math.random() * protos.length)];
-          const port = [443, 53, 22, 8080, 5432][Math.floor(Math.random() * 5)];
-          appendAegis(`[${ts}] AF_PACKET ${proto} 192.168.1.${10 + Math.floor(Math.random() * 40)} -> 10.0.0.1:${port} | SQLITE_LOG=OK`);
-        }, 700);
-      }
+    // =====================================================================
+    // SANDBOX 5: FILEMGR.RS SIMULATED TREE
+    // =====================================================================
+    const FILE_TREE = [
+      { path: 'src/backend/fs_walker.rs', size: '6.4 KB', meta: 'Parallel directory walker using thread-safe metadata queues.' },
+      { path: 'src/backend/indexer.rs', size: '4.1 KB', meta: 'Fast search index builder with incremental mtime checks.' },
+      { path: 'src/frontend/tree_view.ts', size: '8.2 KB', meta: 'Virtualized DOM tree view with keyboard arrow navigation.' },
+      { path: 'src/styles/layout.css', size: '2.9 KB', meta: 'Adaptive split-pane responsive stylesheet.' }
+    ];
+    const fileTreeList = document.getElementById('fileTreeList');
+    const fileTreeMeta = document.getElementById('fileTreeMeta');
+    fileTreeList.innerHTML = FILE_TREE.map((f, i) => `
+      <button type="button" class="tree-item" data-fidx="${i}">
+        <span>${escapeHtml(f.path)}</span><span style="color:var(--os-muted);">${escapeHtml(f.size)}</span>
+      </button>
+    `).join('');
+    fileTreeList.querySelectorAll('.tree-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fileTreeList.querySelectorAll('.tree-item').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = FILE_TREE[Number(btn.dataset.fidx)];
+        fileTreeMeta.textContent = `FILE: ${f.path}\nSIZE: ${f.size}\nROLE: ${f.meta}`;
+      });
     });
 
-    document.getElementById('injectAnomalyBtn').addEventListener('click', () => {
-      const ts = new Date().toISOString().split('T')[1].slice(0, 8);
-      appendAegis(`[${ts}] [ALERT] SYN burst detected from 185.220.101.${Math.floor(Math.random() * 200)} (ports 22,80,443,3306) -> flagged in sqlite::events`);
+    // =====================================================================
+    // SANDBOX 6: PPOP.PY KALMAN CONFIDENCE SIMULATOR
+    // =====================================================================
+    let ppopBlock = 0, ppopConf = 84.0, ppopErr = 0.12;
+    document.getElementById('ppopStepBtn').addEventListener('click', () => {
+      ppopBlock += 1;
+      ppopErr = Math.max(0.01, ppopErr * 0.68);
+      ppopConf = Math.min(99.8, ppopConf + (100 - ppopConf) * 0.32);
+      document.getElementById('ppopBlock').textContent = String(ppopBlock);
+      document.getElementById('ppopConf').textContent = `${ppopConf.toFixed(1)}%`;
+      document.getElementById('ppopErr').textContent = ppopErr.toFixed(3);
+      const out = document.getElementById('ppopOut');
+      out.textContent += `\n[BLOCK #${ppopBlock}] WLS residual=${ppopErr.toFixed(3)} · Kalman confidence=${ppopConf.toFixed(1)}% · COMMITTED`;
+      out.scrollTop = out.scrollHeight;
+    });
+    document.getElementById('ppopResetBtn').addEventListener('click', () => {
+      ppopBlock = 0; ppopConf = 84.0; ppopErr = 0.12;
+      document.getElementById('ppopBlock').textContent = '0';
+      document.getElementById('ppopConf').textContent = '84.0%';
+      document.getElementById('ppopErr').textContent = '0.12';
+      document.getElementById('ppopOut').textContent = '[GENESIS] Block #0 anchored — awaiting custody telemetry.';
     });
 
-    document.getElementById('clearAegisBtn').addEventListener('click', () => {
-      aegisLog.textContent = '[AEGIS] Buffer cleared.';
-    });
-
-    // ----- Live GitHub Repos Sync (./repos.json) -----
-    let allRepos = [];
-    const ghGrid = document.getElementById('ghReposGrid');
-    const syncStatus = document.getElementById('syncStatus');
+    // =====================================================================
+    // GITHUB REPOS LOADER (./repos.json + SAFE FALLBACK)
+    // =====================================================================
+    const FALLBACK_REPOS = [
+      { name: 'saimaster47.github.io', language: 'HTML', description: '3D Retro Cryptography Desk & interactive Portfolio.', html_url: 'https://github.com/saimaster47/saimaster47.github.io', stargazers_count: 0 }
+    ];
+    let repos = [];
     const repoSearch = document.getElementById('repoSearch');
-    const repoLangFilter = document.getElementById('repoLangFilter');
+    const repoLang = document.getElementById('repoLang');
+    const repoList = document.getElementById('repoList');
+    const repoStatus = document.getElementById('repoStatus');
 
     function renderRepos() {
       const q = repoSearch.value.trim().toLowerCase();
-      const lang = repoLangFilter.value;
-      const filtered = allRepos.filter((r) => {
-        const name = String(r.name || '');
-        const desc = String(r.description || '');
-        const rLang = String(r.language || 'Other');
-        const matchQ = !q || name.toLowerCase().includes(q) || desc.toLowerCase().includes(q);
-        const matchL = lang === 'all' || rLang === lang;
-        return matchQ && matchL;
+      const lang = repoLang.value;
+      const list = repos.filter((r) => {
+        const name = String(r.name || ''), desc = String(r.description || ''), rLang = String(r.language || 'Other');
+        return (!q || name.toLowerCase().includes(q) || desc.toLowerCase().includes(q)) && (lang === 'all' || rLang === lang);
       });
-
-      if (!filtered.length) {
-        ghGrid.innerHTML = '<div class="card"><p>No matching repositories found.</p></div>';
-        return;
-      }
-
-      ghGrid.innerHTML = filtered.map((r) => {
-        const updated = r.pushed_at && !Number.isNaN(Date.parse(r.pushed_at))
-          ? new Date(r.pushed_at).toLocaleDateString()
-          : 'N/A';
+      repoList.innerHTML = list.map((r) => {
         const safeUrl = safeHttpsUrl(r.html_url);
-        const safeHomepage = safeHttpsUrl(r.homepage);
-        const stars = Number.isFinite(Number(r.stargazers_count)) ? Number(r.stargazers_count) : 0;
-        const topics = Array.isArray(r.topics) ? r.topics.slice(0, 4) : [];
-
         return `
-          <article class="card">
-            <div class="card-top">
-              <div>
-                <div class="card-cat">${escapeHtml(r.language || 'Repository')}</div>
-                <h3>${escapeHtml(r.name || 'Untitled')}</h3>
-              </div>
-              <span class="tag">★ ${stars}</span>
-            </div>
-            <p>${escapeHtml(r.description || 'No description provided on GitHub yet.')}</p>
-            <div class="tags">
-              ${topics.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
-              <span class="tag">Updated ${escapeHtml(updated)}</span>
-            </div>
-            <div class="card-actions">
-              ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Source ↗</a>` : ''}
-              ${safeHomepage ? `<a href="${escapeHtml(safeHomepage)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Live ↗</a>` : ''}
-            </div>
-          </article>
+          <div class="repo-card">
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--teal);">${escapeHtml(r.language || 'Other')} · ★ ${Number(r.stargazers_count) || 0}</div>
+            <div style="font-weight:600;margin:2px 0;">${escapeHtml(r.name || 'Untitled')}</div>
+            <div style="color:var(--os-muted);font-size:0.75rem;margin-bottom:6px;">${escapeHtml(r.description || 'No description.')}</div>
+            ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}
+          </div>
         `;
       }).join('');
     }
@@ -1688,20 +2652,18 @@
       try {
         const res = await fetch('./repos.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        allRepos = await res.json();
-        const langs = [...new Set(allRepos.map((r) => r.language || 'Other'))].sort();
-        repoLangFilter.innerHTML = '<option value="all">All Languages</option>'
-          + langs.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
-        syncStatus.innerHTML = `<span class="status-dot"></span>Synced ${allRepos.length} repos`;
-        renderRepos();
+        repos = await res.json();
+        repoStatus.textContent = `Synced ${repos.length} repos`;
       } catch {
-        syncStatus.innerHTML = '<span class="status-dot warn"></span>Preview mode (serve via Live Server or GitHub Pages)';
-        ghGrid.innerHTML = '<div class="card"><p>Open this site via <strong>VS Code Live Server</strong> or deploy to <strong>GitHub Pages</strong> so the browser can fetch <code>./repos.json</code>.</p></div>';
+        repos = FALLBACK_REPOS;
+        repoStatus.textContent = 'Preview fallback';
       }
+      const langs = [...new Set(repos.map((r) => r.language || 'Other'))].sort();
+      repoLang.innerHTML = '<option value="all">All Languages</option>' + langs.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+      renderRepos();
     }
-
     repoSearch.addEventListener('input', renderRepos);
-    repoLangFilter.addEventListener('change', renderRepos);
+    repoLang.addEventListener('change', renderRepos);
     loadRepos();
   </script>
 </body>
