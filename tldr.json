@@ -1,0 +1,226 @@
+{
+  "updatedAt": "2026-12-19T10:48:05.425Z",
+  "attribution": "Headlines via TLDR (tldr.tech) - informational purposes only; not investment, tax, or legal advice.",
+  "topics": [
+    "AI",
+    "Hardware",
+    "InfoSec",
+    "IT",
+    "Founders",
+    "Crypto",
+    "Dev"
+  ],
+  "errors": [],
+  "items": [
+    {
+      "title": "Mistral 5 🚀, Inkling Interaction 👀, Perplexity for Engineering 🧑‍💻",
+      "link": "https://tldr.tech/ai/2026-12-18",
+      "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
+      "topic": "AI"
+    },
+    {
+      "title": "Lutnick backs Huang 🇨🇳, Micron's $63.6B quarter 💰, near-0°C superconductor 🧊",
+      "link": "https://tldr.tech/hardware/2026-12-18",
+      "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
+      "topic": "Hardware"
+    },
+    {
+      "title": "DOJ alert system breach 🚨, Abbott 14.5M data leak 🏥, 1Password Incident root cause 🔐",
+      "link": "https://tldr.tech/infosec/2026-12-18",
+      "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
+      "topic": "InfoSec"
+    },
+    {
+      "title": "Copilot Growth Slows 📉, Jira Gets an AI Triage Agent 🎫, Optimum Files for Bankruptcy 📡",
+      "link": "https://tldr.tech/it/2026-12-18",
+      "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
+      "topic": "IT"
+    },
+    {
+      "title": "AI 10x in 2027 🤖, B2B predictions 🔮, FDRs vs FDEs 🧑‍💻",
+      "link": "https://tldr.tech/founders/2026-12-18",
+      "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
+      "topic": "Founders"
+    },
+    {
+      "title": "Kraken Tokenization and Payments 🟣, CFTC Roundtable 🧑‍⚖️, Quantum Improvement ⚛️",
+      "link": "https://tldr.tech/crypto/2026-12-18",
+      "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
+      "topic": "Crypto"
+    },
+    {
+      "title": "TypeScript 7.1 🛠️, Safari’s new tooltips 💬, a coding font for astigmatism 👓",
+      "link": "https://tldr.tech/dev/2026-12-18",
+      "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
+      "topic": "Dev"
+    },
+    {
+      "title": "Gemini Titanium 🔐, Muse Video 2 🎬, Jev 1.16 💡",
+      "link": "https://tldr.tech/ai/2026-12-17",
+      "pubDate": "Thu, 17 Dec 2026 00:00:00 GMT",
+      "topic": "AI"
+    },
+    {
+      "title": "Cisco ASA CVSS 10 RCE 🚨, Linux Dirty Wrap root 🐧, Google Gemini Titanium 🛡️",
+      "link": "https://tldr.tech/infosec/2026-12-17",
+      "pubDate": "Thu, 17 Dec 2026 00:00:00 GMT",
+      "topic": "InfoSec"
+    },
+    {
+      "title": "Classic Outlook Lives On 📧, AI Agents Discover Red Tape 🤖, Claude Code Gets a Voice 🎙️",
+      "link": "https://tldr.tech/it/2026-12-17",
+      "pubDate": "Thu, 17 Dec 2026 00:00:00 GMT",
+      "topic": "IT"
+    },
+    {
+      "title": "SaaSpocalypse starts 📉, self-driving GTM 🤖, agents drop vendors 🧨",
+      "link": "https://tldr.tech/founders/2026-12-17",
+      "pubDate": "Thu, 17 Dec 2026 00:00:00 GMT",
+      "topic": "Founders"
+    },
+    {
+      "title": "Prediction Markets Lawsuit 🧑‍⚖️, Nubank opens accounts to agents 🤖, Aave tokenized equity 💲",
+      "link": "https://tldr.tech/crypto/2026-12-17",
+      "pubDate": "Thu, 17 Dec 2026 00:00:00 GMT",
+      "topic": "Crypto"
+    },
+    {
+      "title": "Be disagreeable to AI 🙋, Claude Rust SDK 🌱, Go vs Rust under the hood ⬇️",
+      "link": "https://tldr.tech/dev/2026-12-17",
+      "pubDate": "Thu, 17 Dec 2026 00:00:00 GMT",
+      "topic": "Dev"
+    },
+    {
+      "title": "Gemini Decision 2 🧠, Lyria 4 🎵, Beal proof 🧮",
+      "link": "https://tldr.tech/ai/2026-12-16",
+      "pubDate": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "topic": "AI"
+    },
+    {
+      "title": "Jalapeño benchmarks 🌶️, data center taxes 💸, mass-market chiplets 🧩",
+      "link": "https://tldr.tech/hardware/2026-12-16",
+      "pubDate": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "topic": "Hardware"
+    },
+    {
+      "title": "IIS NemesIIS RCE worm 🐛 , HDCP 2.x keys leaked 📺 , Ledger RNG leaks keys 🔐",
+      "link": "https://tldr.tech/infosec/2026-12-16",
+      "pubDate": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "topic": "InfoSec"
+    },
+    {
+      "title": "Apple Builds Macs in Texas 🤠, Gemini Gets Proactive 🤖, Microsoft 365 Flaw 🚨",
+      "link": "https://tldr.tech/it/2026-12-16",
+      "pubDate": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "topic": "IT"
+    },
+    {
+      "title": "Agent pricing census 🏷️, testers first 🧪, 8.1x AI gap 📊",
+      "link": "https://tldr.tech/founders/2026-12-16",
+      "pubDate": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "topic": "Founders"
+    },
+    {
+      "title": "Senators Examine WLFI Charter 🔍, Coinbase launch options  ⚖️, CITI Stablecoin Deposits 🏦",
+      "link": "https://tldr.tech/crypto/2026-12-16",
+      "pubDate": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "topic": "Crypto"
+    },
+    {
+      "title": "Agent teams at Anthropic 📦, WebGPU’s new atomics 🎨, a bird in the primes 🐦",
+      "link": "https://tldr.tech/dev/2026-12-16",
+      "pubDate": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "topic": "Dev"
+    },
+    {
+      "title": "OpenAI's Skydive 🪂, Gemini agent 📅, DeepSeek Flash ⚡",
+      "link": "https://tldr.tech/ai/2026-12-15",
+      "pubDate": "Tue, 15 Dec 2026 00:00:00 GMT",
+      "topic": "AI"
+    },
+    {
+      "title": "Deloitte payroll leak 💼, Akira infra takedown 🚓, Video Games slow AI hacks 👾",
+      "link": "https://tldr.tech/infosec/2026-12-15",
+      "pubDate": "Tue, 15 Dec 2026 00:00:00 GMT",
+      "topic": "InfoSec"
+    },
+    {
+      "title": "Meta and Microsoft Go Down 🔴, ChatGPT Gets Voice Control 🎙️, The CIO’s New Job in 2027 💼",
+      "link": "https://tldr.tech/it/2026-12-15",
+      "pubDate": "Tue, 15 Dec 2026 00:00:00 GMT",
+      "topic": "IT"
+    },
+    {
+      "title": "Dark traffic 📉, internal AI platforms 🏗, 2027 predictions 🔮",
+      "link": "https://tldr.tech/founders/2026-12-15",
+      "pubDate": "Tue, 15 Dec 2026 00:00:00 GMT",
+      "topic": "Founders"
+    },
+    {
+      "title": "Kraken launches Onchain Borrow ⛓️, Circle March 2027 Post Quantum 🖥️, OP Labs Layoff 📴",
+      "link": "https://tldr.tech/crypto/2026-12-15",
+      "pubDate": "Tue, 15 Dec 2026 00:00:00 GMT",
+      "topic": "Crypto"
+    },
+    {
+      "title": "ChatGPT Skydive 🖥, AI anxiety 😰, using React Native in 2026 📱",
+      "link": "https://tldr.tech/dev/2026-12-15",
+      "pubDate": "Tue, 15 Dec 2026 00:00:00 GMT",
+      "topic": "Dev"
+    },
+    {
+      "title": "GPT-6.3 Astra 🚀, Inkling 2 Mini base 🧠, abc conjecture 📐",
+      "link": "https://tldr.tech/ai/2026-12-14",
+      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "topic": "AI"
+    },
+    {
+      "title": "1ms ping test vs. chip smuggling 🇨🇳, OpenAI device slips to 2027 📦, Karman's rocket-style CO2 cooling ❄️",
+      "link": "https://tldr.tech/hardware/2026-12-14",
+      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "topic": "Hardware"
+    },
+    {
+      "title": "HashiCorp halts HCP ☁️, Avant 11M data breach 💳, UK nuclear agency hack ☢️",
+      "link": "https://tldr.tech/infosec/2026-12-14",
+      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "topic": "InfoSec"
+    },
+    {
+      "title": "Azure’s Sunday Outage ☁️, PC Prices Jump 10.5% 💻, Claude Duet Goes Global 🌍",
+      "link": "https://tldr.tech/it/2026-12-14",
+      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "topic": "IT"
+    },
+    {
+      "title": "Hardware over SaaS 🔩, vibe coding slump 📉, FDE playbook 👨‍💻",
+      "link": "https://tldr.tech/founders/2026-12-14",
+      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "topic": "Founders"
+    },
+    {
+      "title": "Bitcoin’s Quantum Plans ⚛️, Digital Euro Agreement 🇪🇺, Cryptography Improvements ➗",
+      "link": "https://tldr.tech/crypto/2026-12-14",
+      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "topic": "Crypto"
+    },
+    {
+      "title": "GPT-6.3 Astra 🔥, Shopify’s Rust rewrite 🛒, devs train AI for cash 💰",
+      "link": "https://tldr.tech/dev/2026-12-14",
+      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "topic": "Dev"
+    },
+    {
+      "title": "Huang's anti-diversion plan 🇨🇳, Relativity roars back 🚀, Rivian ships LiDAR R2s 🚙",
+      "link": "https://tldr.tech/hardware/2026-12-11",
+      "pubDate": "Fri, 11 Dec 2026 00:00:00 GMT",
+      "topic": "Hardware"
+    },
+    {
+      "title": "Tesla & SpaceX end merger talks 🤝, Nvidia made a deal 🇨🇳, SpaceX emissions 🏭",
+      "link": "https://tldr.tech/hardware/2026-12-09",
+      "pubDate": "Wed, 09 Dec 2026 00:00:00 GMT",
+      "topic": "Hardware"
+    }
+  ]
+}
