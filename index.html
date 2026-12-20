@@ -2959,18 +2959,40 @@ CERTIFICATIONS (2024–2026)
 
     function renderTldr() {
       const q = tldrSearchEl.value.trim().toLowerCase();
-      const filtered = tldrData.filter((item) => {
+      const twoDaysMs = 2 * 24 * 60 * 60 * 1000;
+      const cutoff = Date.now() - twoDaysMs;
+
+      // Keep only articles from the past 2 days when valid dates exist
+      const recentData = tldrData.filter((item) => {
+        if (!item.date) return false;
+        const parsed = Date.parse(item.date);
+        return !Number.isNaN(parsed) && parsed >= cutoff;
+      });
+      const sourceData = recentData.length ? recentData : tldrData.slice(0, 10);
+
+      const filtered = sourceData.filter((item) => {
         const hay = `${item.title} ${item.topic} ${item.source} ${item.date}`.toLowerCase();
         return !q || hay.includes(q);
       });
+      tldrStatusEl.textContent = recentData.length
+        ? `Past 2 days (${filtered.length})`
+        : `Latest (${filtered.length})`;
       tldrListEl.innerHTML = filtered.map((item) => {
-        const url = safeHttpsUrl(item.url);
+        const rawUrl = item.url || item.link || item.href || item.articleUrl || '';
+        const normalizedUrl = typeof rawUrl === 'string' && rawUrl.startsWith('http://')
+          ? rawUrl.replace(/^http:\/\//i, 'https://')
+          : rawUrl;
+        const url = safeHttpsUrl(normalizedUrl);
         return `<div class="tldr-card">
           <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:3px;">
             <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--teal);">${escapeHtml(item.topic || 'Tech')}</span>
             <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--os-muted);">${escapeHtml(item.date || '')}</span>
           </div>
-          <div style="font-weight:600;color:#f8fafc;margin-bottom:3px;">${escapeHtml(item.title)}</div>
+          <div style="font-weight:600;color:#f8fafc;margin-bottom:3px;">
+            ${url
+              ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:#f8fafc;font-family:var(--font-sans);font-size:0.84rem;text-decoration:underline;text-decoration-color:rgba(45,212,191,0.45);">${escapeHtml(item.title)}</a>`
+              : escapeHtml(item.title)}
+          </div>
           <div style="color:#cbd5e1;font-size:0.75rem;margin-bottom:5px;">${escapeHtml(item.summary || '')}</div>
           ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Read Original ↗</a>` : ''}
         </div>`;
