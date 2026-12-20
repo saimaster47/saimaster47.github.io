@@ -1054,6 +1054,8 @@
           <button type="button" class="desk-icon" data-open="tldr"><span class="glyph">📰</span><span>TLDR_News</span></button>
           <button type="button" class="desk-icon" data-open="resume"><span class="glyph">📄</span><span>Resume.txt</span></button>
           <button type="button" class="desk-icon" data-open="repos"><span class="glyph">🐙</span><span>GitHub_Repos</span></button>
+          <button type="button" class="desk-icon" data-open="algorithms"><span class="glyph">📊</span><span>Algorithms</span></button>
+          <button type="button" class="desk-icon" data-open="automata"><span class="glyph">⚙️</span><span>Automata</span></button>
         </div>
 
         <!-- 1. KeyChain.app -->
@@ -1428,6 +1430,87 @@ CERTIFICATIONS (2024–2026)
               <span id="repoStatus" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--amber);">Loading…</span>
             </div>
             <div class="repo-list" id="repoList"></div>
+          </div>
+        </div>
+
+        <!-- 11. Algorithms-Project (Contributed Fork Sandbox) -->
+        <div class="os-window closed" id="win-algorithms" data-app="algorithms">
+          <div class="win-titlebar">
+            <span>Algorithms-Project — Contributed Fork</span>
+            <button type="button" class="win-btn" data-close="algorithms">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Algorithms &amp; Complexity</span>
+                <span class="pill-mode">Interactive Sandbox</span>
+              </div>
+              <div class="showcase-title">Algorithms-Project</div>
+              <div class="showcase-role">
+                Contributor · <a href="https://github.com/saimaster47/Algorithms-Project" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">github.com/saimaster47/Algorithms-Project ↗</a>
+              </div>
+              <p class="showcase-desc">
+                Collaborative algorithms repository exploring sorting, searching, and efficiency trade-offs. Run a quick live benchmark comparing Bubble Sort vs. Quick Sort below.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">Open Source Fork</span>
+                <span class="stack-tag">Sorting &amp; Searching</span>
+                <span class="stack-tag">Time Complexity</span>
+              </div>
+            </div>
+            <div class="sandbox-frame">
+              <div class="sandbox-hint">Generate a random array and compare swaps/comparisons between Bubble Sort (O(n²)) and Quick Sort (O(n log n)):</div>
+              <div class="row">
+                <button type="button" id="algoGenBtn" class="os-btn primary">Generate Array (20)</button>
+                <button type="button" id="algoRunBtn" class="os-btn">Run Comparison</button>
+              </div>
+              <div class="stat-strip">
+                <div class="stat-box"><div class="stat-label">Bubble Ops</div><div class="stat-val" id="algoBubbleOps">—</div></div>
+                <div class="stat-box"><div class="stat-label">Quick Ops</div><div class="stat-val" id="algoQuickOps">—</div></div>
+                <div class="stat-box"><div class="stat-label">Array Size</div><div class="stat-val" id="algoSize">20</div></div>
+              </div>
+              <div class="os-out" id="algoOut">Click "Generate Array (20)" or "Run Comparison" to test sorting performance.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. Explore-the-Beauty-of-Automata (Contributed Fork Sandbox) -->
+        <div class="os-window closed" id="win-automata" data-app="automata">
+          <div class="win-titlebar">
+            <span>Explore-the-Beauty-of-Automata — Contributed Fork</span>
+            <button type="button" class="win-btn" data-close="automata">✕</button>
+          </div>
+          <div class="win-body">
+            <div class="showcase-header">
+              <div class="showcase-badges">
+                <span class="pill-cat">Automata Theory</span>
+                <span class="pill-mode">Interactive Sandbox</span>
+              </div>
+              <div class="showcase-title">Explore the Beauty of Automata</div>
+              <div class="showcase-role">
+                Contributor · <a href="https://github.com/saimaster47/Explore-the-Beauty-of-Automata" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">github.com/saimaster47/Explore-the-Beauty-of-Automata ↗</a>
+              </div>
+              <p class="showcase-desc">
+                Interactive exploration of formal languages and finite state machines. Test binary strings against a sample 3-state DFA that accepts strings ending in <code>01</code>.
+              </p>
+              <div class="stack-tags">
+                <span class="stack-tag">Open Source Fork</span>
+                <span class="stack-tag">DFA</span>
+                <span class="stack-tag">Formal Languages</span>
+              </div>
+            </div>
+            <div class="sandbox-frame">
+              <div class="sandbox-hint">Enter a binary string (0s and 1s) to trace state transitions (Start: q0, Accept: q2):</div>
+              <div class="row">
+                <input id="dfaInput" class="os-input" value="11001" placeholder="e.g. 10101" style="flex:1;min-width:140px;" />
+                <button type="button" id="dfaRunBtn" class="os-btn primary">Trace DFA</button>
+              </div>
+              <div class="row">
+                <button type="button" class="os-btn" data-dfa="11001">Accept: 11001</button>
+                <button type="button" class="os-btn" data-dfa="10100">Reject: 10100</button>
+              </div>
+              <div class="os-out" id="dfaOut">Click "Trace DFA" to simulate state transitions.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -3069,6 +3152,86 @@ CERTIFICATIONS (2024–2026)
     repoSearchEl.addEventListener('input', renderRepos);
     repoLangEl.addEventListener('change', renderRepos);
     loadRepos();
+
+    // =====================================================================
+    // 10. ALGORITHMS-PROJECT — SORTING COMPARISON SANDBOX
+    // =====================================================================
+    let algoArray = Array.from({ length: 20 }, () => Math.floor(Math.random() * 99) + 1);
+    const algoOut = document.getElementById('algoOut');
+    const algoBubbleOps = document.getElementById('algoBubbleOps');
+    const algoQuickOps = document.getElementById('algoQuickOps');
+
+    function runAlgoComparison() {
+      const a1 = [...algoArray];
+      let bOps = 0;
+      for (let i = 0; i < a1.length; i++) {
+        for (let j = 0; j < a1.length - i - 1; j++) {
+          bOps++;
+          if (a1[j] > a1[j + 1]) [a1[j], a1[j + 1]] = [a1[j + 1], a1[j]];
+        }
+      }
+      let qOps = 0;
+      function quickSort(arr) {
+        if (arr.length <= 1) return arr;
+        const pivot = arr[arr.length - 1];
+        const left = [], right = [];
+        for (let i = 0; i < arr.length - 1; i++) {
+          qOps++;
+          if (arr[i] < pivot) left.push(arr[i]);
+          else right.push(arr[i]);
+        }
+        return [...quickSort(left), pivot, ...quickSort(right)];
+      }
+      const sorted = quickSort([...algoArray]);
+      algoBubbleOps.textContent = String(bOps);
+      algoQuickOps.textContent = String(qOps);
+      algoOut.textContent = `INPUT : [${algoArray.join(', ')}]\nSORTED: [${sorted.join(', ')}]\nRESULT: Quick Sort took ${qOps} comparisons vs Bubble Sort's ${bOps}.`;
+    }
+
+    document.getElementById('algoGenBtn').addEventListener('click', () => {
+      algoArray = Array.from({ length: 20 }, () => Math.floor(Math.random() * 99) + 1);
+      algoBubbleOps.textContent = '—';
+      algoQuickOps.textContent = '—';
+      algoOut.textContent = `NEW ARRAY: [${algoArray.join(', ')}]\nClick "Run Comparison" to benchmark.`;
+    });
+    document.getElementById('algoRunBtn').addEventListener('click', runAlgoComparison);
+
+    // =====================================================================
+    // 11. EXPLORE-THE-BEAUTY-OF-AUTOMATA — DFA TRACE SANDBOX
+    // =====================================================================
+    const dfaInput = document.getElementById('dfaInput');
+    const dfaOut = document.getElementById('dfaOut');
+
+    function traceDFA() {
+      const str = dfaInput.value.trim();
+      if (!/^[01]*$/.test(str)) {
+        dfaOut.textContent = 'ERROR: Please enter a valid binary string containing only 0 and 1.';
+        return;
+      }
+      // DFA accepting binary strings ending in "01"
+      const delta = {
+        q0: { '0': 'q1', '1': 'q0' },
+        q1: { '0': 'q1', '1': 'q2' },
+        q2: { '0': 'q1', '1': 'q0' }
+      };
+      let state = 'q0';
+      const steps = [`START -> ${state}`];
+      for (const ch of str) {
+        const next = delta[state][ch];
+        steps.push(`  --(${ch})--> ${next}`);
+        state = next;
+      }
+      const accepted = state === 'q2';
+      dfaOut.textContent = `${steps.join('\n')}\n\nFINAL STATE: ${state} [${accepted ? 'ACCEPTED' : 'REJECTED'}]`;
+    }
+
+    document.getElementById('dfaRunBtn').addEventListener('click', traceDFA);
+    document.querySelectorAll('[data-dfa]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        dfaInput.value = btn.dataset.dfa;
+        traceDFA();
+      });
+    });
 
     // =====================================================================
     // BOOT SPLASH
