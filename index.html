@@ -992,6 +992,13 @@
       </div>
       <div class="menu-divider"></div>
       <div>
+        <div class="menu-section-label">Moved In Update</div>
+        <button type="button" id="movedInToggleBtn" class="menu-btn active">
+          <span>Neon &amp; Crescent</span><span id="movedInLabel">ON</span>
+        </button>
+      </div>
+      <div class="menu-divider"></div>
+      <div>
         <div class="menu-section-label">Window Backdrop</div>
         <select id="weatherSelect" class="menu-select" aria-label="Window Backdrop">
           <option value="city">City Skyline</option>
@@ -1336,10 +1343,10 @@
               </div>
               <div class="showcase-title">TLDR Tech Newsletter — Digest Reader</div>
               <div class="showcase-role">
-                Headlines via <a href="https://tldr.tech" target = "_blank" rel="noopener noreferrer" style="color:var(--cyan);"> TLDR (tldr.tech)</a> - informational purposes only; not investment, tax, or legal advice.
-              </a></div>
+                Headlines via <a href="https://tldr.tech" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">TLDR (tldr.tech)</a> - informational purposes only; not investment, tax, or legal advice.
+              </div>
               <p class="showcase-desc">
-                Metadata + outbound <code>https://</code> links only (no full newsleter bodies), synced weekly via GitHub Actions.
+                Metadata + outbound <code>https://</code> links only (no full newsletter bodies), synced weekly via GitHub Actions.
               </p>
               <div class="stack-tags">
                 <span class="stack-tag">GitHub Actions</span>
@@ -1560,8 +1567,8 @@ CERTIFICATIONS (2024–2026)
     }
 
     // Room Lighting
-    scene.add(new THREE.AmbientLight(0x94a3b8, 0.72));
-    const crtLight = new THREE.PointLight(0x2dd4bf, 2.5, 8.5, 1.5);
+    scene.add(new THREE.AmbientLight(0xb8d4f0, 0.95));
+    const crtLight = new THREE.PointLight(0x2dd4bf, 2.9, 9.0, 1.45);
     crtLight.position.set(0, 1.56, 0.95);
     scene.add(crtLight);
 
@@ -1600,8 +1607,8 @@ CERTIFICATIONS (2024–2026)
       scene.add(leg);
     });
 
-    // Recessed Back Wall + Large Framed Window
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x0c111b, roughness: 0.95 });
+    // Recessed Back Wall + Large Framed Window + Expanded Right Side Wall
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x131d2e, roughness: 0.92 });
     const frameMat = new THREE.MeshStandardMaterial({ color: 0x222936, roughness: 0.5, metalness: 0.35 });
     const winW = 5.4, winH = 2.95, winY = 2.95, wallZ = -2.45;
 
@@ -1613,7 +1620,15 @@ CERTIFICATIONS (2024–2026)
     wallB.position.set(0, winY - winH / 2 - 1.375, wallZ);
     const wallT = new THREE.Mesh(new THREE.BoxGeometry(winW, 3.8, 0.26), wallMat);
     wallT.position.set(0, winY + winH / 2 + 1.9, wallZ);
-    scene.add(wallL, wallR, wallB, wallT);
+
+    const sideWallMat = new THREE.MeshStandardMaterial({ color: 0x131d2e, roughness: 0.92, side: THREE.FrontSide });
+    const sideWallL = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 11), sideWallMat);
+    sideWallL.position.set(-5.7, 2.8, 2.65);
+    sideWallL.rotation.y = Math.PI / 2;
+    const sideWallR = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 11), sideWallMat);
+    sideWallR.position.set(7.4, 2.8, 2.65);
+    sideWallR.rotation.y = -Math.PI / 2;
+    scene.add(wallL, wallR, wallB, wallT, sideWallL, sideWallR);
 
     const sill = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.45, 0.12, 0.52), frameMat);
     sill.position.set(0, winY - winH / 2, wallZ + 0.12);
@@ -1648,8 +1663,8 @@ CERTIFICATIONS (2024–2026)
     const dynamicSpinesGroup = new THREE.Group();
     bookshelfGroup.add(dynamicSpinesGroup);
 
-    bookshelfGroup.position.set(-6.35, -1.15, -0.45);
-    bookshelfGroup.rotation.y = Math.PI / 2.6;
+    bookshelfGroup.position.set(-5.35, -1.15, 2.75);
+    bookshelfGroup.rotation.y = Math.PI / 2;
     scene.add(bookshelfGroup);
 
     function createSpineTexture(book) {
@@ -1662,7 +1677,6 @@ CERTIFICATIONS (2024–2026)
       ctx.fillStyle = baseColor;
       ctx.fillRect(0, 0, c.width, c.height);
 
-      // Subtle vertical bevel/highlight
       const grad = ctx.createLinearGradient(0, 0, c.width, 0);
       grad.addColorStop(0, 'rgba(0,0,0,0.38)');
       grad.addColorStop(0.22, 'rgba(255,255,255,0.16)');
@@ -1671,12 +1685,10 @@ CERTIFICATIONS (2024–2026)
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, c.width, c.height);
 
-      // Top/bottom gold/phosphor bands
       ctx.fillStyle = 'rgba(5, 8, 13, 0.55)';
       ctx.fillRect(0, 18, c.width, 10);
       ctx.fillRect(0, c.height - 28, c.width, 10);
 
-      // Rotated spine title
       ctx.save();
       ctx.translate(c.width / 2, c.height / 2);
       ctx.rotate(-Math.PI / 2);
@@ -1694,9 +1706,9 @@ CERTIFICATIONS (2024–2026)
     }
 
     // =====================================================================
-    // RIGHT CORNER: BEANBAG + COFFEE TABLE WITH TLDR NEWSPAPERS
+    // RIGHT CORNER: BEANBAG + SEPARATE COFFEE TABLE WITH TLDR NEWSPAPERS
     // =====================================================================
-    const loungeGroup = new THREE.Group();
+    const beanbagGroup = new THREE.Group();
 
     const beanbagMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.88, metalness: 0.05 });
     const beanbagBase = new THREE.Mesh(new THREE.SphereGeometry(1.05, 24, 18), beanbagMat);
@@ -1711,31 +1723,35 @@ CERTIFICATIONS (2024–2026)
 
     const beanbagAccent = new THREE.Mesh(
       new THREE.TorusGeometry(0.62, 0.04, 10, 28),
-      new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x0f766e, emissiveIntensity: 0.35 })
+      new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x0f766e, emissiveIntensity: 0.65 })
     );
     beanbagAccent.rotation.x = Math.PI / 2;
     beanbagAccent.position.set(0, 0.82, 0);
-    loungeGroup.add(beanbagBase, beanbagBack, beanbagAccent);
+    beanbagGroup.add(beanbagBase, beanbagBack, beanbagAccent);
+    beanbagGroup.position.set(5.45, -1.15, 2.35);
+    beanbagGroup.rotation.y = -Math.PI / 4.2;
+    scene.add(beanbagGroup);
 
+    const coffeeTableGroup = new THREE.Group();
     const tableMat = new THREE.MeshStandardMaterial({ color: 0x2b2019, roughness: 0.65 });
     const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.08, 24), tableMat);
-    tableTop.position.set(-1.35, 0.56, 0.45);
-    loungeGroup.add(tableTop);
+    tableTop.position.set(0, 0.56, 0);
+    coffeeTableGroup.add(tableTop);
 
-    [[-1.72, 0.12], [-0.98, 0.12], [-1.35, 0.95]].forEach(([tx, tz]) => {
+    [[-0.37, -0.33], [0.37, -0.33], [0, 0.5]].forEach(([tx, tz]) => {
       const tLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.56, 10), legMat);
       tLeg.position.set(tx, 0.28, tz);
-      loungeGroup.add(tLeg);
+      coffeeTableGroup.add(tLeg);
     });
 
     const paperMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85 });
     const paper1 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.035, 0.42), paperMat);
-    paper1.position.set(-1.35, 0.618, 0.45);
+    paper1.position.set(0, 0.618, 0);
     paper1.rotation.y = 0.18;
     paper1.userData = { label: 'TLDR Newspapers — Read Tech Digest', action: 'tldr' };
 
     const paper2 = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.028, 0.36), paperMat);
-    paper2.position.set(-1.32, 0.648, 0.42);
+    paper2.position.set(0.03, 0.648, -0.03);
     paper2.rotation.y = -0.24;
     paper2.userData = { label: 'TLDR Newspapers — Read Tech Digest', action: 'tldr' };
 
@@ -1743,14 +1759,285 @@ CERTIFICATIONS (2024–2026)
       new THREE.BoxGeometry(0.32, 0.012, 0.09),
       new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x2dd4bf, emissiveIntensity: 0.55 })
     );
-    tldrBanner.position.set(-1.32, 0.668, 0.42);
+    tldrBanner.position.set(0.03, 0.668, -0.03);
     tldrBanner.rotation.y = -0.24;
     tldrBanner.userData = { label: 'TLDR Newspapers — Read Tech Digest', action: 'tldr' };
 
-    loungeGroup.add(paper1, paper2, tldrBanner);
-    loungeGroup.position.set(6.25, -1.15, 0.15);
-    loungeGroup.rotation.y = -Math.PI / 4.2;
-    scene.add(loungeGroup);
+    coffeeTableGroup.add(paper1, paper2, tldrBanner);
+    coffeeTableGroup.position.set(3.85, -1.15, 3.35);
+    scene.add(coffeeTableGroup);
+
+    // =====================================================================
+    // "MOVED IN" ROOM CUSTOMIZATIONS
+    // - Crescent reading lamp in back-right corner (angled toward room)
+    // - Right-wall reflective geometric tapestry reacting to perimeter neon
+    // - Back-wall "WELCOME" neon sign (cyan -> forest green)
+    // - Ceiling perimeter LED strip (cyan & forest green animated trail)
+    // =====================================================================
+    const movedInGroup = new THREE.Group();
+    movedInGroup.name = 'moved_in_upgrades';
+    const NEON_CYAN = 0x00f0ff;
+    const NEON_FOREST = 0x1b8a5a;
+
+    // 1. Crescent floor lamp in the back-right corner
+    const crescentLamp = new THREE.Group();
+    crescentLamp.position.set(6.55, -1.15, -1.45);
+    crescentLamp.rotation.y = Math.PI * 0.72 + Math.PI / 6 + Math.PI * 1.5;
+
+    const lampBaseMat = new THREE.MeshStandardMaterial({ color: 0x161c26, metalness: 0.72, roughness: 0.3 });
+    const crescentBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.07, 28), lampBaseMat);
+    crescentBase.position.y = 0.035;
+    crescentLamp.add(crescentBase);
+
+    const arcPts = [];
+    for (let i = 0; i <= 36; i++) {
+      const t = i / 36;
+      const ang = -Math.PI * 0.52 + t * (Math.PI * 1.12);
+      arcPts.push(new THREE.Vector3(Math.cos(ang) * 0.85, 1.85 + Math.sin(ang) * 1.65, 0));
+    }
+    const arcCurve = new THREE.CatmullRomCurve3(arcPts);
+    const crescentFrame = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 44, 0.042, 10, false), lampBaseMat);
+    crescentLamp.add(crescentFrame);
+
+    const crescentGlowMat = new THREE.MeshBasicMaterial({ color: 0xffe6b8 });
+    const crescentGlow = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 44, 0.024, 8, false), crescentGlowMat);
+    crescentGlow.position.z = -0.028;
+    crescentLamp.add(crescentGlow);
+
+    const crescentLight = new THREE.PointLight(0xffd28e, 3.0, 9.0, 1.45);
+    crescentLight.position.set(-0.55, 2.55, -0.35);
+    crescentLamp.add(crescentLight);
+    movedInGroup.add(crescentLamp);
+
+    // 1b. Right-wall reflective geometric tapestry (3 layered patterns reacting to perimeter neon)
+    function createTapestryTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 768;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#090f18';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+      ctx.lineWidth = 2;
+      for (let x = 0; x < c.width; x += 8) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
+
+      // Pattern 1: Nested Diamonds (Top)
+      const dCx = c.width / 2, dCy = 165;
+      ctx.lineWidth = 5;
+      [112, 82, 52, 26].forEach((r, idx) => {
+        ctx.strokeStyle = idx % 2 === 0 ? '#e2f9f5' : '#7dd3fc';
+        ctx.beginPath();
+        ctx.moveTo(dCx, dCy - r);
+        ctx.lineTo(dCx + r, dCy);
+        ctx.lineTo(dCx, dCy + r);
+        ctx.lineTo(dCx - r, dCy);
+        ctx.closePath();
+        ctx.stroke();
+      });
+
+      // Pattern 2: Sacred Hexagonal Star (Center)
+      const hCx = c.width / 2, hCy = 384;
+      [118, 92, 60].forEach((r, idx) => {
+        ctx.strokeStyle = idx === 1 ? '#a7f3d0' : '#f1f5f9';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI / 3) * i - Math.PI / 2;
+          const px = hCx + Math.cos(ang) * r;
+          const py = hCy + Math.sin(ang) * r;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      });
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 3.5;
+      for (let i = 0; i < 6; i++) {
+        const ang = (Math.PI / 3) * i - Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(hCx, hCy);
+        ctx.lineTo(hCx + Math.cos(ang) * 118, hCy + Math.sin(ang) * 118);
+        ctx.stroke();
+      }
+
+      // Pattern 3: Reflective Chevron Waves (Bottom)
+      for (let row = 0; row < 5; row++) {
+        const baseY = 548 + row * 38;
+        ctx.strokeStyle = row % 2 === 0 ? '#e2f9f5' : '#6ee7b7';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        for (let x = 36; x <= c.width - 36; x += 44) {
+          const peak = ((x - 36) / 44) % 2 === 0 ? -18 : 18;
+          if (x === 36) ctx.moveTo(x, baseY + peak);
+          else ctx.lineTo(x, baseY + peak);
+        }
+        ctx.stroke();
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const tapestryGroup = new THREE.Group();
+    const tapestryTex = createTapestryTexture();
+    const tapestryMat = new THREE.MeshStandardMaterial({
+      map: tapestryTex,
+      metalness: 0.72,
+      roughness: 0.24,
+      emissive: new THREE.Color(NEON_CYAN),
+      emissiveMap: tapestryTex,
+      emissiveIntensity: 0.28
+    });
+    const tapestryMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.55, 3.65), tapestryMat);
+    tapestryGroup.add(tapestryMesh);
+
+    const rodMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.28 });
+    const topRod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.85, 12), rodMat);
+    topRod.rotation.z = Math.PI / 2;
+    topRod.position.set(0, 1.86, 0.02);
+    tapestryGroup.add(topRod);
+
+    tapestryGroup.position.set(7.32, 2.25, 2.15);
+    tapestryGroup.rotation.y = -Math.PI / 2;
+    movedInGroup.add(tapestryGroup);
+
+    // 2. Back-wall "WELCOME" neon sign (right side of window, slightly larger)
+    const welcomeCanvas = document.createElement('canvas');
+    welcomeCanvas.width = 1024;
+    welcomeCanvas.height = 256;
+    const wCtx = welcomeCanvas.getContext('2d');
+    wCtx.clearRect(0, 0, welcomeCanvas.width, welcomeCanvas.height);
+
+    wCtx.fillStyle = 'rgba(6, 12, 20, 0.55)';
+    wCtx.strokeStyle = 'rgba(0, 240, 255, 0.45)';
+    wCtx.lineWidth = 6;
+    wCtx.fillRect(28, 34, welcomeCanvas.width - 56, welcomeCanvas.height - 68);
+    wCtx.strokeRect(28, 34, welcomeCanvas.width - 56, welcomeCanvas.height - 68);
+
+    const wGrad = wCtx.createLinearGradient(80, 0, welcomeCanvas.width - 80, 0);
+    wGrad.addColorStop(0.0, '#00f0ff');
+    wGrad.addColorStop(0.5, '#34d399');
+    wGrad.addColorStop(1.0, '#1b8a5a');
+
+    wCtx.font = '700 132px "JetBrains Mono", monospace';
+    wCtx.textAlign = 'center';
+    wCtx.textBaseline = 'middle';
+    wCtx.shadowColor = '#00f0ff';
+    wCtx.shadowBlur = 32;
+    wCtx.fillStyle = wGrad;
+    wCtx.fillText('WELCOME', welcomeCanvas.width / 2, welcomeCanvas.height / 2 + 4);
+
+    wCtx.shadowBlur = 10;
+    wCtx.shadowColor = '#22c55e';
+    wCtx.strokeStyle = '#e0f2fe';
+    wCtx.lineWidth = 3;
+    wCtx.strokeText('WELCOME', welcomeCanvas.width / 2, welcomeCanvas.height / 2 + 4);
+
+    const welcomeTex = new THREE.CanvasTexture(welcomeCanvas);
+    welcomeTex.colorSpace = THREE.SRGBColorSpace;
+    const welcomeSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.25, 0.86),
+      new THREE.MeshBasicMaterial({ map: welcomeTex, transparent: true })
+    );
+    welcomeSign.position.set(4.55, 3.35, -2.28);
+    movedInGroup.add(welcomeSign);
+
+    const welcomeLight = new THREE.PointLight(NEON_CYAN, 2.2, 6.5, 1.5);
+    welcomeLight.position.set(4.55, 3.35, -1.65);
+    movedInGroup.add(welcomeLight);
+
+    // 3. Ceiling perimeter LED strip (cyan & forest green gamer glow + left-to-right trail)
+    const stripY = 5.45;
+    const stripThick = 0.075;
+
+    function createTrailStripTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 16;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, c.width, 0);
+      g.addColorStop(0.0, '#00f0ff');
+      g.addColorStop(0.28, '#1b8a5a');
+      g.addColorStop(0.45, '#072426');
+      g.addColorStop(0.62, '#00f0ff');
+      g.addColorStop(0.84, '#22c55e');
+      g.addColorStop(1.0, '#00f0ff');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, c.width, c.height);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const trailStripTex = createTrailStripTexture();
+    const trailStripMat = new THREE.MeshBasicMaterial({ map: trailStripTex });
+    const trailHaloMat = new THREE.MeshBasicMaterial({
+      map: trailStripTex,
+      transparent: true,
+      opacity: 0.34,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    const stripBack = new THREE.Mesh(new THREE.BoxGeometry(12.9, stripThick, stripThick), trailStripMat);
+    stripBack.position.set(0.85, stripY, -2.35);
+    const stripBackHalo = new THREE.Mesh(new THREE.BoxGeometry(12.9, stripThick * 3.1, stripThick * 3.1), trailHaloMat);
+    stripBackHalo.position.copy(stripBack.position);
+
+    const stripFront = new THREE.Mesh(new THREE.BoxGeometry(12.9, stripThick, stripThick), trailStripMat);
+    stripFront.position.set(0.85, stripY, 5.8);
+    const stripFrontHalo = new THREE.Mesh(new THREE.BoxGeometry(12.9, stripThick * 3.1, stripThick * 3.1), trailHaloMat);
+    stripFrontHalo.position.copy(stripFront.position);
+
+    const stripLeft = new THREE.Mesh(new THREE.BoxGeometry(stripThick, stripThick, 8.15), trailStripMat);
+    stripLeft.position.set(-5.6, stripY, 1.725);
+    const stripLeftHalo = new THREE.Mesh(new THREE.BoxGeometry(stripThick * 3.1, stripThick * 3.1, 8.15), trailHaloMat);
+    stripLeftHalo.position.copy(stripLeft.position);
+
+    const stripRight = new THREE.Mesh(new THREE.BoxGeometry(stripThick, stripThick, 8.15), trailStripMat);
+    stripRight.position.set(7.3, stripY, 1.725);
+    const stripRightHalo = new THREE.Mesh(new THREE.BoxGeometry(stripThick * 3.1, stripThick * 3.1, 8.15), trailHaloMat);
+    stripRightHalo.position.copy(stripRight.position);
+
+    movedInGroup.add(
+      stripBack, stripBackHalo,
+      stripFront, stripFrontHalo,
+      stripLeft, stripLeftHalo,
+      stripRight, stripRightHalo
+    );
+
+    const trailLight = new THREE.PointLight(NEON_CYAN, 2.2, 13, 1.45);
+    trailLight.position.set(-5.0, stripY - 0.55, 1.0);
+    movedInGroup.add(trailLight);
+
+    const perimeterCyanLight = new THREE.PointLight(NEON_CYAN, 1.55, 12, 1.5);
+    perimeterCyanLight.position.set(-4.6, stripY - 0.5, -1.2);
+    const perimeterGreenLight = new THREE.PointLight(NEON_FOREST, 1.7, 12, 1.5);
+    perimeterGreenLight.position.set(5.8, stripY - 0.5, 2.2);
+    movedInGroup.add(perimeterCyanLight, perimeterGreenLight);
+
+    scene.add(movedInGroup);
+
+    const movedInToggleBtn = document.getElementById('movedInToggleBtn');
+    const movedInLabel = document.getElementById('movedInLabel');
+    let movedInEnabled = true;
+    movedInToggleBtn.addEventListener('click', () => {
+      movedInEnabled = !movedInEnabled;
+      movedInGroup.visible = movedInEnabled;
+      movedInToggleBtn.classList.toggle('active', movedInEnabled);
+      movedInLabel.textContent = movedInEnabled ? 'ON' : 'OFF';
+    });
 
     // Live Animated Exterior Window Canvas
     const extCanvas = document.createElement('canvas');
@@ -1897,7 +2184,7 @@ CERTIFICATIONS (2024–2026)
 
     const screenMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(1.92, 1.32),
-      new THREE.MeshStandardMaterial({ color: 0x0a2524, emissive: 0x2dd4bf, emissiveIntensity: 0.78, roughness: 0.2 })
+      new THREE.MeshStandardMaterial({ color: 0x0a2524, emissive: 0x2dd4bf, emissiveIntensity: 0.95, roughness: 0.2 })
     );
     screenMesh.position.set(0, 1.56, 0.185);
     screenMesh.userData = { label: 'CRT Monitor — Click to open Portfolio', action: 'monitor' };
@@ -1916,182 +2203,171 @@ CERTIFICATIONS (2024–2026)
       new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0x78350f, emissiveIntensity: 0.4, metalness: 0.7, roughness: 0.3 })
     );
     fob.rotation.x = Math.PI / 2;
-    fob.position.set(-1.35, 0.85, 0.75);
-    fob.userData = { label: 'KeyChain Fob — Open Shamir Sandbox', action: 'keychain' };
+    fob.position.set(-1.55, 0.88, 0.72);
+    fob.userData = { label: 'KeyChain Fob — Open KeyChain.app', action: 'keychain' };
     scene.add(fob);
 
-    const note = new THREE.Mesh(
-      new THREE.BoxGeometry(0.45, 0.02, 0.45),
-      new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.85 })
+    const notebook = new THREE.Mesh(
+      new THREE.BoxGeometry(0.82, 0.07, 1.02),
+      new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.78 })
     );
-    note.position.set(1.38, 0.81, 0.72);
-    note.userData = { label: 'Sticky Note — Open Resume.txt', action: 'resume' };
-    scene.add(note);
+    notebook.position.set(1.9, 0.835, 0.65);
+    notebook.rotation.y = -0.22;
+    notebook.userData = { label: 'Spiral Notebook — Open Resume.txt', action: 'resume' };
+    scene.add(notebook);
+
+    const stickyNote = new THREE.Mesh(
+      new THREE.BoxGeometry(0.55, 0.02, 0.55),
+      new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0x713f12, emissiveIntensity: 0.2 })
+    );
+    stickyNote.position.set(1.15, 0.815, 0.92);
+    stickyNote.rotation.y = 0.15;
+    stickyNote.userData = { label: 'Sticky Note — Open SudokuAI', action: 'sudoku' };
+    scene.add(stickyNote);
 
     const mug = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.14, 0.13, 0.28, 16),
-      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 })
+      new THREE.CylinderGeometry(0.18, 0.16, 0.38, 18),
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35 })
     );
-    mug.position.set(2.05, 0.94, 0.35);
+    mug.position.set(2.45, 0.99, 0.25);
+    mug.userData = { label: 'Coffee Mug — Open GitHub_Repos', action: 'repos' };
     scene.add(mug);
 
-    const lampBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.28, 0.32, 0.08, 16),
-      new THREE.MeshStandardMaterial({ color: 0x1e2430, metalness: 0.6, roughness: 0.4 })
-    );
-    lampBase.position.set(-2.45, 0.84, 0.15);
-    const lampStem = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.04, 0.04, 1.35, 10),
-      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7, roughness: 0.35 })
-    );
-    lampStem.position.set(-2.45, 1.5, 0.15);
+    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.08, 16), legMat);
+    lampBase.position.set(-2.35, 0.84, 0.2);
+    const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 10), legMat);
+    lampStem.position.set(-2.35, 1.54, 0.2);
     const lampShade = new THREE.Mesh(
-      new THREE.ConeGeometry(0.32, 0.32, 16),
-      new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.65 })
+      new THREE.ConeGeometry(0.36, 0.34, 16),
+      new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.55 })
     );
-    lampShade.position.set(-2.3, 2.15, 0.2);
+    lampShade.position.set(-2.22, 2.25, 0.2);
     lampShade.rotation.z = -0.35;
     scene.add(lampBase, lampStem, lampShade);
 
-    // 3D Ergonomic Gaming Chair
-    const chairGroup = new THREE.Group();
-    const chairBlack = new THREE.MeshStandardMaterial({ color: 0x151922, roughness: 0.65, metalness: 0.15 });
-    const chairTrim = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x0f766e, emissiveIntensity: 0.25, roughness: 0.4 });
-    const chairMetal = new THREE.MeshStandardMaterial({ color: 0x333a48, roughness: 0.35, metalness: 0.78 });
+    // Interactive Gaming Chair (Click or Menu to Spin)
+    const chair = new THREE.Group();
+    const swivel = new THREE.Group();
+    const chairMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
+    const tealMat = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x0f766e, emissiveIntensity: 0.45 });
+
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.72, 12), legMat);
+    pole.position.y = -0.7;
+    chair.add(pole);
 
     for (let i = 0; i < 5; i++) {
       const ang = (i / 5) * Math.PI * 2;
-      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 0.78), chairMetal);
-      spoke.position.set(Math.sin(ang) * 0.36, -0.98, Math.cos(ang) * 0.36);
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.78), legMat);
+      spoke.position.set(Math.sin(ang) * 0.38, -1.04, Math.cos(ang) * 0.38);
       spoke.rotation.y = ang;
-      chairGroup.add(spoke);
-      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.07, 12), chairBlack);
+      chair.add(spoke);
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 12), legMat);
       wheel.rotation.z = Math.PI / 2;
-      wheel.position.set(Math.sin(ang) * 0.72, -1.07, Math.cos(ang) * 0.72);
-      chairGroup.add(wheel);
+      wheel.position.set(Math.sin(ang) * 0.74, -1.11, Math.cos(ang) * 0.74);
+      chair.add(wheel);
     }
 
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.095, 0.78, 16), chairMetal);
-    stem.position.set(0, -0.58, 0);
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.16, 1.05), chairBlack);
-    seat.position.set(0, -0.15, 0);
-    const bolsterL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 1.02), chairTrim);
-    bolsterL.position.set(-0.56, -0.11, 0);
-    const bolsterR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 1.02), chairTrim);
-    bolsterR.position.set(0.56, -0.11, 0);
-    const backrest = new THREE.Mesh(new THREE.BoxGeometry(1.06, 1.55, 0.18), chairBlack);
-    backrest.position.set(0, 0.68, 0.46);
-    backrest.rotation.x = 0.09;
-    backrest.userData = { label: 'Gaming Chair — Click to sit at Portfolio', action: 'monitor' };
-    const backBolsterL = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.48, 0.24), chairTrim);
-    backBolsterL.position.set(-0.54, 0.68, 0.41); backBolsterL.rotation.x = 0.09;
-    const backBolsterR = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.48, 0.24), chairTrim);
-    backBolsterR.position.set(0.54, 0.68, 0.41); backBolsterR.rotation.x = 0.09;
-    const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.28, 0.16), chairTrim);
-    headrest.position.set(0, 1.38, 0.39);
-    chairGroup.add(stem, seat, bolsterL, bolsterR, backrest, backBolsterL, backBolsterR, headrest);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.2, 1.12), chairMat);
+    seat.position.set(0, -0.32, 0);
+    const seatBolsterL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.26, 1.12), tealMat);
+    seatBolsterL.position.set(-0.56, -0.25, 0);
+    const seatBolsterR = seatBolsterL.clone(); seatBolsterR.position.x = 0.56;
 
-    [-0.68, 0.68].forEach((ax) => {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.48, 0.08), chairMetal);
-      post.position.set(ax, 0.08, 0.08);
-      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.56), chairBlack);
-      pad.position.set(ax, 0.32, 0.05);
-      chairGroup.add(post, pad);
+    const backrest = new THREE.Mesh(new THREE.BoxGeometry(1.06, 1.56, 0.18), chairMat);
+    backrest.position.set(0, 0.58, 0.46);
+    const backTrimL = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.48, 0.22), tealMat);
+    backTrimL.position.set(-0.51, 0.58, 0.44);
+    const backTrimR = backTrimL.clone(); backTrimR.position.x = 0.51;
+    const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.26, 0.18), tealMat);
+    headrest.position.set(0, 1.38, 0.44);
+
+    [-0.64, 0.64].forEach((ax) => {
+      const armPost = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.08), legMat);
+      armPost.position.set(ax, -0.05, 0.05);
+      const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.62), legMat);
+      armPad.position.set(ax, 0.18, -0.02);
+      swivel.add(armPost, armPad);
     });
 
-    chairGroup.position.set(0, 0, 2.35);
-    scene.add(chairGroup);
+    swivel.add(seat, seatBolsterL, seatBolsterR, backrest, backTrimL, backTrimR, headrest);
+    swivel.userData = { label: 'Gaming Chair — Click to spin', action: 'spin' };
+    chair.add(swivel);
+    chair.position.set(-0.3, 0.06, 2.95);
+    let targetChairYaw = -0.32;
+    swivel.rotation.y = targetChairYaw;
+    scene.add(chair);
 
-    let targetChairYaw = 0;
-    document.getElementById('chairLeftBtn').addEventListener('click', () => { targetChairYaw -= Math.PI / 4; });
-    document.getElementById('chairRightBtn').addEventListener('click', () => { targetChairYaw += Math.PI / 4; });
-
-    // Orbit & Raycasting
-    let draggingCam = false, dragMoved = false, lastX = 0, lastY = 0;
-    let orbitYaw = 0, orbitPitch = 0;
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2(-9, -9);
-    const pickables = [
-      screenMesh, keyboard, fob, note, backrest,
-      ...loungeGroup.children.filter((m) => m.userData?.action)
+    const interactiveObjects = [
+      screenMesh, keyboard, fob, notebook, stickyNote, mug,
+      beanbagBase, beanbagBack, paper1, paper2, tldrBanner,
+      seat, backrest, headrest
     ];
 
+    document.getElementById('chairLeftBtn').addEventListener('click', () => { targetChairYaw += Math.PI / 2; });
+    document.getElementById('chairRightBtn').addEventListener('click', () => { targetChairYaw -= Math.PI / 2; });
+
+    // Raycaster & Orbit Controls
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let isDragging = false, dragDist = 0, lastX = 0, lastY = 0;
+    let orbitYaw = 0, orbitPitch = 0;
+
+    function getHit(e) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactiveObjects, false);
+      return hits.length ? hits[0].object : null;
+    }
+
     canvas.addEventListener('pointerdown', (e) => {
-      if (osStage.classList.contains('active')) return;
-      draggingCam = true; dragMoved = false; lastX = e.clientX; lastY = e.clientY;
+      if (activePreset === 'monitor') return;
+      isDragging = true; dragDist = 0; lastX = e.clientX; lastY = e.clientY;
     });
-    window.addEventListener('pointerup', () => { draggingCam = false; });
 
-    canvas.addEventListener('pointermove', (e) => {
-      if (osStage.classList.contains('active')) { tooltip.style.opacity = '0'; return; }
-      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-
-      if (draggingCam) {
+    window.addEventListener('pointermove', (e) => {
+      if (activePreset === 'monitor') return;
+      if (isDragging) {
         const dx = e.clientX - lastX, dy = e.clientY - lastY;
-        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
-        orbitYaw = Math.max(-1.45, Math.min(1.45, orbitYaw - dx * 0.006));
-        orbitPitch = Math.max(-0.35, Math.min(0.65, orbitPitch + dy * 0.004));
+        dragDist += Math.hypot(dx, dy);
+        orbitYaw = THREE.MathUtils.clamp(orbitYaw - dx * 0.005, -0.58, 0.62);
+        orbitPitch = THREE.MathUtils.clamp(orbitPitch + dy * 0.004, -0.18, 0.35);
         lastX = e.clientX; lastY = e.clientY;
       }
-
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(pickables);
-      if (hits.length > 0 && !draggingCam) {
-        tooltip.textContent = hits[0].object.userData.label;
+      const hit = getHit(e);
+      if (hit && hit.userData?.label) {
+        tooltip.textContent = hit.userData.label;
         tooltip.style.left = `${e.clientX}px`;
         tooltip.style.top = `${e.clientY}px`;
         tooltip.style.opacity = '1';
         canvas.style.cursor = 'pointer';
       } else {
         tooltip.style.opacity = '0';
-        canvas.style.cursor = draggingCam ? 'grabbing' : 'grab';
+        canvas.style.cursor = isDragging ? 'grabbing' : 'grab';
       }
     });
 
-    canvas.addEventListener('click', () => {
-      if (osStage.classList.contains('active') || dragMoved) return;
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(pickables);
-      if (hits.length > 0) {
-        const { action, bookIndex } = hits[0].object.userData;
-        if (action === 'monitor') {
-          setCameraPreset('monitor');
-        } else {
-          openWindow(action);
-          if (action === 'bookshelf' && typeof bookIndex === 'number') {
-            highlightedBookIndex = bookIndex;
-            renderBooks();
-          }
-          setCameraPreset('monitor');
-        }
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (dragDist > 6 || activePreset === 'monitor') return;
+      const hit = getHit(e);
+      if (!hit || !hit.userData?.action) return;
+      const action = hit.userData.action;
+      if (action === 'spin') {
+        targetChairYaw += Math.PI / 2;
+      } else if (action === 'monitor') {
+        setCameraPreset('monitor');
+      } else if (action === 'bookshelf') {
+        setCameraPreset('monitor');
+        openApp('bookshelf');
+        highlightBookInCatalog(hit.userData.bookId);
+      } else {
+        setCameraPreset('monitor');
+        openApp(action);
       }
     });
-
-    document.querySelectorAll('[data-cam]').forEach((btn) => {
-      btn.addEventListener('click', () => { orbitYaw = 0; orbitPitch = 0; setCameraPreset(btn.dataset.cam); });
-    });
-
-    function animate(timeMs) {
-      requestAnimationFrame(animate);
-      drawWeather(timeMs);
-      chairGroup.rotation.y += (targetChairYaw - chairGroup.rotation.y) * 0.14;
-
-      const desiredPos = targetCamPos.clone();
-      if (activePreset !== 'monitor') {
-        const offset = desiredPos.clone().sub(targetLookAt);
-        offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), orbitYaw);
-        offset.y = Math.max(-0.5, offset.y + orbitPitch * 2.4);
-        desiredPos.copy(targetLookAt).add(offset);
-      }
-
-      camera.position.lerp(desiredPos, 0.08);
-      currentLookAt.lerp(targetLookAt, 0.08);
-      camera.lookAt(currentLookAt);
-      crtLight.intensity = 2.35 + Math.sin(timeMs * 0.004) * 0.25;
-      renderer.render(scene, camera);
-    }
-    requestAnimationFrame(animate);
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
@@ -2100,449 +2376,557 @@ CERTIFICATIONS (2024–2026)
       document.querySelectorAll('.os-window:not(.closed)').forEach(clampWindow);
     });
 
+    function animate(now) {
+      requestAnimationFrame(animate);
+      if (activePreset !== 'monitor') {
+        const desired = targetCamPos.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), orbitYaw);
+        desired.y += orbitPitch * 2.1;
+        camera.position.lerp(desired, 0.08);
+      } else {
+        orbitYaw = 0; orbitPitch = 0;
+        camera.position.lerp(targetCamPos, 0.1);
+      }
+      currentLookAt.lerp(targetLookAt, 0.09);
+      camera.lookAt(currentLookAt);
+      swivel.rotation.y += (targetChairYaw - swivel.rotation.y) * 0.12;
+      if (movedInEnabled) {
+        const t = now * 0.001;
+        // Animate neon trail left-to-right across perimeter strips
+        trailStripTex.offset.x = -(t * 0.22) % 1;
+        const sweep = (t * 0.22) % 1;
+        trailLight.position.x = -5.4 + sweep * 12.6;
+        trailLight.position.z = -1.8 + Math.sin(sweep * Math.PI * 2) * 2.4;
+        trailLight.color.setHex(NEON_CYAN).lerp(new THREE.Color(NEON_FOREST), 0.5 + 0.5 * Math.sin(t * 1.4));
+
+        // Reactive metallic geometric tapestry responds to sweeping neon lights
+        const distToTapestry = Math.abs(trailLight.position.x - 7.3);
+        const neonBounce = THREE.MathUtils.clamp(1.0 - distToTapestry / 10.5, 0.18, 1.0);
+        tapestryMat.emissive.setHex(NEON_CYAN).lerp(new THREE.Color(NEON_FOREST), 0.5 + 0.5 * Math.sin(t * 1.15));
+        tapestryMat.emissiveIntensity = 0.22 + neonBounce * 0.55;
+      }
+      drawWeather(now);
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
     // =====================================================================
-    // PORTFOLIO OS WINDOW MANAGER
+    // PORTFOLIO OS WINDOW MANAGER (Smooth Drag & Viewport Clamping)
     // =====================================================================
     const osDesktop = document.getElementById('osDesktop');
     const taskbarPills = document.getElementById('taskbarPills');
-    let zTop = 15, cascadeIdx = 0;
+    let zCounter = 20;
+    const openApps = new Map();
 
-    function clampWindow(win) {
-      const w = osDesktop.clientWidth, h = osDesktop.clientHeight;
-      const maxL = Math.max(8, w - win.offsetWidth - 8);
-      const maxT = Math.max(8, h - win.offsetHeight - 8);
-      const curL = Number.parseFloat(win.style.left);
-      const curT = Number.parseFloat(win.style.top);
-      win.style.left = `${Math.min(maxL, Math.max(8, Number.isFinite(curL) ? curL : 8))}px`;
-      win.style.top = `${Math.min(maxT, Math.max(8, Number.isFinite(curT) ? curT : 8))}px`;
+    function clampWindow(winEl) {
+      const deskRect = osDesktop.getBoundingClientRect();
+      if (deskRect.width < 120 || deskRect.height < 120) return;
+      const w = Math.min(winEl.offsetWidth || 680, deskRect.width - 16);
+      const h = Math.min(winEl.offsetHeight || 420, deskRect.height - 16);
+      const left = THREE.MathUtils.clamp(parseFloat(winEl.style.left) || 24, 8, Math.max(8, deskRect.width - w - 8));
+      const top = THREE.MathUtils.clamp(parseFloat(winEl.style.top) || 20, 8, Math.max(8, deskRect.height - h - 8));
+      winEl.style.left = `${left}px`;
+      winEl.style.top = `${top}px`;
     }
 
-    function placeWindow(win) {
-      if (window.innerWidth <= 768) {
-        win.style.left = '8px'; win.style.top = '8px';
-      } else {
-        const preferredLeft = Math.min(410, osDesktop.clientWidth - win.offsetWidth - 16);
-        const offset = (cascadeIdx % 4) * 14;
-        cascadeIdx += 1;
-        win.style.left = `${Math.max(8, preferredLeft + offset)}px`;
-        win.style.top = `${16 + offset}px`;
-      }
-      clampWindow(win);
-    }
-
-    function syncTaskbar() {
+    function renderTaskbar() {
       taskbarPills.innerHTML = '';
-      document.querySelectorAll('.os-window:not(.closed)').forEach((win) => {
+      openApps.forEach((winEl, id) => {
         const pill = document.createElement('button');
         pill.type = 'button';
-        pill.className = `task-pill ${win.classList.contains('focused') ? 'active' : ''}`;
-        pill.textContent = win.dataset.app;
-        pill.addEventListener('click', () => openWindow(win.dataset.app));
+        pill.className = 'task-pill' + (winEl.classList.contains('focused') ? ' active' : '');
+        pill.textContent = id;
+        pill.addEventListener('click', () => focusApp(id));
         taskbarPills.appendChild(pill);
       });
     }
 
-    function openWindow(app) {
-      const win = document.getElementById(`win-${app}`);
-      if (!win) return;
-      const wasClosed = win.classList.contains('closed');
-      win.classList.remove('closed');
+    function focusApp(id) {
+      const winEl = document.getElementById(`win-${id}`);
+      if (!winEl) return;
       document.querySelectorAll('.os-window').forEach((w) => w.classList.remove('focused'));
-      win.classList.add('focused');
-      win.style.zIndex = String(++zTop);
-      if (wasClosed) placeWindow(win);
-      else clampWindow(win);
-      syncTaskbar();
+      winEl.classList.add('focused');
+      winEl.style.zIndex = String(++zCounter);
+      renderTaskbar();
     }
 
-    document.querySelectorAll('[data-open]').forEach((el) => {
-      el.addEventListener('click', () => openWindow(el.dataset.open));
-    });
-    document.querySelectorAll('[data-close]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const win = document.getElementById(`win-${el.dataset.close}`);
-        if (win) win.classList.add('closed');
-        syncTaskbar();
-      });
-    });
+    function openApp(id) {
+      const winEl = document.getElementById(`win-${id}`);
+      if (!winEl) return;
+      const wasClosed = winEl.classList.contains('closed');
+      winEl.classList.remove('closed');
+      if (wasClosed) {
+        const offset = (openApps.size % 6) * 26;
+        winEl.style.left = `${148 + offset}px`;
+        winEl.style.top = `${20 + offset}px`;
+      }
+      openApps.set(id, winEl);
+      clampWindow(winEl);
+      focusApp(id);
+    }
 
-    document.querySelectorAll('.win-titlebar').forEach((bar) => {
-      const win = bar.closest('.os-window');
+    function closeApp(id) {
+      const winEl = document.getElementById(`win-${id}`);
+      if (!winEl) return;
+      winEl.classList.add('closed');
+      winEl.classList.remove('focused');
+      openApps.delete(id);
+      renderTaskbar();
+    }
+
+    document.querySelectorAll('.os-window').forEach((winEl) => {
+      const appId = winEl.dataset.app;
+      const bar = winEl.querySelector('.win-titlebar');
+      winEl.addEventListener('pointerdown', () => focusApp(appId));
+
       let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
       bar.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button')) return;
-        dragging = true; openWindow(win.dataset.app);
-        startX = e.clientX; startY = e.clientY; origL = win.offsetLeft; origT = win.offsetTop;
+        dragging = true; startX = e.clientX; startY = e.clientY;
+        origL = parseFloat(winEl.style.left) || 0;
+        origT = parseFloat(winEl.style.top) || 0;
         bar.setPointerCapture(e.pointerId);
       });
       bar.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        win.style.left = `${origL + (e.clientX - startX)}px`;
-        win.style.top = `${origT + (e.clientY - startY)}px`;
-        clampWindow(win);
+        winEl.style.left = `${origL + (e.clientX - startX)}px`;
+        winEl.style.top = `${origT + (e.clientY - startY)}px`;
+        clampWindow(winEl);
       });
       bar.addEventListener('pointerup', () => { dragging = false; });
     });
 
+    document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openApp(b.dataset.open)));
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeApp(b.dataset.close)));
+    document.querySelectorAll('[data-cam]').forEach((b) => b.addEventListener('click', () => setCameraPreset(b.dataset.cam)));
     document.getElementById('stepBackFromOsBtn').addEventListener('click', () => setCameraPreset('stepback'));
-    document.getElementById('startMenuBtn').addEventListener('click', () => openWindow('resume'));
-    syncTaskbar();
+    document.getElementById('startMenuBtn').addEventListener('click', () => openApp('keychain'));
 
-    // Live Taskbar Clock
-    const clockEl = document.getElementById('osClock');
+    // =====================================================================
+    // CLOCK (12-hour AM/PM Default + Click-to-Toggle 24-hour)
+    // =====================================================================
+    const osClock = document.getElementById('osClock');
     const menuClockToggleBtn = document.getElementById('menuClockToggleBtn');
     const menuClockLabel = document.getElementById('menuClockLabel');
-    let use24HourClock = false;
+    let use24Hour = false;
 
-    function formatClockTime(date) {
-      if (use24HourClock) return date.toTimeString().slice(0, 8);
-      return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+    function updateClock() {
+      const now = new Date();
+      osClock.textContent = now.toLocaleTimeString('en-US', {
+        hour12: !use24Hour, hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      menuClockLabel.textContent = use24Hour ? '24h (Military)' : '12h (AM/PM)';
     }
-    function tickClock() {
-      clockEl.textContent = formatClockTime(new Date());
-      menuClockLabel.textContent = use24HourClock ? '24h' : '12h (AM/PM)';
-    }
-    function toggleClockFormat() { use24HourClock = !use24HourClock; tickClock(); }
-    clockEl.addEventListener('click', toggleClockFormat);
+    function toggleClockFormat() { use24Hour = !use24Hour; updateClock(); }
+    osClock.addEventListener('click', toggleClockFormat);
     menuClockToggleBtn.addEventListener('click', toggleClockFormat);
-    tickClock();
-    setInterval(tickClock, 1000);
-
-    // Boot Sequence
-    const bootOverlay = document.getElementById('bootOverlay');
-    const bootLog = document.getElementById('bootLog');
-    const bootLines = [
-      'BIOS POST OK — saimaster47 // portfolio',
-      'Loading 3D night-audit desk, bookshelf & TLDR beanbag lounge...',
-      'Mounting KeyChain GF(257), Aegis, Parser, SudokuAI, FileMgr, PPOP sandboxes...',
-      'Syncing ./books.json spines, ./tldr.json digest & ./repos.json...',
-      'Portfolio ready.'
-    ];
-    function runBoot() {
-      setMenuOpen(false);
-      bootOverlay.classList.remove('hidden');
-      bootLog.textContent = '';
-      let i = 0;
-      const timer = setInterval(() => {
-        if (i < bootLines.length) bootLog.textContent += `${bootLines[i++]}\n`;
-        else clearInterval(timer);
-      }, 210);
-    }
-    document.getElementById('enterDeskBtn').addEventListener('click', () => bootOverlay.classList.add('hidden'));
-    document.getElementById('replayBootBtn').addEventListener('click', runBoot);
-    runBoot();
+    updateClock();
+    setInterval(updateClock, 1000);
 
     // =====================================================================
-    // SANDBOX 1–6 (KeyChain, Aegis, Parser, SudokuAI, FileMgr, PPOP)
+    // 1. KEYCHAIN — SHAMIR SECRET SHARING OVER GF(257)
     // =====================================================================
-    const PRIME = 257;
-    const modP = (n) => ((n % PRIME) + PRIME) % PRIME;
+    const P = 257;
+    const mod = (n) => ((n % P) + P) % P;
     function modInv(a) {
-      let t = 0, newT = 1, r = PRIME, newR = modP(a);
-      while (newR !== 0) { const q = Math.floor(r / newR); [t, newT] = [newT, t - q * newT]; [r, newR] = [newR, r - q * newR]; }
-      return modP(t);
+      let t = 0, nt = 1, r = P, nr = mod(a);
+      while (nr !== 0) {
+        const q = Math.floor(r / nr);
+        [t, nt] = [nt, t - q * nt];
+        [r, nr] = [nr, r - q * nr];
+      }
+      return mod(t);
     }
-    let shares = [], selectedShares = new Set([0, 1, 2]);
-    function splitSecret(text, n = 5, k = 3) {
-      const bytes = Array.from(new TextEncoder().encode(text));
-      const out = Array.from({ length: n }, (_, i) => ({ x: i + 1, ys: [] }));
-      for (const b of bytes) {
-        const coeffs = [b];
-        for (let d = 1; d < k; d++) coeffs.push(Math.floor(Math.random() * PRIME));
-        for (let i = 0; i < n; i++) {
-          const x = i + 1; let y = 0;
-          for (let d = 0; d < k; d++) y = modP(y + coeffs[d] * (x ** d));
-          out[i].ys.push(y);
+    let currentShares = [];
+    const shareGrid = document.getElementById('shareGrid');
+    const shamirOut = document.getElementById('shamirOut');
+
+    function renderShareChips() {
+      shareGrid.innerHTML = '';
+      currentShares.forEach((s, idx) => {
+        const label = document.createElement('label');
+        label.className = 'share-chip' + (idx < 3 ? ' selected' : '');
+        const preview = s.ys.slice(0, 3).map((v) => v.toString(16).padStart(2, '0')).join('');
+        label.innerHTML = `<input type="checkbox" value="${s.x}" ${idx < 3 ? 'checked' : ''}/><span>Share #${s.x} (${preview}…)</span>`;
+        label.querySelector('input').addEventListener('change', (e) => {
+          label.classList.toggle('selected', e.target.checked);
+        });
+        shareGrid.appendChild(label);
+      });
+    }
+
+    document.getElementById('shamirSplitBtn').addEventListener('click', () => {
+      const bytes = new TextEncoder().encode(document.getElementById('shamirSecret').value || 'KeyChain');
+      currentShares = [1, 2, 3, 4, 5].map((x) => ({ x, ys: [] }));
+      for (const byte of bytes) {
+        const coeffs = [byte, Math.floor(Math.random() * 256) + 1, Math.floor(Math.random() * 256) + 1];
+        for (const share of currentShares) {
+          let y = 0, xp = 1;
+          for (const c of coeffs) { y = mod(y + c * xp); xp = mod(xp * share.x); }
+          share.ys.push(y);
         }
       }
-      return out;
-    }
-    function recoverSecret(chosen) {
-      if (!chosen.length) return '';
-      const bytes = [];
-      for (let pos = 0; pos < chosen[0].ys.length; pos++) {
-        let sum = 0;
+      renderShareChips();
+      shamirOut.textContent = `Split ${bytes.length}-byte secret into 5 shares over GF(257). Select any 3+ shares and click "Reconstruct".`;
+    });
+
+    document.getElementById('shamirRecoverBtn').addEventListener('click', () => {
+      const picked = [...shareGrid.querySelectorAll('input:checked')].map((i) => Number(i.value));
+      if (picked.length < 3) {
+        shamirOut.textContent = 'Need at least 3 shares to reconstruct the degree-2 polynomial.';
+        return;
+      }
+      const chosen = currentShares.filter((s) => picked.includes(s.x));
+      const outBytes = new Uint8Array(chosen[0].ys.length);
+      for (let b = 0; b < outBytes.length; b++) {
+        let secret = 0;
         for (let i = 0; i < chosen.length; i++) {
           let num = 1, den = 1;
           for (let j = 0; j < chosen.length; j++) {
             if (i === j) continue;
-            num = modP(num * -chosen[j].x); den = modP(den * (chosen[i].x - chosen[j].x));
+            num = mod(num * (0 - chosen[j].x));
+            den = mod(den * (chosen[i].x - chosen[j].x));
           }
-          sum = modP(sum + chosen[i].ys[pos] * modP(num * modInv(den)));
+          secret = mod(secret + chosen[i].ys[b] * mod(num * modInv(den)));
         }
-        bytes.push(sum & 0xff);
+        outBytes[b] = secret;
       }
-      return new TextDecoder().decode(new Uint8Array(bytes));
-    }
-    function renderShares() {
-      const grid = document.getElementById('shareGrid');
-      grid.innerHTML = shares.map((s, idx) => `
-        <label class="share-chip ${selectedShares.has(idx) ? 'selected' : ''}">
-          <input type="checkbox" data-sidx="${idx}" ${selectedShares.has(idx) ? 'checked' : ''} />
-          <span>Share #${s.x} [${s.ys.slice(0, 2).join(',')}…]</span>
-        </label>
-      `).join('');
-      grid.querySelectorAll('input').forEach((cb) => {
-        cb.addEventListener('change', () => {
-          const idx = Number(cb.dataset.sidx);
-          if (cb.checked) selectedShares.add(idx); else selectedShares.delete(idx);
-          renderShares();
-        });
-      });
-    }
-    document.getElementById('shamirSplitBtn').addEventListener('click', () => {
-      const secret = document.getElementById('shamirSecret').value.trim();
-      if (!secret) return;
-      shares = splitSecret(secret, 5, 3); selectedShares = new Set([0, 1, 2]); renderShares();
-      document.getElementById('shamirOut').textContent = 'Split into 5 shares over GF(257) with threshold k=3.\nSelect any 3+ shares and click "Reconstruct".';
-    });
-    document.getElementById('shamirRecoverBtn').addEventListener('click', () => {
-      if (!shares.length) return;
-      const chosen = Array.from(selectedShares).map((i) => shares[i]);
-      const text = recoverSecret(chosen);
-      document.getElementById('shamirOut').textContent = chosen.length >= 3
-        ? `Lagrange reconstruction (${chosen.length}/5 shares) => "${text}" ✓`
-        : `Insufficient shares (${chosen.length}/3) => "${text}" (corrupted noise)`;
+      shamirOut.textContent = `Reconstructed with shares [${picked.join(', ')}]:\n"${new TextDecoder().decode(outBytes)}"`;
     });
 
+    // =====================================================================
+    // 2. PROJECT AEGIS — SIMULATED AF_PACKET MONITOR
+    // =====================================================================
     let aegisTimer = null, pktCount = 0, alertCount = 0;
     const aegisLog = document.getElementById('aegisLog');
-    const aegisPktCount = document.getElementById('aegisPktCount');
-    const aegisAlertCount = document.getElementById('aegisAlertCount');
-    const logAegis = (msg) => { aegisLog.textContent += `\n${msg}`; aegisLog.scrollTop = aegisLog.scrollHeight; };
+    const aegisPktEl = document.getElementById('aegisPktCount');
+    const aegisAlertEl = document.getElementById('aegisAlertCount');
+
+    function pushAegisLine(line, isAlert = false) {
+      pktCount++; if (isAlert) alertCount++;
+      aegisPktEl.textContent = String(pktCount);
+      aegisAlertEl.textContent = String(alertCount);
+      aegisLog.textContent = `${line}\n` + aegisLog.textContent.split('\n').slice(0, 14).join('\n');
+    }
+
     document.getElementById('aegisToggleBtn').addEventListener('click', (e) => {
-      if (aegisTimer) { clearInterval(aegisTimer); aegisTimer = null; e.target.textContent = 'Start Capture'; }
-      else {
+      if (aegisTimer) {
+        clearInterval(aegisTimer); aegisTimer = null; e.target.textContent = 'Start Capture';
+      } else {
         e.target.textContent = 'Stop Capture';
         aegisTimer = setInterval(() => {
-          pktCount += 1; aegisPktCount.textContent = String(pktCount);
-          const ts = new Date().toISOString().slice(11, 19);
-          const proto = ['TCP', 'UDP', 'TLSv1.3', 'DNS'][Math.floor(Math.random() * 4)];
+          const proto = ['TCP', 'UDP', 'TLS', 'DNS'][Math.floor(Math.random() * 4)];
           const port = [443, 53, 22, 8080, 5432][Math.floor(Math.random() * 5)];
-          logAegis(`[${ts}] AF_PACKET ${proto} 192.168.1.${10 + Math.floor(Math.random() * 40)} -> 10.0.0.1:${port} | SQLITE_LOG=OK`);
-        }, 700);
+          pushAegisLine(`[${new Date().toLocaleTimeString()}] ${proto} 10.0.4.${20 + (pktCount % 60)} -> 192.168.1.12:${port} OK`);
+        }, 650);
       }
     });
+
     document.getElementById('aegisScanBtn').addEventListener('click', () => {
-      alertCount += 1; aegisAlertCount.textContent = String(alertCount);
-      logAegis(`[ALERT] SYN scan burst from 185.220.101.${Math.floor(Math.random() * 200)} (ports 22,80,443,3306) -> flagged in sqlite::events`);
-    });
-    document.getElementById('aegisClearBtn').addEventListener('click', () => {
-      pktCount = 0; alertCount = 0; aegisPktCount.textContent = '0'; aegisAlertCount.textContent = '0';
-      aegisLog.textContent = '[AEGIS] Buffer cleared.';
+      pushAegisLine(`[ALERT] SYN port-scan burst detected from 185.220.101.${Math.floor(Math.random() * 200)} -> SQLite event logged.`, true);
     });
 
-    function parseExpr(src) {
-      const tokens = []; let i = 0;
+    document.getElementById('aegisClearBtn').addEventListener('click', () => {
+      pktCount = 0; alertCount = 0; aegisPktEl.textContent = '0'; aegisAlertEl.textContent = '0';
+      aegisLog.textContent = '[AEGIS] Log cleared.';
+    });
+
+    // =====================================================================
+    // 3. PARSER.C — TOKENIZER + RECURSIVE DESCENT AST
+    // =====================================================================
+    function tokenizeExpr(src) {
+      const tokens = [];
+      let i = 0;
       while (i < src.length) {
         if (/\s/.test(src[i])) { i++; continue; }
-        if (/\d/.test(src[i])) {
-          let num = ''; while (i < src.length && /[\d.]/.test(src[i])) num += src[i++];
+        if (/[0-9]/.test(src[i])) {
+          let num = '';
+          while (i < src.length && /[0-9]/.test(src[i])) num += src[i++];
           tokens.push({ type: 'NUM', value: Number(num) });
-        } else if ('+-*/()'.includes(src[i])) { tokens.push({ type: src[i], value: src[i] }); i++; }
-        else throw new Error(`Unexpected character '${src[i]}'`);
+        } else if ('+-*/()'.includes(src[i])) {
+          tokens.push({ type: src[i], value: src[i] }); i++;
+        } else {
+          throw new Error(`Unexpected char '${src[i]}' at pos ${i}`);
+        }
       }
-      let pos = 0;
-      const peek = () => tokens[pos], consume = () => tokens[pos++];
-      function expr() { let node = term(); while (peek() && (peek().type === '+' || peek().type === '-')) node = { type: 'BinaryExpr', op: consume().type, left: node, right: term() }; return node; }
-      function term() { let node = factor(); while (peek() && (peek().type === '*' || peek().type === '/')) node = { type: 'BinaryExpr', op: consume().type, left: node, right: factor() }; return node; }
-      function factor() {
-        const tok = peek(); if (!tok) throw new Error('Unexpected end of input');
-        if (tok.type === 'NUM') { consume(); return { type: 'Literal', value: tok.value }; }
-        if (tok.type === '(') { consume(); const node = expr(); if (!peek() || peek().type !== ')') throw new Error("Expected closing ')'"); consume(); return node; }
-        throw new Error(`Unexpected token '${tok.value}'`);
-      }
-      const ast = expr();
-      if (pos < tokens.length) throw new Error(`Trailing token '${tokens[pos].value}'`);
-      return { tokens, ast };
+      tokens.push({ type: 'EOF', value: '' });
+      return tokens;
     }
+
     function runParser() {
-      const strip = document.getElementById('tokenStrip'), out = document.getElementById('parserOut');
+      const tokenStrip = document.getElementById('tokenStrip');
+      const parserOut = document.getElementById('parserOut');
       try {
-        const res = parseExpr(document.getElementById('parserInput').value);
-        strip.innerHTML = res.tokens.map((t) => `<span class="tok-pill">${escapeHtml(t.type)}:${escapeHtml(t.value)}</span>`).join('');
-        out.textContent = JSON.stringify(res.ast, null, 2);
-      } catch (err) { strip.innerHTML = ''; out.textContent = `SyntaxError: ${err.message}`; }
+        const tokens = tokenizeExpr(document.getElementById('parserInput').value);
+        tokenStrip.innerHTML = tokens
+          .filter((t) => t.type !== 'EOF')
+          .map((t) => `<span class="tok-pill">${escapeHtml(t.type)}:${escapeHtml(t.value)}</span>`)
+          .join('');
+        let pos = 0;
+        const peek = () => tokens[pos];
+        const eat = (t) => {
+          if (peek().type !== t) throw new Error(`Expected '${t}', got '${peek().type}'`);
+          return tokens[pos++];
+        };
+        function parseExpr() {
+          let node = parseTerm();
+          while (peek().type === '+' || peek().type === '-') {
+            const op = eat(peek().type).type;
+            node = { op, left: node, right: parseTerm() };
+          }
+          return node;
+        }
+        function parseTerm() {
+          let node = parseFactor();
+          while (peek().type === '*' || peek().type === '/') {
+            const op = eat(peek().type).type;
+            node = { op, left: node, right: parseFactor() };
+          }
+          return node;
+        }
+        function parseFactor() {
+          if (peek().type === 'NUM') return { num: eat('NUM').value };
+          if (peek().type === '(') { eat('('); const n = parseExpr(); eat(')'); return n; }
+          throw new Error(`Unexpected token '${peek().type}'`);
+        }
+        const ast = parseExpr();
+        if (peek().type !== 'EOF') throw new Error(`Trailing token '${peek().type}'`);
+        parserOut.textContent = JSON.stringify(ast, null, 2);
+      } catch (err) {
+        parserOut.textContent = `SYNTAX ERROR: ${err.message}`;
+      }
     }
     document.getElementById('parserRunBtn').addEventListener('click', runParser);
-    document.querySelectorAll('[data-expr]').forEach((b) => b.addEventListener('click', () => { document.getElementById('parserInput').value = b.dataset.expr; runParser(); }));
+    document.querySelectorAll('[data-expr]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('parserInput').value = btn.dataset.expr;
+        runParser();
+      });
+    });
     runParser();
 
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
-      return copy;
+    // =====================================================================
+    // 4. SUDOKU AI — RANDOMIZED GENERATOR + MRV SOLVER
+    // =====================================================================
+    const BASE_GRID = [
+      [5,3,4,6,7,8,9,1,2],[6,7,2,1,9,5,3,4,8],[1,9,8,3,4,2,5,6,7],
+      [8,5,9,7,6,1,4,2,3],[4,2,6,8,5,3,7,9,1],[7,1,3,9,2,4,8,5,6],
+      [9,6,1,5,3,7,2,8,4],[2,8,7,4,1,9,6,3,5],[3,4,5,2,8,6,1,7,9]
+    ];
+    let sudokuPuzzle = [], sudokuBoard = [];
+
+    function makeRandomSudoku() {
+      const digits = [1,2,3,4,5,6,7,8,9].sort(() => Math.random() - 0.5);
+      const mapped = BASE_GRID.map((r) => r.map((v) => digits[v - 1]));
+      sudokuPuzzle = mapped.map((r) => r.map((v) => (Math.random() < 0.54 ? 0 : v)));
+      sudokuBoard = sudokuPuzzle.map((r) => [...r]);
+      document.getElementById('sudokuTime').textContent = '—';
+      document.getElementById('sudokuBacktracks').textContent = '—';
+      renderSudoku();
     }
-    function generateSudokuPuzzle(blanks = 48) {
-      const b = Array.from({ length: 9 }, () => Array(9).fill(0));
-      function isSafe(r, c, val) {
-        for (let i = 0; i < 9; i++) if (b[r][i] === val || b[i][c] === val) return false;
-        const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
-        for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) if (b[br + dr][bc + dc] === val) return false;
-        return true;
-      }
-      function fill(idx = 0) {
-        if (idx === 81) return true;
-        const r = Math.floor(idx / 9), c = idx % 9;
-        for (const v of shuffleArray([1,2,3,4,5,6,7,8,9])) {
-          if (isSafe(r, c, v)) { b[r][c] = v; if (fill(idx + 1)) return true; b[r][c] = 0; }
-        }
-        return false;
-      }
-      fill(0);
-      const cells = shuffleArray(Array.from({ length: 81 }, (_, i) => i));
-      for (let i = 0; i < blanks; i++) { const idx = cells[i]; b[Math.floor(idx / 9)][idx % 9] = 0; }
-      return b;
-    }
-    let currentPuzzle = generateSudokuPuzzle(48), board = currentPuzzle.map((r) => [...r]);
+
     function renderSudoku() {
-      const grid = document.getElementById('sudokuGrid'); grid.innerHTML = '';
-      for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
-        const cell = document.createElement('div');
-        cell.className = `sudoku-cell ${currentPuzzle[r][c] ? 'given' : ''} ${c === 2 || c === 5 ? 'b-right' : ''} ${r === 2 || r === 5 ? 'b-bottom' : ''}`;
-        cell.textContent = board[r][c] || ''; grid.appendChild(cell);
+      const el = document.getElementById('sudokuGrid');
+      el.innerHTML = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'sudoku-cell' +
+            (sudokuPuzzle[r][c] ? ' given' : '') +
+            (c === 2 || c === 5 ? ' b-right' : '') +
+            (r === 2 || r === 5 ? ' b-bottom' : '');
+          cell.textContent = sudokuBoard[r][c] || '';
+          el.appendChild(cell);
+        }
       }
     }
-    renderSudoku();
-    document.getElementById('sudokuNewBtn').addEventListener('click', () => { currentPuzzle = generateSudokuPuzzle(48); board = currentPuzzle.map((r) => [...r]); renderSudoku(); document.getElementById('sudokuTime').textContent = '—'; document.getElementById('sudokuBacktracks').textContent = '—'; });
-    document.getElementById('sudokuResetBtn').addEventListener('click', () => { board = currentPuzzle.map((r) => [...r]); renderSudoku(); document.getElementById('sudokuTime').textContent = '—'; document.getElementById('sudokuBacktracks').textContent = '—'; });
-    document.getElementById('sudokuSolveBtn').addEventListener('click', () => {
-      const b = currentPuzzle.map((r) => [...r]); let backtracks = 0; const t0 = performance.now();
-      function candidates(r, c) {
-        const used = new Set();
-        for (let i = 0; i < 9; i++) { used.add(b[r][i]); used.add(b[i][c]); }
-        const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
-        for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) used.add(b[br + dr][bc + dc]);
-        return [1,2,3,4,5,6,7,8,9].filter((v) => !used.has(v));
-      }
-      function solve() {
-        let best = null;
-        for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) if (!b[r][c]) {
-          const cands = candidates(r, c); if (!cands.length) return false;
-          if (!best || cands.length < best.cands.length) best = { r, c, cands };
+
+    function getCandidates(grid, r, c) {
+      const used = new Set();
+      for (let i = 0; i < 9; i++) { used.add(grid[r][i]); used.add(grid[i][c]); }
+      const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+      for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) used.add(grid[br + dr][bc + dc]);
+      const out = [];
+      for (let v = 1; v <= 9; v++) if (!used.has(v)) out.push(v);
+      return out;
+    }
+
+    function solveMRV(grid, stats) {
+      let best = null;
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (grid[r][c] !== 0) continue;
+          const cand = getCandidates(grid, r, c);
+          if (cand.length === 0) return false;
+          if (!best || cand.length < best.cand.length) best = { r, c, cand };
         }
-        if (!best) return true;
-        for (const v of best.cands) { b[best.r][best.c] = v; if (solve()) return true; b[best.r][best.c] = 0; backtracks++; }
-        return false;
       }
-      solve(); board = b; renderSudoku();
-      document.getElementById('sudokuTime').textContent = `${(performance.now() - t0).toFixed(2)} ms`;
-      document.getElementById('sudokuBacktracks').textContent = String(backtracks);
+      if (!best) return true;
+      for (const v of best.cand) {
+        grid[best.r][best.c] = v;
+        if (solveMRV(grid, stats)) return true;
+        grid[best.r][best.c] = 0;
+        stats.backtracks++;
+      }
+      return false;
+    }
+
+    document.getElementById('sudokuNewBtn').addEventListener('click', makeRandomSudoku);
+    document.getElementById('sudokuResetBtn').addEventListener('click', () => {
+      sudokuBoard = sudokuPuzzle.map((r) => [...r]); renderSudoku();
+    });
+    document.getElementById('sudokuSolveBtn').addEventListener('click', () => {
+      const t0 = performance.now();
+      const stats = { backtracks: 0 };
+      const ok = solveMRV(sudokuBoard, stats);
+      renderSudoku();
+      document.getElementById('sudokuTime').textContent = ok ? `${(performance.now() - t0).toFixed(2)} ms` : 'Unsolvable';
+      document.getElementById('sudokuBacktracks').textContent = String(stats.backtracks);
+    });
+    makeRandomSudoku();
+
+    // =====================================================================
+    // 5. FILEMGR.RS — SIMULATED TREE EXPLORER
+    // =====================================================================
+    const FILE_NODES = [
+      { path: 'src/main.rs', size: '4.2 KB', threads: 'rayon-pool-8', note: 'Entry point & parallel directory walker' },
+      { path: 'src/indexer/walker.rs', size: '9.8 KB', threads: 'async-tokio', note: 'Zero-copy inode traversal & metadata cache' },
+      { path: 'ui/src/TreePane.ts', size: '6.1 KB', threads: 'main-ui', note: 'Virtualized keyboard-navigable tree component' },
+      { path: 'ui/styles/phosphor.css', size: '2.9 KB', threads: 'css-engine', note: 'High-contrast retro terminal theme tokens' }
+    ];
+    const fileTreeList = document.getElementById('fileTreeList');
+    const fileTreeMeta = document.getElementById('fileTreeMeta');
+    FILE_NODES.forEach((n) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tree-item';
+      btn.innerHTML = `<span>${escapeHtml(n.path)}</span><span style="color:var(--os-muted);">${escapeHtml(n.size)}</span>`;
+      btn.addEventListener('click', () => {
+        fileTreeList.querySelectorAll('.tree-item').forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+        fileTreeMeta.textContent = `FILE: ${n.path}\nSIZE: ${n.size}\nEXEC: ${n.threads}\nROLE: ${n.note}`;
+      });
+      fileTreeList.appendChild(btn);
     });
 
-    const FILE_TREE = [
-      { path: 'src/backend/fs_walker.rs', size: '6.4 KB', meta: 'Parallel directory walker using thread-safe metadata queues.' },
-      { path: 'src/backend/indexer.rs', size: '4.1 KB', meta: 'Fast search index builder with incremental mtime checks.' },
-      { path: 'src/frontend/tree_view.ts', size: '8.2 KB', meta: 'Virtualized DOM tree view with keyboard arrow navigation.' },
-      { path: 'src/styles/layout.css', size: '2.9 KB', meta: 'Adaptive split-pane responsive stylesheet.' }
-    ];
-    const fileTreeList = document.getElementById('fileTreeList'), fileTreeMeta = document.getElementById('fileTreeMeta');
-    fileTreeList.innerHTML = FILE_TREE.map((f, i) => `<button type="button" class="tree-item" data-fidx="${i}"><span>${escapeHtml(f.path)}</span><span style="color:var(--os-muted);">${escapeHtml(f.size)}</span></button>`).join('');
-    fileTreeList.querySelectorAll('.tree-item').forEach((btn) => btn.addEventListener('click', () => {
-      fileTreeList.querySelectorAll('.tree-item').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = FILE_TREE[Number(btn.dataset.fidx)];
-      fileTreeMeta.textContent = `FILE: ${f.path}\nSIZE: ${f.size}\nROLE: ${f.meta}`;
-    }));
-
+    // =====================================================================
+    // 6. PPOP.PY — KALMAN FILTER STEP SIMULATOR
+    // =====================================================================
     let ppopBlock = 0, ppopConf = 84.0, ppopErr = 0.12;
+    const ppopOut = document.getElementById('ppopOut');
     document.getElementById('ppopStepBtn').addEventListener('click', () => {
-      ppopBlock += 1; ppopErr = Math.max(0.01, ppopErr * 0.68); ppopConf = Math.min(99.8, ppopConf + (100 - ppopConf) * 0.32);
+      ppopBlock++;
+      ppopErr = Math.max(0.015, ppopErr * 0.72 + Math.random() * 0.015);
+      ppopConf = Math.min(99.6, ppopConf + (100 - ppopConf) * 0.28);
       document.getElementById('ppopBlock').textContent = String(ppopBlock);
       document.getElementById('ppopConf').textContent = `${ppopConf.toFixed(1)}%`;
       document.getElementById('ppopErr').textContent = ppopErr.toFixed(3);
-      const out = document.getElementById('ppopOut');
-      out.textContent += `\n[BLOCK #${ppopBlock}] WLS residual=${ppopErr.toFixed(3)} · Kalman confidence=${ppopConf.toFixed(1)}% · COMMITTED`;
-      out.scrollTop = out.scrollHeight;
+      const hash = Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0');
+      ppopOut.textContent = `[BLOCK #${ppopBlock}] hash=0x${hash}… conf=${ppopConf.toFixed(1)}% err=${ppopErr.toFixed(3)}\n` +
+        ppopOut.textContent.split('\n').slice(0, 8).join('\n');
     });
     document.getElementById('ppopResetBtn').addEventListener('click', () => {
       ppopBlock = 0; ppopConf = 84.0; ppopErr = 0.12;
-      document.getElementById('ppopBlock').textContent = '0'; document.getElementById('ppopConf').textContent = '84.0%'; document.getElementById('ppopErr').textContent = '0.12';
-      document.getElementById('ppopOut').textContent = '[GENESIS] Block #0 anchored — awaiting custody telemetry.';
+      document.getElementById('ppopBlock').textContent = '0';
+      document.getElementById('ppopConf').textContent = '84.0%';
+      document.getElementById('ppopErr').textContent = '0.12';
+      ppopOut.textContent = '[GENESIS] Block #0 anchored — awaiting custody telemetry.';
     });
 
     // =====================================================================
-    // BOOKSHELF LOADER (./books.json -> 3D Spines + Catalog Window)
+    // 7. BOOKSHELF — DYNAMIC ./books.json LOADER & 3D SPINE BUILDER
     // =====================================================================
-    const FALLBACK_BOOKS = [
-      { title: 'Introduction to Algorithms, 4e', authors: 'Cormen et al.', shelf: 2, color: '#fbbf24', format: 'Hardcover', source: 'Fallback', isbn: '9780262046305' }
-    ];
-    let books = [];
-    let highlightedBookIndex = -1;
-    const bookSearch = document.getElementById('bookSearch');
-    const bookShelfFilter = document.getElementById('bookShelfFilter');
-    const bookList = document.getElementById('bookList');
-    const bookStatus = document.getElementById('bookStatus');
+    let booksData = [];
+    const bookListEl = document.getElementById('bookList');
+    const bookSearchEl = document.getElementById('bookSearch');
+    const bookShelfFilterEl = document.getElementById('bookShelfFilter');
+    const bookStatusEl = document.getElementById('bookStatus');
 
-    function rebuildBookshelfSpines(bookItems) {
-      // Remove previous dynamic meshes & raycast entries
+    function populate3DBookshelf(books) {
+      // Remove previous dynamic spines before rebuilding
       while (dynamicSpinesGroup.children.length > 0) {
-        const child = dynamicSpinesGroup.children[0];
-        dynamicSpinesGroup.remove(child);
-        const idx = pickables.indexOf(child);
-        if (idx !== -1) pickables.splice(idx, 1);
+        dynamicSpinesGroup.remove(dynamicSpinesGroup.children[0]);
+      }
+      // Keep interactive raycast list clean of old book spines
+      for (let i = interactiveObjects.length - 1; i >= 0; i--) {
+        if (interactiveObjects[i].userData?.action === 'bookshelf') {
+          interactiveObjects.splice(i, 1);
+        }
       }
 
       const byShelf = { 1: [], 2: [], 3: [], 4: [] };
-      bookItems.forEach((book, index) => {
-        const s = [1, 2, 3, 4].includes(Number(book.shelf)) ? Number(book.shelf) : 1;
-        byShelf[s].push({ book, index });
+      books.forEach((b) => {
+        const s = [1, 2, 3, 4].includes(Number(b.shelf)) ? Number(b.shelf) : 2;
+        byShelf[s].push(b);
       });
 
+      const spineDepth = 0.42;
       [1, 2, 3, 4].forEach((shelfNum) => {
+        const shelfBooks = byShelf[shelfNum];
         const baseY = shelfHeights[shelfNum - 1] + 0.05;
-        const entries = byShelf[shelfNum];
-        const availableWidth = shelfW - 0.36;
-        const gap = 0.025;
-        const count = Math.max(1, entries.length);
-        const slotW = Math.min(0.32, Math.max(0.14, (availableWidth - gap * (count - 1)) / count));
-        const totalSpan = count * slotW + (count - 1) * gap;
-        let cursorX = -totalSpan / 2;
+        let cursorX = -shelfW / 2 + 0.14;
 
-        entries.forEach(({ book, index }) => {
-          const bh = 0.64 + ((index * 7) % 3) * 0.045;
-          const spineTex = createSpineTexture(book);
-          const sideMat = new THREE.MeshStandardMaterial({ color: safeHexColor(book.color, '#2dd4bf'), roughness: 0.55 });
-          const spineMat = new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.45 });
-          const mats = [sideMat, sideMat, sideMat, sideMat, spineMat, sideMat];
+        shelfBooks.forEach((book, idx) => {
+          const thickness = 0.14 + ((idx * 7) % 5) * 0.015;
+          const height = 0.62 + ((idx * 11) % 4) * 0.045;
+          if (cursorX + thickness > shelfW / 2 - 0.12) return;
 
-          const mesh = new THREE.Mesh(new THREE.BoxGeometry(slotW, bh, 0.36), mats);
-          mesh.position.set(cursorX + slotW / 2, baseY + bh / 2, 0.04);
+          const spineMat = new THREE.MeshStandardMaterial({
+            map: createSpineTexture(book),
+            roughness: 0.62,
+            metalness: 0.08
+          });
+          const bodyMat = new THREE.MeshStandardMaterial({
+            color: safeHexColor(book.color, '#1e293b'),
+            roughness: 0.78
+          });
+          const pageMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9 });
+
+          // BoxGeometry face order: +x, -x, +y, -y, +z (front spine), -z
+          const mesh = new THREE.Mesh(
+            new THREE.BoxGeometry(thickness, height, spineDepth),
+            [bodyMat, bodyMat, pageMat, pageMat, spineMat, bodyMat]
+          );
+          mesh.position.set(cursorX + thickness / 2, baseY + height / 2, 0.04);
           mesh.userData = {
-            label: `Shelf ${shelfNum}: ${book.title || 'Untitled'}`,
+            label: `Book: ${book.title} — Click to view catalog`,
             action: 'bookshelf',
-            bookIndex: index
+            bookId: book.id
           };
           dynamicSpinesGroup.add(mesh);
-          pickables.push(mesh);
-          cursorX += slotW + gap;
+          interactiveObjects.push(mesh);
+
+          cursorX += thickness + 0.025;
         });
       });
     }
 
-    function renderBooks() {
-      const q = bookSearch.value.trim().toLowerCase();
-      const shelfVal = bookShelfFilter.value;
-      const filtered = books
-        .map((b, idx) => ({ b, idx }))
-        .filter(({ b }) => {
-          const matchesShelf = shelfVal === 'all' || String(b.shelf || 1) === shelfVal;
-          const hay = `${b.title || ''} ${b.authors || ''} ${b.isbn || ''} ${b.format || ''}`.toLowerCase();
-          return matchesShelf && (!q || hay.includes(q));
-        });
+    function renderBooks(highlightedId = null) {
+      const q = bookSearchEl.value.trim().toLowerCase();
+      const shelfVal = bookShelfFilterEl.value;
+      const filtered = booksData.filter((b) => {
+        const matchShelf = shelfVal === 'all' || String(b.shelf) === shelfVal;
+        const hay = `${b.title} ${b.author} ${b.isbn} ${b.edition} ${b.tags}`.toLowerCase();
+        return matchShelf && (!q || hay.includes(q));
+      });
+      bookListEl.innerHTML = filtered.map((b) => {
+        const borderColor = safeHexColor(b.color, '#2dd4bf');
+        const url = safeHttpsUrl(b.url);
+        const hl = highlightedId && b.id === highlightedId ? ' highlighted' : '';
+        return `<div class="book-card${hl}" style="border-left-color:${borderColor};" data-book-id="${escapeHtml(b.id)}">
+          <div style="font-weight:600;color:#f8fafc;">${escapeHtml(b.title)}</div>
+          <div style="color:#cbd5e1;font-size:0.74rem;margin-top:2px;">${escapeHtml(b.author || 'Unknown Author')}</div>
+          <div class="book-meta">Shelf ${escapeHtml(b.shelf)} · ${escapeHtml(b.format || 'Physical')} · ${escapeHtml(b.isbn || b.edition || 'Metadata')}</div>
+          ${url ? `<div style="margin-top:4px;"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-family:var(--font-mono);font-size:0.68rem;">Reference ↗</a></div>` : ''}
+        </div>`;
+      }).join('') || '<div class="book-meta">No books match your filter.</div>';
+    }
 
-      bookList.innerHTML = filtered.map(({ b, idx }) => {
-        const accent = safeHexColor(b.color, '#2dd4bf');
-        const hi = idx === highlightedBookIndex ? 'highlighted' : '';
-        return `
-          <div class="book-card ${hi}" style="border-left-color:${escapeHtml(accent)};">
-            <div style="font-weight:600;color:#f8fafc;">${escapeHtml(b.title || 'Untitled')}</div>
-            <div style="color:var(--os-muted);font-size:0.73rem;">${escapeHtml(b.authors || 'Unknown author')}</div>
-            <div class="book-meta">Shelf ${Number(b.shelf) || 1} · ${escapeHtml(b.format || 'Catalog')} · ${escapeHtml(b.source || 'Library')}</div>
-            ${b.isbn ? `<div class="book-meta">ID: ${escapeHtml(b.isbn)}</div>` : ''}
-          </div>
-        `;
-      }).join('') || '<div class="sandbox-hint">No matching books in catalog.</div>';
+    function highlightBookInCatalog(bookId) {
+      bookSearchEl.value = '';
+      bookShelfFilterEl.value = 'all';
+      renderBooks(bookId);
+      const card = bookListEl.querySelector(`[data-book-id="${CSS.escape(String(bookId || ''))}"]`);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     async function loadBooks() {
@@ -2550,118 +2934,157 @@ CERTIFICATIONS (2024–2026)
         const res = await fetch('./books.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        books = Array.isArray(data) && data.length ? data : FALLBACK_BOOKS;
-        bookStatus.textContent = `Synced ${books.length} books`;
+        booksData = Array.isArray(data) ? data : (data.books || []);
+        bookStatusEl.textContent = `Loaded (${booksData.length})`;
+        bookStatusEl.style.color = 'var(--success)';
+        populate3DBookshelf(booksData);
+        renderBooks();
       } catch {
-        books = FALLBACK_BOOKS;
-        bookStatus.textContent = 'Fallback catalog';
+        bookStatusEl.textContent = 'Preview Mode (books.json not found)';
+        bookStatusEl.style.color = 'var(--amber)';
+        bookListEl.innerHTML = '<div class="os-out">Create <code>./books.json</code> next to <code>index.html</code> to populate your 3D bookshelf spines and catalog.</div>';
       }
-      rebuildBookshelfSpines(books);
-      renderBooks();
     }
-    bookSearch.addEventListener('input', renderBooks);
-    bookShelfFilter.addEventListener('change', renderBooks);
+    bookSearchEl.addEventListener('input', () => renderBooks());
+    bookShelfFilterEl.addEventListener('change', () => renderBooks());
     loadBooks();
 
     // =====================================================================
-    // TLDR DIGEST LOADER (./tldr.json -> Coffee Table Reader)
+    // 8. TLDR_NEWS — DYNAMIC ./tldr.json LOADER
     // =====================================================================
-    const tldrSearch = document.getElementById('tldrSearch');
-    const tldrList = document.getElementById('tldrList');
-    const tldrStatus = document.getElementById('tldrStatus');
-    let tldrData = { updatedAt: '', items: [] };
+    let tldrData = [];
+    const tldrListEl = document.getElementById('tldrList');
+    const tldrSearchEl = document.getElementById('tldrSearch');
+    const tldrStatusEl = document.getElementById('tldrStatus');
 
     function renderTldr() {
-      const q = tldrSearch.value.trim().toLowerCase();
-      const items = (tldrData.items || []).filter((item) => {
-        const hay = `${item.title || ''} ${item.topic || ''} ${item.pubDate || ''}`.toLowerCase();
+      const q = tldrSearchEl.value.trim().toLowerCase();
+      const filtered = tldrData.filter((item) => {
+        const hay = `${item.title} ${item.topic} ${item.source} ${item.date}`.toLowerCase();
         return !q || hay.includes(q);
       });
-
-      if (!items.length) {
-        tldrList.innerHTML = '<div class="tldr-card" style="color:var(--os-muted);">No TLDR headlines yet. Run the GitHub Action workflow to generate <code>./tldr.json</code>.</div>';
-        return;
-      }
-
-      tldrList.innerHTML = items.map((item) => {
-        const safeLink = safeHttpsUrl(item.link);
-        return `
-          <div class="tldr-card">
-            <div style="font-family:var(--font-mono);font-size:0.66rem;color:var(--teal);">${escapeHtml(item.topic || 'Tech')} · ${escapeHtml(item.pubDate || '')}</div>
-            <div style="font-weight:600;margin:3px 0;">${escapeHtml(item.title || 'Untitled')}</div>
-            ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Read issue ↗</a>` : ''}
+      tldrListEl.innerHTML = filtered.map((item) => {
+        const url = safeHttpsUrl(item.url);
+        return `<div class="tldr-card">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:3px;">
+            <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--teal);">${escapeHtml(item.topic || 'Tech')}</span>
+            <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--os-muted);">${escapeHtml(item.date || '')}</span>
           </div>
-        `;
-      }).join('');
+          <div style="font-weight:600;color:#f8fafc;margin-bottom:3px;">${escapeHtml(item.title)}</div>
+          <div style="color:#cbd5e1;font-size:0.75rem;margin-bottom:5px;">${escapeHtml(item.summary || '')}</div>
+          ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Read Original ↗</a>` : ''}
+        </div>`;
+      }).join('') || '<div class="book-meta">No newsletter headlines match your filter.</div>';
     }
 
     async function loadTldr() {
       try {
         const res = await fetch('./tldr.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const payload = await res.json();
-        tldrData = {
-          updatedAt: payload.updatedAt || '',
-          items: Array.isArray(payload.items) ? payload.items : []
-        };
-        tldrStatus.textContent = tldrData.updatedAt
-          ? `Updated ${new Date(tldrData.updatedAt).toLocaleDateString('en-US')}`
-          : `${tldrData.items.length} items`;
+        const data = await res.json();
+        tldrData = Array.isArray(data) ? data : (data.items || []);
+        tldrStatusEl.textContent = `Loaded (${tldrData.length})`;
+        tldrStatusEl.style.color = 'var(--success)';
+        renderTldr();
       } catch {
-        tldrData = { updatedAt: '', items: [] };
-        tldrStatus.textContent = 'Awaiting ./tldr.json';
+        tldrStatusEl.textContent = 'Preview Mode (tldr.json not found)';
+        tldrStatusEl.style.color = 'var(--amber)';
+        tldrListEl.innerHTML = '<div class="os-out">Create <code>./tldr.json</code> (synced weekly via GitHub Actions) to populate TLDR tech news headlines and outbound links.</div>';
       }
-      renderTldr();
     }
-    tldrSearch.addEventListener('input', renderTldr);
+    tldrSearchEl.addEventListener('input', renderTldr);
     loadTldr();
 
     // =====================================================================
-    // GITHUB REPOS LOADER (./repos.json + SAFE FALLBACK)
+    // 9. GITHUB_REPOS — DYNAMIC ./repos.json LOADER
     // =====================================================================
-    const FALLBACK_REPOS = [
-      { name: 'saimaster47.github.io', language: 'HTML', description: '3D Retro Cryptography Desk & interactive Portfolio.', html_url: 'https://github.com/saimaster47/saimaster47.github.io', stargazers_count: 0 }
-    ];
-    let repos = [];
-    const repoSearch = document.getElementById('repoSearch'), repoLang = document.getElementById('repoLang');
-    const repoList = document.getElementById('repoList'), repoStatus = document.getElementById('repoStatus');
+    let reposData = [];
+    const repoListEl = document.getElementById('repoList');
+    const repoSearchEl = document.getElementById('repoSearch');
+    const repoLangEl = document.getElementById('repoLang');
+    const repoStatusEl = document.getElementById('repoStatus');
 
     function renderRepos() {
-      const q = repoSearch.value.trim().toLowerCase(), lang = repoLang.value;
-      const list = repos.filter((r) => {
-        const name = String(r.name || ''), desc = String(r.description || ''), rLang = String(r.language || 'Other');
-        return (!q || name.toLowerCase().includes(q) || desc.toLowerCase().includes(q)) && (lang === 'all' || rLang === lang);
+      const q = repoSearchEl.value.trim().toLowerCase();
+      const lang = repoLangEl.value;
+      const filtered = reposData.filter((r) => {
+        const matchQ = !q || (r.name || '').toLowerCase().includes(q) || (r.description || '').toLowerCase().includes(q);
+        const matchL = lang === 'all' || (r.language || 'Unknown') === lang;
+        return matchQ && matchL;
       });
-      repoList.innerHTML = list.map((r) => {
-        const safeUrl = safeHttpsUrl(r.html_url);
-        return `
-          <div class="repo-card">
-            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--teal);">${escapeHtml(r.language || 'Other')} · ★ ${Number(r.stargazers_count) || 0}</div>
-            <div style="font-weight:600;margin:2px 0;">${escapeHtml(r.name || 'Untitled')}</div>
-            <div style="color:var(--os-muted);font-size:0.75rem;margin-bottom:6px;">${escapeHtml(r.description || 'No description.')}</div>
-            ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}
+      repoListEl.innerHTML = filtered.map((r) => {
+        const safeUrl = safeHttpsUrl(r.url);
+        return `<div class="repo-card">
+          <div style="font-weight:600;color:#f8fafc;margin-bottom:3px;">${escapeHtml(r.name)}</div>
+          <div style="color:#94a3b8;font-size:0.74rem;margin-bottom:6px;">${escapeHtml(r.description || 'No description')}</div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.68rem;">
+            <span style="color:var(--teal);">${escapeHtml(r.language || 'Unknown')} · ★ ${Number(r.stars || 0)}</span>
+            ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}
           </div>
-        `;
-      }).join('');
+        </div>`;
+      }).join('') || '<div class="os-out">No repositories match your filter.</div>';
     }
 
     async function loadRepos() {
       try {
         const res = await fetch('./repos.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        repos = await res.json();
-        repoStatus.textContent = `Synced ${repos.length} repos`;
+        reposData = await res.json();
+        const langs = [...new Set(reposData.map((r) => r.language || 'Unknown'))].sort();
+        langs.forEach((l) => {
+          const opt = document.createElement('option');
+          opt.value = l; opt.textContent = l; repoLangEl.appendChild(opt);
+        });
+        repoStatusEl.textContent = `Loaded (${reposData.length})`;
+        repoStatusEl.style.color = 'var(--success)';
+        renderRepos();
       } catch {
-        repos = FALLBACK_REPOS;
-        repoStatus.textContent = 'Preview fallback';
+        repoStatusEl.textContent = 'Offline (Local Preview)';
+        repoStatusEl.style.color = 'var(--amber)';
+        repoListEl.innerHTML = '<div class="os-out">Deploy with GitHub Actions to generate ./repos.json, or view live repos at https://github.com/saimaster47</div>';
       }
-      const langs = [...new Set(repos.map((r) => r.language || 'Other'))].sort();
-      repoLang.innerHTML = '<option value="all">All Languages</option>' + langs.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
-      renderRepos();
     }
-    repoSearch.addEventListener('input', renderRepos);
-    repoLang.addEventListener('change', renderRepos);
+    repoSearchEl.addEventListener('input', renderRepos);
+    repoLangEl.addEventListener('change', renderRepos);
     loadRepos();
+
+    // =====================================================================
+    // BOOT SPLASH
+    // =====================================================================
+    const bootOverlay = document.getElementById('bootOverlay');
+    const bootLog = document.getElementById('bootLog');
+    const BOOT_LINES = [
+      'BIOS v4.7 // saimaster47 retro-cryptography rig',
+      'Mounting portfolio workspace .......... [OK]',
+      'Initializing GF(257) Shamir engine .... [OK]',
+      'Syncing bookshelf [L] & TLDR lounge [R] [OK]',
+      'Connecting live window backdrop ....... [OK]',
+      'Ready — click "Enter Desk" to begin.'
+    ];
+    let bootTimer = null;
+    function runBoot() {
+      clearInterval(bootTimer);
+      bootOverlay.classList.remove('hidden');
+      bootLog.textContent = '';
+      let idx = 0;
+      bootTimer = setInterval(() => {
+        if (idx < BOOT_LINES.length) {
+          bootLog.textContent += BOOT_LINES[idx++] + '\n';
+        } else {
+          clearInterval(bootTimer);
+        }
+      }, 150);
+    }
+    document.getElementById('enterDeskBtn').addEventListener('click', () => {
+      clearInterval(bootTimer);
+      bootOverlay.classList.add('hidden');
+      setCameraPreset('stepback');
+    });
+    document.getElementById('replayBootBtn').addEventListener('click', () => {
+      setMenuOpen(false);
+      runBoot();
+    });
+    runBoot();
   </script>
 </body>
 </html>
