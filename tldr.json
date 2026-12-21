@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:01:17.136Z",
+  "updatedAt": "2026-12-21T21:58:17.862Z",
   "attribution": "Headlines via TLDR (tldr.tech) - informational purposes only; not investment, tax, or legal advice.",
   "topics": [
     "AI",
@@ -12,6 +12,24 @@
   ],
   "errors": [],
   "items": [
+    {
+      "title": "Gemini Helium ⚡, Muse Glimmer 1.5 💻, GPT-Live-1.2 🎥",
+      "link": "https://tldr.tech/ai/2026-12-21",
+      "pubDate": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "topic": "AI"
+    },
+    {
+      "title": "Senate passes chip export bills 🏛️, Starship's double catch slips a day 🚀, Atlas hits 98% at Hyundai 🦾",
+      "link": "https://tldr.tech/hardware/2026-12-21",
+      "pubDate": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "topic": "Hardware"
+    },
+    {
+      "title": "Gemini chat title leak 🤖, LiteLLM CVSS 9.9 flaw 🚨, OMEGA customer breach ⌚",
+      "link": "https://tldr.tech/infosec/2026-12-21",
+      "pubDate": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "topic": "InfoSec"
+    },
     {
       "title": "Azure takes itself offline ⚠️, ChatGPT controls Windows 🖥️, Senate tightens chip exports 🇺🇸",
       "link": "https://tldr.tech/it/2026-12-21",
@@ -193,33 +211,15 @@
       "topic": "Dev"
     },
     {
-      "title": "GPT-6.3 Astra 🚀, Inkling 2 Mini base 🧠, abc conjecture 📐",
-      "link": "https://tldr.tech/ai/2026-12-14",
-      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "topic": "AI"
-    },
-    {
       "title": "1ms ping test vs. chip smuggling 🇨🇳, OpenAI device slips to 2027 📦, Karman's rocket-style CO2 cooling ❄️",
       "link": "https://tldr.tech/hardware/2026-12-14",
       "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
       "topic": "Hardware"
     },
     {
-      "title": "HashiCorp halts HCP ☁️, Avant 11M data breach 💳, UK nuclear agency hack ☢️",
-      "link": "https://tldr.tech/infosec/2026-12-14",
-      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "topic": "InfoSec"
-    },
-    {
       "title": "Huang's anti-diversion plan 🇨🇳, Relativity roars back 🚀, Rivian ships LiDAR R2s 🚙",
       "link": "https://tldr.tech/hardware/2026-12-11",
       "pubDate": "Fri, 11 Dec 2026 00:00:00 GMT",
-      "topic": "Hardware"
-    },
-    {
-      "title": "Tesla & SpaceX end merger talks 🤝, Nvidia made a deal 🇨🇳, SpaceX emissions 🏭",
-      "link": "https://tldr.tech/hardware/2026-12-09",
-      "pubDate": "Wed, 09 Dec 2026 00:00:00 GMT",
       "topic": "Hardware"
     }
   ]
