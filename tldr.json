@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T10:48:05.425Z",
+  "updatedAt": "2026-12-21T14:01:17.136Z",
   "attribution": "Headlines via TLDR (tldr.tech) - informational purposes only; not investment, tax, or legal advice.",
   "topics": [
     "AI",
@@ -12,6 +12,30 @@
   ],
   "errors": [],
   "items": [
+    {
+      "title": "Azure takes itself offline ⚠️, ChatGPT controls Windows 🖥️, Senate tightens chip exports 🇺🇸",
+      "link": "https://tldr.tech/it/2026-12-21",
+      "pubDate": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "topic": "IT"
+    },
+    {
+      "title": "Stripe Atlas census 🌍, agent teams 🤖, the 10x gap 📈",
+      "link": "https://tldr.tech/founders/2026-12-21",
+      "pubDate": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "topic": "Founders"
+    },
+    {
+      "title": "DeFi Trends for 2027 💸, Bullish Tokenization 🐂, Fintech Predictions 🧙",
+      "link": "https://tldr.tech/crypto/2026-12-21",
+      "pubDate": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "topic": "Crypto"
+    },
+    {
+      "title": "Big AI vs open models 🔓, bugs in a verified parser 🐛, coding blind at 910 WPM 🎧",
+      "link": "https://tldr.tech/dev/2026-12-21",
+      "pubDate": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "topic": "Dev"
+    },
     {
       "title": "Mistral 5 🚀, Inkling Interaction 👀, Perplexity for Engineering 🧑‍💻",
       "link": "https://tldr.tech/ai/2026-12-18",
@@ -185,30 +209,6 @@
       "link": "https://tldr.tech/infosec/2026-12-14",
       "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
       "topic": "InfoSec"
-    },
-    {
-      "title": "Azure’s Sunday Outage ☁️, PC Prices Jump 10.5% 💻, Claude Duet Goes Global 🌍",
-      "link": "https://tldr.tech/it/2026-12-14",
-      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "topic": "IT"
-    },
-    {
-      "title": "Hardware over SaaS 🔩, vibe coding slump 📉, FDE playbook 👨‍💻",
-      "link": "https://tldr.tech/founders/2026-12-14",
-      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "topic": "Founders"
-    },
-    {
-      "title": "Bitcoin’s Quantum Plans ⚛️, Digital Euro Agreement 🇪🇺, Cryptography Improvements ➗",
-      "link": "https://tldr.tech/crypto/2026-12-14",
-      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "topic": "Crypto"
-    },
-    {
-      "title": "GPT-6.3 Astra 🔥, Shopify’s Rust rewrite 🛒, devs train AI for cash 💰",
-      "link": "https://tldr.tech/dev/2026-12-14",
-      "pubDate": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "topic": "Dev"
     },
     {
       "title": "Huang's anti-diversion plan 🇨🇳, Relativity roars back 🚀, Rivian ships LiDAR R2s 🚙",
