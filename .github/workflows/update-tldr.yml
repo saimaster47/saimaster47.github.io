@@ -2,7 +2,7 @@ name: Update TLDR Digest
 
 on:
   schedule:
-    - cron: '0 13 * * 1' # Weekly on Monday at 13:00 UTC (7:00 AM CST / 8:00 AM CDT)
+    - cron: '0 14 * * 1,3,5' # Weekly on Monday at 13:00 UTC (7:00 AM CST / 8:00 AM CDT)
   workflow_dispatch: {}
 
 permissions:
