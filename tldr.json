@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T19:50:38.611Z",
+  "updatedAt": "2026-12-25T19:38:55.485Z",
   "attribution": "Headlines via TLDR (tldr.tech) - informational purposes only; not investment, tax, or legal advice.",
   "topics": [
     "AI",
@@ -12,6 +12,18 @@
   ],
   "errors": [],
   "items": [
+    {
+      "title": "Grok 1.8 details 🤖, Anthropic bio collabs 🧬, Pangram 4.2 ✍️",
+      "link": "https://tldr.tech/ai/2026-12-25",
+      "pubDate": "Fri, 25 Dec 2026 00:00:00 GMT",
+      "topic": "AI"
+    },
+    {
+      "title": "OpenAI sound gen 📢, Animating Worlds 🎬, taming reward seeking 🔐",
+      "link": "https://tldr.tech/ai/2026-12-24",
+      "pubDate": "Thu, 24 Dec 2026 00:00:00 GMT",
+      "topic": "AI"
+    },
     {
       "title": "METR’s Anthropic report 📝, Mistral Discovery 🔬, Devin on iPhone 📱, agent oversight gaps 🔐",
       "link": "https://tldr.tech/ai/2026-12-23",
@@ -133,12 +145,6 @@
       "topic": "Dev"
     },
     {
-      "title": "Mistral 5 🚀, Inkling Interaction 👀, Perplexity for Engineering 🧑‍💻",
-      "link": "https://tldr.tech/ai/2026-12-18",
-      "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
-      "topic": "AI"
-    },
-    {
       "title": "Lutnick backs Huang 🇨🇳, Micron's $63.6B quarter 💰, near-0°C superconductor 🧊",
       "link": "https://tldr.tech/hardware/2026-12-18",
       "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
@@ -173,12 +179,6 @@
       "link": "https://tldr.tech/dev/2026-12-18",
       "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
       "topic": "Dev"
-    },
-    {
-      "title": "Gemini Titanium 🔐, Muse Video 2 🎬, Jev 1.16 💡",
-      "link": "https://tldr.tech/ai/2026-12-17",
-      "pubDate": "Thu, 17 Dec 2026 00:00:00 GMT",
-      "topic": "AI"
     },
     {
       "title": "Cisco ASA CVSS 10 RCE 🚨, Linux Dirty Wrap root 🐧, Google Gemini Titanium 🛡️",
